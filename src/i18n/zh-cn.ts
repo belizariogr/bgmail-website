@@ -19,7 +19,6 @@ export const zhCn: Strings = {
     downloadFor: "下载 {os} 版",
     appleSilicon: "Apple 芯片",
     intel: "Intel",
-    bits: "64 位",
     otherMac: "其他电脑",
     otherLinux: "其他安装方式",
     other: "其他电脑",
@@ -29,27 +28,26 @@ export const zhCn: Strings = {
   features: {
     focus: {
       title: "只做邮件",
-      unit: "MB",
-      size: "下载大小",
-      body: "阅读、整理、查找和撰写邮件，这就是 BGMail 要做的事。它不是日历，不是聊天工具，也不是办公套件。它专为你的电脑打造，而不是装在窗口里的网页，所以下载小，打开快。",
+      verbs: ["阅读。", "整理。", "查找。", "撰写。"],
+      body: "这就是 BGMail 要做的事。它不是日历，不是聊天工具，也不是办公套件。它是专为你的电脑打造的程序，而不是装在窗口里的网页，所以打开很快。",
     },
     accounts: {
       title: "*所有账户*，一个收件箱",
       body: "个人和工作账户在同一个收件箱中一起查看。经过验证的品牌会显示自己的徽标，让你知道是谁写来的。",
-      others: "等等",
+      works: "支持 Gmail、iCloud、Yahoo、Fastmail 等邮箱。Outlook.com 和 Hotmail 账户暂不支持。",
     },
     privacy: {
-      title: "默认保护隐私",
+      title: "你的邮件只属于你",
       body: "你的邮件直接在邮件服务与你的电脑之间传送，不经过我们的任何服务器。",
       terms: [
-        { label: "来自互联网的图片和跟踪器", value: "在你允许之前一律屏蔽" },
-        { label: "隐藏在邮件中的代码", value: "会被移除" },
+        { label: "追踪你的图片", value: "在你允许之前一律屏蔽" },
+        { label: "隐藏在邮件中的程序", value: "绝不会运行" },
         { label: "密码", value: "保存在系统的密码库中" },
       ],
     },
     search: {
-      title: "瞬间找到任何邮件",
-      body: "搜索保存在你电脑上的邮件，不输入重音符号也能找到。喜欢用键盘的话，一个快捷键就能打开操作列表：输入你想做的事即可。",
+      title: "找到你要的邮件",
+      body: "输入一个名字、一个词或句子的一部分。连重音符号都不必输入。",
     },
     offline: {
       title: "没有网络也能用",
@@ -59,16 +57,14 @@ export const zhCn: Strings = {
       screenshotAlt: "BGMail 的写信窗口：发件人、收件人、主题、带粗体的正文和格式工具栏",
     },
     themes: {
-      title: "浅色和深色主题",
-      body: "随时切换。",
+      title: "浅色或深色",
+      body: "选择让眼睛更舒适的一种，随时可以切换。",
     },
-    details: [
-      { title: "英语和葡萄牙语界面", body: "应用提供英语和巴西葡萄牙语界面。" },
-      { title: "通知与更新", body: "新邮件提醒，BGMail 会自动保持最新。" },
-    ],
   },
   download: {
     title: "下载 BGMail",
+    updates: "安装后，BGMail 会自动查找并下载新版本。",
+    languages: "程序界面为英语和巴西葡萄牙语。",
     version: "版本",
     allFiles: "所有版本",
     yourSystem: "你的系统",
@@ -87,6 +83,5 @@ export const zhCn: Strings = {
     title: "开源",
     body: "BGMail 的开发过程对所有人公开：任何人都可以在 GitHub 上了解它如何工作、反馈问题并关注最新动态。",
     repository: "在 GitHub 上查看",
-    latest: "最新版本",
   },
 };

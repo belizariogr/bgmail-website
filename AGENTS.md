@@ -9,10 +9,12 @@
   its elements.
 - Every user-facing text is in `src/i18n/`, in every language of `src/lib/locales.ts` (the 404 page is in
   English): a change to one is a change to all. The app itself is only in English and Brazilian Portuguese,
-  and the pages say so.
+  and the pages in the other languages say so (`download.languages`).
 - The page is for people who aren't programmers: no technical word (Rust, GPUI, HTML, BIMI, IMAP, x64,
   notarized, build commands...), only what the app does for them. It always says what BGMail is: a pure, native
   and simple e-mail client that doesn't set out to be anything else. Only the Linux card has a command.
+- Each block says one thing a person would care about, and its picture shows that same thing: no feature lists,
+  nothing any mail program does. What doesn't work yet and would mislead (Outlook.com and Hotmail) is said.
 - Arabic runs right to left: use logical CSS properties (`inline-start`), and `dir="ltr"` on commands,
   shortcuts and file extensions.
 - Only state what the app does today: check its repository (`TODO.md`) before adding a feature.
@@ -25,7 +27,7 @@
   on a 1830-wide window).
 - The look: an open page, with the real window over a soft glow, full-width bands cut in an envelope's V
   (`.band`), the navy one for privacy, and the blue gradient only on the opening's and the accounts' titles
-  (the part between `*asterisks*` in `src/i18n/`) and on the download size. No big icon in the page's body.
+  (the part between `*asterisks*` in `src/i18n/`) and on the four verbs. No big icon in the page's body.
   In the header GitHub is only its mark, last. Text keeps WCAG AA in both themes. Motion is CSS only and off
   with `prefers-reduced-motion`.
 - `public/og.png` (1200×630) repeats the opening: redo it when the opening or the screenshot changes.

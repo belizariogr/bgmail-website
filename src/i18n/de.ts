@@ -19,7 +19,6 @@ export const de: Strings = {
     downloadFor: "Herunterladen für {os}",
     appleSilicon: "Apple-Chip",
     intel: "Intel",
-    bits: "64 Bit",
     otherMac: "Andere Computer",
     otherLinux: "Andere Installationswege",
     other: "Andere Computer",
@@ -29,27 +28,26 @@ export const de: Strings = {
   features: {
     focus: {
       title: "E-Mail, und sonst nichts",
-      unit: "MB",
-      size: "Downloadgröße",
-      body: "Nachrichten lesen, ordnen, finden und schreiben: Das macht BGMail. Es ist kein Kalender, kein Chat und kein Büropaket. Und weil es für deinen Computer gemacht ist und keine Webseite in einem Fenster, ist der Download klein und es startet schnell.",
+      verbs: ["Lesen.", "Ordnen.", "Finden.", "Schreiben."],
+      body: "Das macht BGMail. Es ist kein Kalender, kein Chat und kein Büropaket. Und es ist ein Programm für deinen Computer, keine Webseite in einem Fenster: Deshalb startet es schnell.",
     },
     accounts: {
       title: "*Alle Konten* in einem Posteingang",
       body: "Sieh private und berufliche Konten zusammen, in einem einzigen Posteingang. Verifizierte Marken erscheinen mit ihrem eigenen Logo, damit du weißt, wer dir schreibt.",
-      others: "und andere",
+      works: "Funktioniert mit Gmail, iCloud, Yahoo, Fastmail und anderen. Konten von Outlook.com und Hotmail funktionieren noch nicht.",
     },
     privacy: {
-      title: "Standardmäßig privat",
-      body: "Deine Nachrichten gehen direkt von deinem E-Mail-Dienst zu deinem Computer und zurück. Nichts läuft über Server von uns.",
+      title: "Deine Nachrichten gehören nur dir",
+      body: "Sie gehen direkt von deinem E-Mail-Dienst zu deinem Computer und zurück. Nichts läuft über Server von uns.",
       terms: [
-        { label: "Bilder aus dem Internet und Tracker", value: "blockiert, bis du sie erlaubst" },
-        { label: "In Nachrichten versteckter Code", value: "entfernt" },
+        { label: "Bilder, die dich verfolgen", value: "blockiert, bis du sie erlaubst" },
+        { label: "In Nachrichten versteckte Programme", value: "werden nie ausgeführt" },
         { label: "Passwörter", value: "im Passwortspeicher deines Systems" },
       ],
     },
     search: {
-      title: "Jede Nachricht sofort finden",
-      body: "Durchsuche die Nachrichten auf deinem Computer, auch ohne Akzente einzutippen. Wenn du lieber die Tastatur nutzt, öffnet ein Kürzel die Liste der Aktionen: Tippe ein, was du tun möchtest.",
+      title: "Finde die Nachricht, die du suchst",
+      body: "Tippe einen Namen, ein Wort oder einen Teil eines Satzes ein. Nicht einmal die Akzente müssen stimmen.",
     },
     offline: {
       title: "Funktioniert auch ohne Internet",
@@ -59,16 +57,14 @@ export const de: Strings = {
       screenshotAlt: "Das Verfassen-Fenster von BGMail: Absender, Empfänger, Betreff, Text mit Fettschrift und die Formatierungsleiste",
     },
     themes: {
-      title: "Helles und dunkles Design",
-      body: "Wechsle jederzeit zwischen beiden.",
+      title: "Hell oder dunkel",
+      body: "Nimm, was für deine Augen angenehmer ist, und wechsle jederzeit.",
     },
-    details: [
-      { title: "Oberfläche auf Englisch und Portugiesisch", body: "Die App gibt es auf Englisch und brasilianischem Portugiesisch." },
-      { title: "Mitteilungen und Updates", body: "Hinweise auf neue Mails, und BGMail hält sich selbst aktuell." },
-    ],
   },
   download: {
     title: "BGMail herunterladen",
+    updates: "Einmal installiert, sucht und lädt BGMail neue Versionen von selbst.",
+    languages: "Das Programm gibt es auf Englisch und brasilianischem Portugiesisch.",
     version: "Version",
     allFiles: "Alle Versionen",
     yourSystem: "Dein System",
@@ -87,6 +83,5 @@ export const de: Strings = {
     title: "Open Source",
     body: "BGMail entsteht vor aller Augen: Jeder kann sehen, wie es funktioniert, ein Problem melden und Neuigkeiten auf GitHub verfolgen.",
     repository: "Auf GitHub ansehen",
-    latest: "Neueste Version",
   },
 };

@@ -9,7 +9,7 @@ export const ptBr: Strings = {
     footer: "Rodapé",
     language: "Idioma",
     features: "Recursos",
-    download: "Download",
+    download: "Baixar",
     releases: "Versões",
   },
   hero: {
@@ -19,7 +19,6 @@ export const ptBr: Strings = {
     downloadFor: "Baixar para {os}",
     appleSilicon: "Chip Apple",
     intel: "Intel",
-    bits: "64 bits",
     otherMac: "Outros computadores",
     otherLinux: "Outras formas de instalar",
     other: "Outros computadores",
@@ -29,27 +28,26 @@ export const ptBr: Strings = {
   features: {
     focus: {
       title: "E-mail, e nada mais",
-      unit: "MB",
-      size: "tamanho do download",
-      body: "Ler, organizar, encontrar e escrever mensagens: é isso que o BGMail faz. Ele não é agenda, chat nem pacote de escritório. E, por ser feito para o seu computador, e não uma página da web dentro de uma janela, o download é pequeno e ele abre rápido.",
+      verbs: ["Ler.", "Organizar.", "Encontrar.", "Escrever."],
+      body: "É isso que o BGMail faz. Ele não é agenda, chat nem pacote de escritório. E é um programa feito para o seu computador, não uma página da web dentro de uma janela: por isso, abre rápido.",
     },
     accounts: {
       title: "*Todas as contas* em uma caixa de entrada",
       body: "Veja as contas pessoais e de trabalho juntas, em uma só caixa de entrada. Marcas verificadas aparecem com o próprio logotipo, para você saber quem escreveu.",
-      others: "e outros",
+      works: "Funciona com Gmail, iCloud, Yahoo, Fastmail, UOL, Terra e outros. Contas Outlook.com e Hotmail ainda não funcionam.",
     },
     privacy: {
-      title: "Privado por padrão",
-      body: "Suas mensagens vão e vêm direto entre o seu serviço de e-mail e o seu computador. Nada passa por servidores nossos.",
+      title: "Suas mensagens são só suas",
+      body: "Elas vão e vêm direto entre o seu serviço de e-mail e o seu computador. Nada passa por servidores nossos.",
       terms: [
-        { label: "Imagens da internet e rastreadores", value: "bloqueados até você permitir" },
-        { label: "Código escondido nas mensagens", value: "removido" },
+        { label: "Imagens que rastreiam você", value: "bloqueadas até você permitir" },
+        { label: "Programas escondidos nas mensagens", value: "nunca são executados" },
         { label: "Senhas", value: "no cofre de senhas do seu sistema" },
       ],
     },
     search: {
-      title: "Encontre qualquer mensagem na hora",
-      body: "Busque nas mensagens guardadas no seu computador, mesmo sem digitar os acentos. Se preferir o teclado, um atalho abre a lista de ações: digite o que quer fazer.",
+      title: "Encontre a mensagem que você procura",
+      body: "Digite um nome, uma palavra ou um pedaço da frase. Nem precisa acertar os acentos.",
     },
     offline: {
       title: "Funciona até sem internet",
@@ -59,16 +57,14 @@ export const ptBr: Strings = {
       screenshotAlt: "Janela de escrever do BGMail: remetente, destinatário, assunto, texto com negrito e a barra de formatação",
     },
     themes: {
-      title: "Temas claro e escuro",
-      body: "Alterne entre eles quando quiser.",
+      title: "Claro ou escuro",
+      body: "Escolha o que for mais confortável para os seus olhos e troque quando quiser.",
     },
-    details: [
-      { title: "Português do Brasil e inglês", body: "A interface inteira nos dois idiomas." },
-      { title: "Notificações e atualizações", body: "Avisos de e-mail novo, e o BGMail se mantém atualizado." },
-    ],
   },
   download: {
     title: "Baixe o BGMail",
+    updates: "Depois de instalado, o BGMail procura e baixa as versões novas sozinho.",
+    languages: "",
     version: "Versão",
     allFiles: "Todas as versões",
     yourSystem: "Seu sistema",
@@ -87,6 +83,5 @@ export const ptBr: Strings = {
     title: "Código aberto",
     body: "O BGMail é feito às claras: qualquer pessoa pode ver como ele funciona, avisar de um problema e acompanhar as novidades no GitHub.",
     repository: "Ver no GitHub",
-    latest: "Última versão",
   },
 };

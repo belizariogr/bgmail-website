@@ -18,7 +18,6 @@ export const en = {
     downloadFor: "Download for {os}",
     appleSilicon: "Apple chip",
     intel: "Intel",
-    bits: "64-bit",
     otherMac: "Other computers",
     otherLinux: "Other ways to install",
     other: "Other computers",
@@ -28,27 +27,26 @@ export const en = {
   features: {
     focus: {
       title: "E-mail, and nothing else",
-      unit: "MB",
-      size: "download size",
-      body: "Read, organize, find and write messages: that is what BGMail does. It isn’t a calendar, a chat or an office suite. And because it is made for your computer, not a web page inside a window, it is a small download and opens quickly.",
+      verbs: ["Read.", "Organize.", "Find.", "Write."],
+      body: "That is what BGMail does. It isn’t a calendar, a chat or an office suite. And it is made for your computer, not a web page inside a window, so it opens quickly.",
     },
     accounts: {
       title: "*All accounts* in one inbox",
       body: "See your personal and work accounts together, in a single inbox. Verified brands appear with their own logo, so you know who wrote to you.",
-      others: "and others",
+      works: "Works with Gmail, iCloud, Yahoo, Fastmail and others. Outlook.com and Hotmail accounts don’t work yet.",
     },
     privacy: {
-      title: "Private by default",
-      body: "Your messages travel straight between your e-mail service and your computer. Nothing goes through servers of ours.",
+      title: "Your messages are yours",
+      body: "They travel straight between your e-mail service and your computer. Nothing goes through servers of ours.",
       terms: [
-        { label: "Internet images and trackers", value: "blocked until you allow them" },
-        { label: "Code hidden in messages", value: "removed" },
+        { label: "Images that track you", value: "blocked until you allow them" },
+        { label: "Programs hidden in messages", value: "never run" },
         { label: "Passwords", value: "in your system’s password vault" },
       ],
     },
     search: {
-      title: "Find any message instantly",
-      body: "Search the messages kept on your computer, even without typing the accents. If you prefer the keyboard, one shortcut opens the list of actions: type what you want to do.",
+      title: "Find the message you need",
+      body: "Type a name, a word or part of a sentence. You don’t even need to get the accents right.",
     },
     offline: {
       title: "It works even without internet",
@@ -58,16 +56,14 @@ export const en = {
       screenshotAlt: "BGMail's compose window: sender, recipient, subject, text with bold and the formatting bar",
     },
     themes: {
-      title: "Light and dark themes",
-      body: "Switch between them whenever you like.",
+      title: "Light or dark",
+      body: "Pick the one that is easier on your eyes, and switch whenever you like.",
     },
-    details: [
-      { title: "English and Brazilian Portuguese", body: "The whole interface in both languages." },
-      { title: "Notifications and updates", body: "Alerts for new mail, and BGMail keeps itself up to date." },
-    ],
   },
   download: {
     title: "Download BGMail",
+    updates: "Once installed, BGMail finds and downloads new versions by itself.",
+    languages: "",
     version: "Version",
     allFiles: "All versions",
     yourSystem: "Your system",
@@ -86,7 +82,6 @@ export const en = {
     title: "Open source",
     body: "BGMail is made in plain sight: anyone can see how it works, report a problem and follow what’s new on GitHub.",
     repository: "View on GitHub",
-    latest: "Latest release",
   },
 };
 

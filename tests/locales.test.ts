@@ -31,6 +31,10 @@ test("every language is complete", () => {
     return typeof value === "string" ? value.trim() !== "" : value;
   };
   for (const locale of LOCALE_CODES) {
-    assert.deepEqual(shape(strings[locale]), shape(strings.en), locale);
+    // Only who reads neither of the app's languages is told which they are.
+    const { languages, ...download } = strings[locale].download;
+    assert.equal(languages === "", locale === "en" || locale === "pt-br", locale);
+    const { languages: _, ...enDownload } = strings.en.download;
+    assert.deepEqual(shape({ ...strings[locale], download }), shape({ ...strings.en, download: enDownload }), locale);
   }
 });

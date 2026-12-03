@@ -19,7 +19,6 @@ export const ko: Strings = {
     downloadFor: "{os}용 다운로드",
     appleSilicon: "Apple 칩",
     intel: "Intel",
-    bits: "64비트",
     otherMac: "다른 컴퓨터",
     otherLinux: "다른 설치 방법",
     other: "다른 컴퓨터",
@@ -29,27 +28,26 @@ export const ko: Strings = {
   features: {
     focus: {
       title: "이메일, 그뿐입니다",
-      unit: "MB",
-      size: "다운로드 크기",
-      body: "메일을 읽고, 정리하고, 찾고, 쓰는 것. BGMail이 하는 일은 이것입니다. 캘린더도, 채팅도, 오피스 프로그램도 아닙니다. 창 안에 띄운 웹 페이지가 아니라 컴퓨터를 위해 만든 프로그램이라 다운로드 용량이 작고 빠르게 열립니다.",
+      verbs: ["읽기.", "정리하기.", "찾기.", "쓰기."],
+      body: "BGMail이 하는 일은 이것입니다. 캘린더도, 채팅도, 오피스 프로그램도 아닙니다. 창 안에 띄운 웹 페이지가 아니라 컴퓨터를 위해 만든 프로그램이라 빠르게 열립니다.",
     },
     accounts: {
       title: "*모든 계정*을 하나의 받은편지함에",
       body: "개인 계정과 업무 계정을 하나의 받은편지함에서 함께 보세요. 인증된 브랜드는 자체 로고로 표시되어 누가 보냈는지 알 수 있습니다.",
-      others: "기타",
+      works: "Gmail, iCloud, Yahoo, Fastmail 등에서 사용할 수 있습니다. Outlook.com과 Hotmail 계정은 아직 지원하지 않습니다.",
     },
     privacy: {
-      title: "기본 설정부터 개인정보 보호",
+      title: "내 메일은 나만의 것",
       body: "메일은 이메일 서비스와 내 컴퓨터 사이를 직접 오갑니다. 저희 서버는 전혀 거치지 않습니다.",
       terms: [
-        { label: "인터넷 이미지와 추적기", value: "허용하기 전까지 차단" },
-        { label: "메일에 숨겨진 코드", value: "제거" },
+        { label: "나를 추적하는 이미지", value: "허용하기 전까지 차단" },
+        { label: "메일에 숨겨진 프로그램", value: "절대 실행되지 않음" },
         { label: "비밀번호", value: "시스템의 비밀번호 보관함에 저장" },
       ],
     },
     search: {
-      title: "어떤 메일이든 바로 찾기",
-      body: "컴퓨터에 저장된 메일을 악센트 기호를 입력하지 않아도 찾을 수 있습니다. 키보드가 편하다면 단축키 하나로 작업 목록을 열고 하고 싶은 일을 입력하세요.",
+      title: "찾는 메일을 바로 찾기",
+      body: "이름, 단어, 문장의 일부를 입력하세요. 악센트 기호를 정확히 입력하지 않아도 됩니다.",
     },
     offline: {
       title: "인터넷이 없어도 쓸 수 있습니다",
@@ -59,16 +57,14 @@ export const ko: Strings = {
       screenshotAlt: "BGMail의 쓰기 창: 보내는 사람, 받는 사람, 제목, 굵은 글씨가 있는 본문과 서식 막대",
     },
     themes: {
-      title: "라이트 및 다크 테마",
-      body: "원할 때 언제든 바꿀 수 있습니다.",
+      title: "라이트 또는 다크",
+      body: "눈이 편한 쪽을 고르고 언제든 바꾸세요.",
     },
-    details: [
-      { title: "영어 및 포르투갈어 화면", body: "앱은 영어와 브라질 포르투갈어로 제공됩니다." },
-      { title: "알림과 업데이트", body: "새 메일을 알려 주고, BGMail은 스스로 최신 상태를 유지합니다." },
-    ],
   },
   download: {
     title: "BGMail 다운로드",
+    updates: "설치하고 나면 BGMail이 새 버전을 스스로 찾아 내려받습니다.",
+    languages: "프로그램은 영어와 브라질 포르투갈어로 제공됩니다.",
     version: "버전",
     allFiles: "모든 버전",
     yourSystem: "사용 중인 시스템",
@@ -87,6 +83,5 @@ export const ko: Strings = {
     title: "오픈 소스",
     body: "BGMail은 모두가 볼 수 있게 만들어집니다. 누구나 GitHub에서 작동 방식을 살펴보고, 문제를 알리고, 새 소식을 확인할 수 있습니다.",
     repository: "GitHub에서 보기",
-    latest: "최신 릴리스",
   },
 };

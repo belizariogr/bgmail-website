@@ -19,7 +19,6 @@ export const fr: Strings = {
     downloadFor: "Télécharger pour {os}",
     appleSilicon: "Puce Apple",
     intel: "Intel",
-    bits: "64 bits",
     otherMac: "Autres ordinateurs",
     otherLinux: "Autres façons d’installer",
     other: "Autres ordinateurs",
@@ -29,27 +28,26 @@ export const fr: Strings = {
   features: {
     focus: {
       title: "L’e-mail, et rien d’autre",
-      unit: "Mo",
-      size: "taille du téléchargement",
-      body: "Lire, classer, retrouver et écrire des messages : voilà ce que fait BGMail. Ce n’est ni un agenda, ni une messagerie instantanée, ni une suite bureautique. Et comme il est conçu pour votre ordinateur, et n’est pas une page web dans une fenêtre, le téléchargement est léger et il s’ouvre vite.",
+      verbs: ["Lire.", "Classer.", "Retrouver.", "Écrire."],
+      body: "Voilà ce que fait BGMail. Ce n’est ni un agenda, ni une messagerie instantanée, ni une suite bureautique. Et c’est un programme conçu pour votre ordinateur, pas une page web dans une fenêtre : il s’ouvre donc vite.",
     },
     accounts: {
       title: "*Tous les comptes* dans une seule boîte",
       body: "Retrouvez vos comptes personnels et professionnels ensemble, dans une seule boîte de réception. Les marques vérifiées apparaissent avec leur propre logo, pour que vous sachiez qui vous écrit.",
-      others: "et d’autres",
+      works: "Fonctionne avec Gmail, iCloud, Yahoo, Fastmail et d’autres. Les comptes Outlook.com et Hotmail ne fonctionnent pas encore.",
     },
     privacy: {
-      title: "Privé par défaut",
-      body: "Vos messages circulent directement entre votre service de messagerie et votre ordinateur. Rien ne passe par des serveurs à nous.",
+      title: "Vos messages n’appartiennent qu’à vous",
+      body: "Ils circulent directement entre votre service de messagerie et votre ordinateur. Rien ne passe par des serveurs à nous.",
       terms: [
-        { label: "Images d’Internet et traceurs", value: "bloqués jusqu’à votre accord" },
-        { label: "Code caché dans les messages", value: "supprimé" },
+        { label: "Images qui vous pistent", value: "bloquées jusqu’à votre accord" },
+        { label: "Programmes cachés dans les messages", value: "jamais exécutés" },
         { label: "Mots de passe", value: "dans le coffre-fort de votre système" },
       ],
     },
     search: {
-      title: "Retrouvez tout message instantanément",
-      body: "Cherchez dans les messages conservés sur votre ordinateur, même sans taper les accents. Si vous préférez le clavier, un raccourci ouvre la liste des actions : tapez ce que vous voulez faire.",
+      title: "Retrouvez le message que vous cherchez",
+      body: "Tapez un nom, un mot ou un bout de phrase. Inutile même de mettre les bons accents.",
     },
     offline: {
       title: "Il marche même sans Internet",
@@ -59,16 +57,14 @@ export const fr: Strings = {
       screenshotAlt: "Fenêtre de rédaction de BGMail : expéditeur, destinataire, objet, texte avec du gras et barre de mise en forme",
     },
     themes: {
-      title: "Thèmes clair et sombre",
-      body: "Passez de l’un à l’autre quand vous voulez.",
+      title: "Clair ou sombre",
+      body: "Choisissez le plus confortable pour vos yeux et changez quand vous voulez.",
     },
-    details: [
-      { title: "Interface en anglais et en portugais", body: "L’application est disponible en anglais et en portugais du Brésil." },
-      { title: "Notifications et mises à jour", body: "Des alertes pour les nouveaux messages, et BGMail se tient à jour." },
-    ],
   },
   download: {
     title: "Télécharger BGMail",
+    updates: "Une fois installé, BGMail cherche et télécharge seul les nouvelles versions.",
+    languages: "Le programme est en anglais et en portugais du Brésil.",
     version: "Version",
     allFiles: "Toutes les versions",
     yourSystem: "Votre système",
@@ -87,6 +83,5 @@ export const fr: Strings = {
     title: "Open source",
     body: "BGMail est conçu au grand jour : chacun peut voir comment il fonctionne, signaler un problème et suivre les nouveautés sur GitHub.",
     repository: "Voir sur GitHub",
-    latest: "Dernière version",
   },
 };
