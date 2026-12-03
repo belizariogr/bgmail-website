@@ -10,6 +10,7 @@ export const zhCn: Strings = {
     language: "语言",
     features: "功能",
     download: "下载",
+    help: "帮助",
     releases: "版本",
   },
   hero: {
@@ -35,6 +36,7 @@ export const zhCn: Strings = {
       title: "*所有账户*，一个收件箱",
       body: "个人和工作账户在同一个收件箱中一起查看。经过验证的品牌会显示自己的徽标，让你知道是谁写来的。",
       works: "支持 Gmail、iCloud、Yahoo、Fastmail 等邮箱。Outlook.com 和 Hotmail 账户暂不支持。",
+      how: "查看如何连接你的账户",
     },
     privacy: {
       title: "你的邮件只属于你",
@@ -78,6 +80,75 @@ export const zhCn: Strings = {
     copyLabel: "复制 Linux 安装命令",
     copiedStatus: "安装命令已复制。",
     packages: "软件包",
+  },
+  help: {
+    title: "如何连接你的账户",
+    steps: [
+      "打开 BGMail。第一次使用时，它会直接请你添加账户。之后请进入“Settings”“Accounts”。",
+      "输入你的邮箱地址。BGMail 认识最常用的邮件服务，会自动填好其余内容。",
+      "输入密码并点击“Connect”。许多服务要求使用应用专用密码：请在下方找到你的服务。",
+    ],
+    passwordTitle: "什么是应用专用密码？",
+    password: "这是邮件服务为单个程序创建的独立密码。BGMail 永远看不到你的主密码，你也可以随时取消这个密码。",
+    official: "官方说明",
+    gmail: [
+      "输入地址，点击“Sign in with Google”。",
+      "浏览器会打开：选择账户并允许访问。",
+      "回到 BGMail：账户已连接。",
+    ],
+    gmailFallback: "如果 Google 阻止访问，或提示未验证该应用，请使用应用专用密码：",
+    gmailPassword: [
+      "如果尚未使用，请在 Google 账号中开启两步验证。",
+      "打开 myaccount.google.com/apppasswords，创建名为 BGMail 的密码。",
+      "在 BGMail 中点击“Use an app password instead”，粘贴 16 个字母（不含空格），然后点击“Connect”。",
+    ],
+    icloud: [
+      "前往 account.apple.com，打开“登录和安全”中的 App 专用密码。你的 Apple 账户需要开启双重认证。",
+      "创建名为 BGMail 的密码，并在 BGMail 中使用。",
+    ],
+    yahoo: [
+      "在浏览器中登录 Yahoo（或 AOL），打开账户的安全页面。",
+      "创建名为 BGMail 的应用密码，并在 BGMail 中使用。",
+    ],
+    outlook: [
+      "暂不支持。Microsoft 只接受通过其自己的页面登录，BGMail 目前还做不到。",
+    ],
+    brazil: [
+      "使用与网站相同的密码。",
+      "如果被拒绝，请在浏览器中打开邮箱，在设置中找到 IMAP，开启后重试。",
+    ],
+    fastmail: [
+      "在 Fastmail 中打开 Settings、Privacy & Security，再打开应用密码。",
+      "创建可访问邮件的密码，并在 BGMail 中使用。Basic 套餐不支持。",
+    ],
+    gmx: [
+      "在浏览器中打开邮箱，在设置中进入 POP3 & IMAP。",
+      "开启访问并保存，然后在 BGMail 中使用你的普通密码。mail.com 仅 Premium 账户可用。",
+    ],
+    zoho: [
+      "在 Zoho Mail 中打开设置、邮件账户，开启 IMAP 访问。免费套餐的新账户没有此功能。",
+      "使用普通密码；如果开启了双重认证，则使用应用专用密码。",
+    ],
+    yandex: [
+      "在 Yandex Mail 中打开设置、邮件程序，允许 IMAP 和应用密码。",
+      "在 Yandex ID 中创建 Mail 类型的应用密码，并在 BGMail 中使用。",
+    ],
+    proton: [
+      "安装 Proton Mail Bridge（包含在 Proton 付费套餐中），登录并保持打开。",
+      "在 BGMail 中使用 Bridge 显示的密码，而不是 Proton 的密码。",
+    ],
+    otherTitle: "公司、学校或自有域名",
+    other: [
+      "输入地址和密码。BGMail 会自动查找服务器。",
+      "如果找不到，请打开“Manual settings”，填写服务商提供的信息。通常为：接收（IMAP）端口 993，使用 TLS；发送（SMTP）端口 587，使用 STARTTLS。",
+      "Google Workspace：如果你的组织允许，请使用 imap.gmail.com 和 smtp.gmail.com 以及应用专用密码。Microsoft 365 暂不支持。",
+    ],
+    troubleTitle: "无法连接？",
+    trouble: [
+      "密码被拒绝：请确认你的服务是否要求应用专用密码或开启 IMAP。",
+      "以前可以，现在不行：更改主密码后，Google 和 Apple 会取消应用专用密码。请创建新密码，并在“Settings”“Accounts”中点击“Update password”。",
+      "无法连接服务器：请检查网络，以及手动设置中的服务器名称和端口。",
+    ],
   },
   openSource: {
     title: "开源",

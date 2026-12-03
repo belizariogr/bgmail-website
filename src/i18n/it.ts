@@ -10,6 +10,7 @@ export const it: Strings = {
     language: "Lingua",
     features: "Funzioni",
     download: "Download",
+    help: "Aiuto",
     releases: "Versioni",
   },
   hero: {
@@ -35,6 +36,7 @@ export const it: Strings = {
       title: "*Tutti gli account* in un’unica posta in arrivo",
       body: "Vedi insieme gli account personali e di lavoro, in un’unica posta in arrivo. I marchi verificati appaiono con il proprio logo, così sai chi ti scrive.",
       works: "Funziona con Gmail, iCloud, Yahoo, Fastmail e altri. Gli account Outlook.com e Hotmail non funzionano ancora.",
+      how: "Guarda come collegare il tuo account",
     },
     privacy: {
       title: "I tuoi messaggi sono solo tuoi",
@@ -78,6 +80,75 @@ export const it: Strings = {
     copyLabel: "Copia il comando di installazione per Linux",
     copiedStatus: "Comando di installazione copiato.",
     packages: "Pacchetti",
+  },
+  help: {
+    title: "Come collegare il tuo account",
+    steps: [
+      "Apri BGMail. La prima volta ti chiede subito l’account. Poi vai in “Settings”, “Accounts”.",
+      "Scrivi il tuo indirizzo e-mail. BGMail conosce i servizi più usati e compila il resto.",
+      "Scrivi la password e fai clic su “Connect”. Molti servizi chiedono una password per le app: trova il tuo qui sotto.",
+    ],
+    passwordTitle: "Che cos’è una password per le app?",
+    password: "È una password a parte, che il tuo servizio di posta crea per un solo programma. BGMail non vede mai la tua password principale, e puoi annullare l’altra quando vuoi.",
+    official: "Istruzioni ufficiali",
+    gmail: [
+      "Scrivi il tuo indirizzo e fai clic su “Sign in with Google”.",
+      "Si apre il browser: scegli l’account e consenti l’accesso.",
+      "Torna a BGMail: l’account è collegato.",
+    ],
+    gmailFallback: "Se Google blocca l’accesso o avvisa di non aver verificato l’app, usa una password per le app:",
+    gmailPassword: [
+      "Attiva la verifica in due passaggi nel tuo Account Google, se non la usi ancora.",
+      "Apri myaccount.google.com/apppasswords e crea una password con il nome BGMail.",
+      "In BGMail fai clic su “Use an app password instead”, incolla le 16 lettere senza spazi e fai clic su “Connect”.",
+    ],
+    icloud: [
+      "Vai su account.apple.com e apri la sezione accesso e sicurezza, password specifiche per le app. Il tuo Apple Account deve avere l’autenticazione a due fattori.",
+      "Crea una password con il nome BGMail e usala in BGMail.",
+    ],
+    yahoo: [
+      "Accedi a Yahoo (o AOL) dal browser e apri la pagina di sicurezza dell’account.",
+      "Crea una password per le app con il nome BGMail e usala in BGMail.",
+    ],
+    outlook: [
+      "Non funziona ancora. Microsoft accetta l’accesso solo dalla propria pagina, e BGMail non lo fa ancora.",
+    ],
+    brazil: [
+      "Usa la stessa password del sito.",
+      "Se viene rifiutata, apri la posta nel browser, cerca IMAP nelle impostazioni, attivalo e riprova.",
+    ],
+    fastmail: [
+      "In Fastmail apri Settings, Privacy & Security e poi le password per le app.",
+      "Crea una password con accesso alla posta e usala in BGMail. Il piano Basic non lo permette.",
+    ],
+    gmx: [
+      "Apri la posta nel browser e, nelle impostazioni, vai in POP3 & IMAP.",
+      "Attiva l’accesso, salva e usa la tua password normale in BGMail. Su mail.com possono farlo solo gli account Premium.",
+    ],
+    zoho: [
+      "In Zoho Mail apri le impostazioni, gli account di posta, e attiva l’accesso IMAP. I nuovi account gratuiti non ce l’hanno.",
+      "Usa la tua password normale o, con l’autenticazione a due fattori, una password per le app.",
+    ],
+    yandex: [
+      "In Yandex Mail apri le impostazioni, programmi di posta, e consenti IMAP e le password per le app.",
+      "Nel tuo Yandex ID crea una password per le app di tipo Mail e usala in BGMail.",
+    ],
+    proton: [
+      "Installa Proton Mail Bridge, incluso nei piani a pagamento di Proton, accedi e lascialo aperto.",
+      "In BGMail usa la password mostrata da Bridge, non quella di Proton.",
+    ],
+    otherTitle: "Azienda, scuola o dominio proprio",
+    other: [
+      "Scrivi l’indirizzo e la password. BGMail cerca i server da solo.",
+      "Se non li trova, apri “Manual settings” e inserisci i dati del tuo provider. Di solito: ricezione (IMAP) sulla porta 993 con TLS e invio (SMTP) sulla porta 587 con STARTTLS.",
+      "Google Workspace: usa imap.gmail.com e smtp.gmail.com con una password per le app, se la tua organizzazione lo consente. Microsoft 365 non funziona ancora.",
+    ],
+    troubleTitle: "Non si è collegato?",
+    trouble: [
+      "Password rifiutata: verifica se il tuo servizio chiede una password per le app o l’attivazione di IMAP.",
+      "Funzionava e ha smesso: Google e Apple annullano le password per le app quando cambi quella principale. Creane un’altra e fai clic su “Update password” in “Settings”, “Accounts”.",
+      "Server non raggiunto: controlla la connessione e, nelle impostazioni manuali, il nome e la porta del server.",
+    ],
   },
   openSource: {
     title: "Open source",

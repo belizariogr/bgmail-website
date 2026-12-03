@@ -15,6 +15,10 @@
   and simple e-mail client that doesn't set out to be anything else. Only the Linux card has a command.
 - Each block says one thing a person would care about, and its picture shows that same thing: no feature lists,
   nothing any mail program does. What doesn't work yet and would mislead (Outlook.com and Hotmail) is said.
+- The help (`#help`) says how to add each kind of account as the app does it today: its buttons have the app's own
+  words (`crates/bgmail/src/locale.rs`; English outside Portuguese), its services follow
+  `crates/protocols/src/presets.rs`, and each links to the service's own page. There IMAP, SMTP and the like are
+  allowed: they are what people read in those services.
 - Arabic runs right to left: use logical CSS properties (`inline-start`), and `dir="ltr"` on commands,
   shortcuts and file extensions.
 - Only state what the app does today: check its repository (`TODO.md`) before adding a feature.

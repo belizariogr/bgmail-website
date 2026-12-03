@@ -10,6 +10,7 @@ export const ja: Strings = {
     language: "言語",
     features: "機能",
     download: "ダウンロード",
+    help: "ヘルプ",
     releases: "リリース",
   },
   hero: {
@@ -35,6 +36,7 @@ export const ja: Strings = {
       title: "*すべてのアカウント*をひとつの受信トレイに",
       body: "個人用と仕事用のアカウントを、ひとつの受信トレイでまとめて見られます。認証されたブランドは自社のロゴで表示されるので、誰からのメールかがわかります。",
       works: "Gmail、iCloud、Yahoo、Fastmail などで使えます。Outlook.com と Hotmail のアカウントにはまだ対応していません。",
+      how: "アカウントのつなぎ方を見る",
     },
     privacy: {
       title: "あなたのメールは、あなただけのもの",
@@ -78,6 +80,75 @@ export const ja: Strings = {
     copyLabel: "Linux のインストールコマンドをコピー",
     copiedStatus: "インストールコマンドをコピーしました。",
     packages: "パッケージ",
+  },
+  help: {
+    title: "アカウントのつなぎ方",
+    steps: [
+      "BGMail を開きます。初回はすぐにアカウントを尋ねられます。2 回目以降は「Settings」の「Accounts」へ進みます。",
+      "メールアドレスを入力します。BGMail はよく使われるサービスを知っていて、残りを自動で入力します。",
+      "パスワードを入力して「Connect」をクリックします。多くのサービスではアプリパスワードが必要です。下からお使いのサービスを探してください。",
+    ],
+    passwordTitle: "アプリパスワードとは？",
+    password: "メールサービスがひとつのソフトのためだけに作る、別のパスワードです。BGMail がメインのパスワードを見ることはなく、アプリパスワードはいつでも取り消せます。",
+    official: "公式の説明",
+    gmail: [
+      "アドレスを入力し、「Sign in with Google」をクリックします。",
+      "ブラウザーが開いたら、アカウントを選んでアクセスを許可します。",
+      "BGMail に戻ると、アカウントがつながっています。",
+    ],
+    gmailFallback: "Google がアクセスをブロックしたり、アプリが未確認だと警告したりした場合は、アプリパスワードを使います。",
+    gmailPassword: [
+      "まだの場合は、Google アカウントで 2 段階認証プロセスをオンにします。",
+      "myaccount.google.com/apppasswords を開き、BGMail という名前でパスワードを作ります。",
+      "BGMail で「Use an app password instead」をクリックし、16 文字を空白なしで貼り付けて「Connect」をクリックします。",
+    ],
+    icloud: [
+      "account.apple.com で「サインインとセキュリティ」のアプリ用パスワードを開きます。Apple アカウントの 2 ファクタ認証が必要です。",
+      "BGMail という名前でパスワードを作り、BGMail で使います。",
+    ],
+    yahoo: [
+      "ブラウザーで Yahoo（または AOL）にサインインし、アカウントのセキュリティページを開きます。",
+      "BGMail という名前でアプリパスワードを作り、BGMail で使います。",
+    ],
+    outlook: [
+      "まだ使えません。Microsoft は自社のページからのサインインしか受け付けず、BGMail はまだ対応していません。",
+    ],
+    brazil: [
+      "ウェブサイトと同じパスワードを使います。",
+      "拒否された場合は、ブラウザーでメールを開き、設定で IMAP を探してオンにし、もう一度試してください。",
+    ],
+    fastmail: [
+      "Fastmail で Settings、Privacy & Security の順に開き、アプリパスワードに進みます。",
+      "メールにアクセスできるパスワードを作り、BGMail で使います。Basic プランでは使えません。",
+    ],
+    gmx: [
+      "ブラウザーでメールを開き、設定の POP3 & IMAP に進みます。",
+      "アクセスをオンにして保存し、BGMail で通常のパスワードを使います。mail.com では Premium アカウントだけが使えます。",
+    ],
+    zoho: [
+      "Zoho Mail の設定でメールアカウントを開き、IMAP アクセスをオンにします。無料プランの新しいアカウントでは使えません。",
+      "通常のパスワードを使います。2 要素認証を使っている場合はアプリパスワードを使います。",
+    ],
+    yandex: [
+      "Yandex Mail の設定でメールソフトの項目を開き、IMAP とアプリパスワードを許可します。",
+      "Yandex ID で Mail 用のアプリパスワードを作り、BGMail で使います。",
+    ],
+    proton: [
+      "Proton の有料プランに含まれる Proton Mail Bridge をインストールし、サインインして開いたままにします。",
+      "BGMail では Proton のパスワードではなく、Bridge に表示されるパスワードを使います。",
+    ],
+    otherTitle: "会社、学校、独自ドメイン",
+    other: [
+      "アドレスとパスワードを入力します。BGMail がサーバーを自動で探します。",
+      "見つからない場合は「Manual settings」を開き、プロバイダーから案内された情報を入力します。一般的には、受信（IMAP）がポート 993 と TLS、送信（SMTP）がポート 587 と STARTTLS です。",
+      "Google Workspace は、組織が許可していれば、imap.gmail.com と smtp.gmail.com をアプリパスワードで使います。Microsoft 365 はまだ使えません。",
+    ],
+    troubleTitle: "つながらないときは",
+    trouble: [
+      "パスワードが拒否された：アプリパスワードや IMAP の有効化が必要なサービスか確認してください。",
+      "使えていたのに使えなくなった：メインのパスワードを変えると、Google と Apple はアプリパスワードを取り消します。新しく作り、「Settings」の「Accounts」で「Update password」をクリックしてください。",
+      "サーバーに届かない：インターネット接続と、手動設定のサーバー名とポートを確認してください。",
+    ],
   },
   openSource: {
     title: "オープンソース",
