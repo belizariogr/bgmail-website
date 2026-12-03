@@ -1,8 +1,8 @@
 # BGMail website
 
 Homepage of [BGMail](https://github.com/belizariogr/bgmail), built with [Astro](https://astro.build)
-and served by Cloudflare Pages, with one function. Each of its 12 languages has an
-address (`/en/`, `/pt-br/`, `/ja/`…), and `/` is the page in the visitor's one.
+and served by Cloudflare Pages, with one function. It is one address, `/`, in 12
+languages: the language is a state of the page, never part of the address.
 
 This repository lives in the `website/` folder of the app's checkout, which ignores it:
 
@@ -31,10 +31,12 @@ release page. The file names are in `src/lib/releases.ts` and follow the app's `
 
 ## Languages
 
-`/` answers with the page itself, without a redirect. Its language is, in order: the language chosen in the menu (cookie `lang`), the main language of
-the visitor's country (Cloudflare's `request.cf.country`; the browser picks where there are several), the
-browser's, English. The rules and the countries are in `src/lib/locales.ts`, the texts in `src/i18n/`. To
-add a language: its entry in `LOCALES`, its countries, and its file in `src/i18n/`, listed in `index.ts`.
+`/` answers with the page itself, without a redirect. Its language is, in order: the one chosen in the menu
+(cookie `lang`), the main language of the visitor's country (Cloudflare's `request.cf.country`; the browser
+picks where there are several), the browser's, English. The menu changes the page in place and keeps the
+choice in `localStorage` and in the cookie, which the server reads.
+
+The rules and the countries are in `src/lib/locales.ts`, the texts in `src/i18n/`. To add a language: its entry in `LOCALES`, its countries, and its file in `src/i18n/`, listed in `index.ts`.
 
 ## Publishing (once)
 

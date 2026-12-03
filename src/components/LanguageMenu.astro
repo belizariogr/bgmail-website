@@ -1,5 +1,5 @@
 ---
-import { LOCALE_CODES, LOCALES, localePath, type Locale } from "../lib/locales.ts";
+import { LOCALE_CODES, LOCALES, type Locale } from "../lib/locales.ts";
 
 interface Props {
   locale: Locale;
@@ -20,15 +20,14 @@ const { locale, label } = Astro.props;
       {
         LOCALE_CODES.map((code) => (
           <li>
-            <a
-              href={localePath(code)}
+            <button
+              type="button"
               lang={LOCALES[code].lang}
-              hreflang={LOCALES[code].lang}
-              data-locale={code}
-              aria-current={code === locale ? "page" : undefined}
+              data-set-locale={code}
+              aria-current={code === locale ? "true" : undefined}
             >
               {LOCALES[code].name}
-            </a>
+            </button>
           </li>
         ))
       }

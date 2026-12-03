@@ -40,8 +40,9 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
 
   if (pathname === "/") {
     const cookie = request.headers.get("cookie") ?? "";
+    const chosen = cookie.match(new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=([^;]*)`))?.[1];
     const locale = pickLocale({
-      chosen: cookie.match(new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=([^;]*)`))?.[1],
+      chosen,
       country: deps.country,
       acceptLanguage: request.headers.get("accept-language"),
     });
@@ -50,6 +51,10 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
     const headers = new Headers(page.headers);
     headers.set("cache-control", "private, no-cache");
     headers.set("content-language", LOCALES[locale].lang);
+    // Safari keeps a script's cookie for 7 days, and the server's for as long as it says.
+    if (chosen === locale) {
+      headers.append("set-cookie", `${LOCALE_COOKIE}=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`);
+    }
     return new Response(page.body, { status: page.status, headers });
   }
 

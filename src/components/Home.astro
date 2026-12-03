@@ -1,7 +1,7 @@
 ---
 import { strings } from "../i18n/index.ts";
 import Base from "../layouts/Base.astro";
-import { type Locale, localePath } from "../lib/locales.ts";
+import { type Locale } from "../lib/locales.ts";
 import { primaryTarget } from "../lib/platform.ts";
 import {
   downloadPath,
@@ -63,7 +63,7 @@ const packages = [
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href={localePath(locale)}>
+      <a class="brand" href="/">
         <img class="brand-icon" src="/icon.svg" alt="" width="28" height="28" />
         <span class="brand-name">BGMail</span>
       </a>

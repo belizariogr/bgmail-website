@@ -1,19 +1,21 @@
-import { LOCALE_COOKIE } from "../lib/locales.ts";
 import { primaryTarget } from "../lib/platform.ts";
 import { downloadPath } from "../lib/releases.ts";
+import { enableLanguages } from "./language.ts";
 
 const root = document.documentElement;
 
-/** Only Chromium tells the CPU: on an Intel Mac, its file becomes the main one. */
-async function preferIntelMac() {
-  if (root.dataset.os !== "macos" || !navigator.userAgentData) return;
+/** Only Chromium tells the CPU. */
+async function isIntelMac(): Promise<boolean> {
+  if (root.dataset.os !== "macos" || !navigator.userAgentData) return false;
   const { architecture } = await navigator.userAgentData.getHighEntropyValues(["architecture"]);
-  const target = primaryTarget("macos", architecture);
-  if (target !== "macos-x64") return;
+  return primaryTarget("macos", architecture) === "macos-x64";
+}
 
+/** On an Intel Mac, its file becomes the main one. */
+function preferIntelMac() {
   const hero = document.querySelector<HTMLAnchorElement>("[data-mac-download]");
   const cpu = document.querySelector<HTMLElement>("[data-mac-cpu]");
-  if (hero) hero.href = downloadPath(target);
+  if (hero) hero.href = downloadPath("macos-x64");
   if (cpu) cpu.textContent = cpu.dataset.macCpu ?? "";
   for (const button of document.querySelectorAll("#download-macos .btn")) {
     button.classList.toggle("btn-primary");
@@ -21,11 +23,12 @@ async function preferIntelMac() {
   }
 }
 
-/** The pages carry the version of when they were built; this is today's. */
-async function showLatestVersion() {
+async function latestVersion(): Promise<string | undefined> {
   const response = await fetch("/api/version");
-  if (!response.ok) return;
-  const { version } = (await response.json()) as { version: string };
+  return response.ok ? ((await response.json()) as { version: string }).version : undefined;
+}
+
+function showVersion(version: string) {
   for (const element of document.querySelectorAll<HTMLElement>("[data-version]")) {
     element.textContent = version;
   }
@@ -36,7 +39,6 @@ function enableCopy(button: HTMLButtonElement) {
   const label = button.querySelector(".copy-label");
   const status = document.getElementById("copy-status");
   if (!command || !label || !status) return;
-  const { copy = "", copied = "", status: announcement = "" } = button.dataset;
   let reset: number | undefined;
 
   button.addEventListener("click", async () => {
@@ -47,34 +49,42 @@ function enableCopy(button: HTMLButtonElement) {
       getSelection()?.selectAllChildren(command);
       return;
     }
+    // Read now: the language may have changed.
+    const { copied = "", status: announcement = "" } = button.dataset;
     label.textContent = copied;
     status.textContent = announcement;
     clearTimeout(reset);
     reset = window.setTimeout(() => {
-      label.textContent = copy;
+      label.textContent = button.dataset.copy ?? "";
       status.textContent = "";
     }, 2000);
   });
 }
 
-/** Remembers the chosen language for the next visit to `/`, and closes the menu. */
-function enableLanguageMenu(menu: HTMLDetailsElement) {
-  menu.addEventListener("click", ({ target }) => {
-    const locale = (target as Element).closest<HTMLElement>("[data-locale]")?.dataset.locale;
-    if (locale) document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
-  });
-  document.addEventListener("click", ({ target }) => {
-    if (!menu.contains(target as Node)) menu.open = false;
-  });
-  menu.addEventListener("keydown", ({ key }) => {
-    if (key !== "Escape" || !menu.open) return;
-    menu.open = false;
-    menu.querySelector("summary")?.focus();
+document.querySelectorAll<HTMLButtonElement>(".btn-copy").forEach(enableCopy);
+
+// What is learned here refines the page as it was built, in each language shown.
+// A failure leaves the page as it is.
+let intelMac = false;
+let version: string | undefined;
+
+const menu = document.querySelector<HTMLDetailsElement>(".lang-menu");
+if (menu) {
+  enableLanguages(menu, () => {
+    if (intelMac) preferIntelMac();
+    if (version) showVersion(version);
   });
 }
 
-document.querySelectorAll<HTMLDetailsElement>(".lang-menu").forEach(enableLanguageMenu);
-document.querySelectorAll<HTMLButtonElement>(".btn-copy").forEach(enableCopy);
-// Both only refine what the page already shows, so a failure changes nothing.
-preferIntelMac().catch(() => {});
-showLatestVersion().catch(() => {});
+isIntelMac()
+  .then((intel) => {
+    intelMac = intel;
+    if (intel) preferIntelMac();
+  })
+  .catch(() => {});
+latestVersion()
+  .then((latest) => {
+    version = latest;
+    if (latest) showVersion(latest);
+  })
+  .catch(() => {});

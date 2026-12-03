@@ -6,7 +6,7 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "../styles/global.css";
 import { strings } from "../i18n/index.ts";
-import { LOCALE_CODES, LOCALES, localePath, type Locale } from "../lib/locales.ts";
+import { LOCALES, type Locale } from "../lib/locales.ts";
 import { detectOs } from "../lib/platform.ts";
 
 interface Props {
@@ -29,7 +29,7 @@ const absolute = (path: string) => Astro.site && new URL(path, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang={LOCALES[locale].lang} dir={LOCALES[locale].dir} data-os="unknown">
+<html lang={LOCALES[locale].lang} dir={LOCALES[locale].dir} data-locale={locale} data-os="unknown">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,12 +44,8 @@ const absolute = (path: string) => Astro.site && new URL(path, Astro.site).href;
     {
       Astro.site && indexed && (
         <>
-          <link rel="canonical" href={absolute(localePath(locale))} />
-          {LOCALE_CODES.map((code) => (
-            <link rel="alternate" hreflang={LOCALES[code].lang} href={absolute(localePath(code))} />
-          ))}
-          <link rel="alternate" hreflang="x-default" href={absolute("/")} />
-          <meta property="og:url" content={absolute(localePath(locale))} />
+          <link rel="canonical" href={absolute("/")} />
+          <meta property="og:url" content={absolute("/")} />
           <meta property="og:image" content={absolute("/og.png")} />
           <meta name="twitter:card" content="summary_large_image" />
         </>

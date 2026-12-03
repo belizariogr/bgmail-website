@@ -19,15 +19,19 @@ export type Locale = keyof typeof LOCALES;
 export const LOCALE_CODES = Object.keys(LOCALES) as Locale[];
 export const DEFAULT_LOCALE: Locale = "en";
 
-/** Cookie with the language chosen in the menu. */
+/** The language chosen in the menu: the name of its cookie and of its `localStorage` key. */
 export const LOCALE_COOKIE = "lang";
 
 export function isLocale(value: string): value is Locale {
   return Object.hasOwn(LOCALES, value);
 }
 
+/**
+ * Where a language's built page is. Visitors don't see this address: the server
+ * answers `/` with the page, and the language menu takes its text from it.
+ */
 export function localePath(locale: Locale): string {
-  return `/${locale}/`;
+  return `/lang/${locale}/`;
 }
 
 /**

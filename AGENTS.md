@@ -3,6 +3,10 @@
 - Astro, static output, no UI framework and no CSS framework. The only server code is
   `functions/` (Cloudflare Pages) and `src/lib/server.ts`. `/` answers with the visitor's language itself:
   never a redirect or a page in between.
+- The language is a state of the page: one address, changed in place (`src/scripts/language.ts`) from the
+  built pages in `/lang/<code>/`, which nobody links to. The choice is kept in `localStorage` and in a cookie,
+  with which the server sends the next visit in it. The languages share their markup, or the change loses
+  its elements.
 - Every user-facing text is in `src/i18n/`, in every language of `src/lib/locales.ts` (the 404 page is in
   English): a change to one is a change to all. The app itself is only in English and Brazilian Portuguese,
   and the pages say so.

@@ -57,11 +57,15 @@ test("the root is the page in the visitor's language, without a redirect", async
 
   const brazil = await visit("BR", { "accept-language": "en-US" });
   assert.equal(brazil.status, 200);
-  assert.equal(await brazil.text(), "/pt-br/");
+  assert.equal(await brazil.text(), "/lang/pt-br/");
   assert.equal(brazil.headers.get("content-language"), "pt-BR");
   assert.equal(brazil.headers.get("cache-control"), "private, no-cache");
   assert.equal(brazil.headers.get("etag"), "x");
 
-  assert.equal(await (await visit("BR", { cookie: "a=b; lang=de; c=d" })).text(), "/de/");
-  assert.equal(await (await visit("JP", { cookie: "lang=//evil.test" })).text(), "/ja/");
+  assert.equal(brazil.headers.get("set-cookie"), null);
+
+  const chosen = await visit("BR", { cookie: "a=b; lang=de; c=d" });
+  assert.match(chosen.headers.get("set-cookie") ?? "", /^lang=de; .*Max-Age=31536000/);
+  assert.equal(await chosen.text(), "/lang/de/");
+  assert.equal(await (await visit("JP", { cookie: "lang=//evil.test" })).text(), "/lang/ja/");
 });
