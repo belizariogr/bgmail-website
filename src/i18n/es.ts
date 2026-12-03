@@ -27,31 +27,41 @@ export const es: Strings = {
   },
   features: {
     title: "Discreto a la vista, rápido en el uso.",
-    rows: [
-      {
-        title: "Nativo, no un navegador",
-        spec: "11 a 18 MB · Rust y GPUI",
-        body: "Hecho directamente sobre GPUI, el framework de interfaz por GPU del editor Zed. Sin navegador integrado, BGMail abre rápido y la descarga es pequeña.",
-      },
-      {
-        title: "Todas las cuentas en una bandeja",
-        spec: "Gmail · iCloud · Yahoo · Fastmail · IMAP/SMTP",
-        body: "Cuentas personales y de trabajo juntas en una bandeja de entrada unificada. Los mensajes HTML se muestran de forma nativa, los remitentes con marca verificada enseñan su logotipo (BIMI) y el editor admite formato, imágenes y firmas.",
-      },
-      {
-        title: "Privado por defecto",
-        spec: "Conexión directa · Llavero del sistema",
-        body: "BGMail se conecta directamente a tu proveedor, sin ningún servidor nuestro en medio. Las imágenes remotas y los píxeles de seguimiento se bloquean hasta que los permitas, el HTML de los mensajes se depura y las contraseñas se guardan en el llavero del sistema.",
-      },
-      {
-        title: "Búsqueda instantánea y uso con teclado",
-        spec: null,
-        body: "Busca en todos los mensajes sincronizados, en tu propio equipo, con o sin acentos. Recorre tu correo con el teclado o abre la paleta de comandos para ejecutar una acción por su nombre.",
-      },
-    ],
-    detailsLabel: "Otros detalles",
+    native: {
+      title: "Nativo, no un navegador",
+      unit: "MB",
+      spec: "11 a 18 MB · Rust y GPUI",
+      body: "Hecho directamente sobre GPUI, el framework de interfaz por GPU del editor Zed. Sin navegador integrado, BGMail abre rápido y la descarga es pequeña.",
+    },
+    accounts: {
+      title: "Todas las cuentas en una bandeja",
+      body: "Cuentas personales y de trabajo juntas en una bandeja de entrada unificada. Los mensajes HTML se muestran de forma nativa y los remitentes con marca verificada enseñan su logotipo (BIMI).",
+    },
+    privacy: {
+      title: "Privado por defecto",
+      body: "BGMail se conecta directamente a tu proveedor, sin ningún servidor nuestro en medio.",
+      computer: "Tu equipo",
+      provider: "Tu proveedor",
+      terms: [
+        { label: "Imágenes remotas y rastreadores", value: "bloqueados hasta que los permitas" },
+        { label: "HTML de los mensajes", value: "depurado" },
+        { label: "Contraseñas", value: "en el llavero del sistema" },
+      ],
+    },
+    search: {
+      title: "Búsqueda instantánea y uso con teclado",
+      body: "Busca en todos los mensajes sincronizados, en tu propio equipo, con o sin acentos. Recorre tu correo con el teclado o abre la paleta de comandos para ejecutar una acción por su nombre.",
+    },
+    composer: {
+      title: "Un editor con formato, imágenes y firmas",
+      body: "Negrita, listas, alineación y colores, imágenes en el cuerpo del mensaje y una firma para cada cuenta.",
+      screenshotAlt: "Ventana de redacción de BGMail: remitente, destinatario, asunto, texto con negrita y la barra de formato",
+    },
+    themes: {
+      title: "Temas claro y oscuro",
+      body: "Cambia de uno a otro cuando quieras.",
+    },
     details: [
-      { title: "Temas claro y oscuro", body: "Cambia de uno a otro cuando quieras." },
       { title: "Interfaz en inglés y portugués", body: "La aplicación está disponible en inglés y portugués de Brasil." },
       { title: "Notificaciones y actualizaciones", body: "Avisos de correo nuevo, y BGMail se mantiene al día." },
     ],

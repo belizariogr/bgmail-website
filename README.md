@@ -20,6 +20,8 @@ npm test          # platform and language detection, release files, Worker
 npm run check     # types
 ```
 
+Stop `npm run preview` before building again: the running Worker loses the replaced `dist/` and answers 404.
+
 ## Downloads
 
 Buttons link to `/download/<target>` (`macos-arm64`, `windows-exe`, `linux-deb`…). The Worker finds the

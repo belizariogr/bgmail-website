@@ -27,31 +27,41 @@ export const zhCn: Strings = {
   },
   features: {
     title: "外观安静，用起来快。",
-    rows: [
-      {
-        title: "原生应用，而非浏览器",
-        spec: "11 至 18 MB · Rust 和 GPUI",
-        body: "直接构建在 GPUI 之上，也就是 Zed 编辑器所用的 GPU 界面框架。没有内置浏览器，因此 BGMail 启动快，下载体积小。",
-      },
-      {
-        title: "所有账户，一个收件箱",
-        spec: "Gmail · iCloud · Yahoo · Fastmail · IMAP/SMTP",
-        body: "个人和工作账户并排显示在统一收件箱中。HTML 邮件以原生方式呈现，品牌经过验证的发件人会显示徽标（BIMI），编辑器支持格式、图片和签名。",
-      },
-      {
-        title: "默认保护隐私",
-        spec: "直接连接 · 系统钥匙串",
-        body: "BGMail 直接连接你的邮件服务商，中间没有我们的服务器。远程图片和跟踪像素在你允许之前一律屏蔽，邮件 HTML 会经过清理，密码保存在系统钥匙串中。",
-      },
-      {
-        title: "即时搜索与键盘操作",
-        spec: null,
-        body: "在本机搜索所有已同步的邮件，带不带重音符号都可以。用键盘浏览邮件，或打开命令面板按名称执行操作。",
-      },
-    ],
-    detailsLabel: "其他细节",
+    native: {
+      title: "原生应用，而非浏览器",
+      unit: "MB",
+      spec: "11 至 18 MB · Rust 和 GPUI",
+      body: "直接构建在 GPUI 之上，也就是 Zed 编辑器所用的 GPU 界面框架。没有内置浏览器，因此 BGMail 启动快，下载体积小。",
+    },
+    accounts: {
+      title: "所有账户，一个收件箱",
+      body: "个人和工作账户并排显示在统一收件箱中。HTML 邮件以原生方式呈现，品牌经过验证的发件人会显示徽标（BIMI）。",
+    },
+    privacy: {
+      title: "默认保护隐私",
+      body: "BGMail 直接连接你的邮件服务商，中间没有我们的服务器。",
+      computer: "你的电脑",
+      provider: "你的邮件服务商",
+      terms: [
+        { label: "远程图片和跟踪器", value: "在你允许之前一律屏蔽" },
+        { label: "邮件 HTML", value: "经过清理" },
+        { label: "密码", value: "保存在系统钥匙串中" },
+      ],
+    },
+    search: {
+      title: "即时搜索与键盘操作",
+      body: "在本机搜索所有已同步的邮件，带不带重音符号都可以。用键盘浏览邮件，或打开命令面板按名称执行操作。",
+    },
+    composer: {
+      title: "支持格式、图片和签名的编辑器",
+      body: "粗体、列表、对齐和颜色，正文内嵌图片，每个账户都有自己的签名。",
+      screenshotAlt: "BGMail 的写信窗口：发件人、收件人、主题、带粗体的正文和格式工具栏",
+    },
+    themes: {
+      title: "浅色和深色主题",
+      body: "随时切换。",
+    },
     details: [
-      { title: "浅色和深色主题", body: "随时切换。" },
       { title: "英语和葡萄牙语界面", body: "应用提供英语和巴西葡萄牙语界面。" },
       { title: "通知与更新", body: "新邮件提醒，BGMail 会自动保持最新。" },
     ],

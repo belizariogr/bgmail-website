@@ -27,31 +27,41 @@ export const fr: Strings = {
   },
   features: {
     title: "Discret à l’écran, rapide à l’usage.",
-    rows: [
-      {
-        title: "Natif, pas un navigateur",
-        spec: "11 à 18 Mo · Rust et GPUI",
-        body: "Conçu directement sur GPUI, le framework d’interface GPU de l’éditeur Zed. Sans navigateur intégré, BGMail s’ouvre vite et le téléchargement reste léger.",
-      },
-      {
-        title: "Tous les comptes dans une seule boîte",
-        spec: "Gmail · iCloud · Yahoo · Fastmail · IMAP/SMTP",
-        body: "Comptes personnels et professionnels côte à côte dans une boîte de réception unifiée. Les messages HTML s’affichent nativement, les expéditeurs dont la marque est vérifiée montrent leur logo (BIMI) et l’éditeur gère la mise en forme, les images et les signatures.",
-      },
-      {
-        title: "Privé par défaut",
-        spec: "Connexion directe · Trousseau du système",
-        body: "BGMail se connecte directement à votre fournisseur, sans aucun serveur à nous entre les deux. Les images distantes et les pixels espions restent bloqués jusqu’à votre accord, le HTML des messages est assaini et les mots de passe restent dans le trousseau du système.",
-      },
-      {
-        title: "Recherche instantanée et clavier",
-        spec: null,
-        body: "Cherchez dans tous les messages synchronisés, sur votre ordinateur, avec ou sans accents. Parcourez votre courrier au clavier ou ouvrez la palette de commandes pour lancer une action par son nom.",
-      },
-    ],
-    detailsLabel: "Autres détails",
+    native: {
+      title: "Natif, pas un navigateur",
+      unit: "Mo",
+      spec: "11 à 18 Mo · Rust et GPUI",
+      body: "Conçu directement sur GPUI, le framework d’interface GPU de l’éditeur Zed. Sans navigateur intégré, BGMail s’ouvre vite et le téléchargement reste léger.",
+    },
+    accounts: {
+      title: "Tous les comptes dans une seule boîte",
+      body: "Comptes personnels et professionnels côte à côte dans une boîte de réception unifiée. Les messages HTML s’affichent nativement, et les expéditeurs dont la marque est vérifiée montrent leur logo (BIMI).",
+    },
+    privacy: {
+      title: "Privé par défaut",
+      body: "BGMail se connecte directement à votre fournisseur, sans aucun serveur à nous entre les deux.",
+      computer: "Votre ordinateur",
+      provider: "Votre fournisseur",
+      terms: [
+        { label: "Images distantes et traceurs", value: "bloqués jusqu’à votre accord" },
+        { label: "HTML des messages", value: "assaini" },
+        { label: "Mots de passe", value: "dans le trousseau du système" },
+      ],
+    },
+    search: {
+      title: "Recherche instantanée et clavier",
+      body: "Cherchez dans tous les messages synchronisés, sur votre ordinateur, avec ou sans accents. Parcourez votre courrier au clavier ou ouvrez la palette de commandes pour lancer une action par son nom.",
+    },
+    composer: {
+      title: "Un éditeur avec mise en forme, images et signatures",
+      body: "Gras, listes, alignement et couleurs, images dans le corps du message et une signature pour chaque compte.",
+      screenshotAlt: "Fenêtre de rédaction de BGMail : expéditeur, destinataire, objet, texte avec du gras et barre de mise en forme",
+    },
+    themes: {
+      title: "Thèmes clair et sombre",
+      body: "Passez de l’un à l’autre quand vous voulez.",
+    },
     details: [
-      { title: "Thèmes clair et sombre", body: "Passez de l’un à l’autre quand vous voulez." },
       { title: "Interface en anglais et en portugais", body: "L’application est disponible en anglais et en portugais du Brésil." },
       { title: "Notifications et mises à jour", body: "Des alertes pour les nouveaux messages, et BGMail se tient à jour." },
     ],

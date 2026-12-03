@@ -27,31 +27,41 @@ export const en = {
   },
   features: {
     title: "Quiet by design, fast in practice.",
-    rows: [
-      {
-        title: "Native, not a browser",
-        spec: "11 to 18 MB · Rust and GPUI",
-        body: "Built directly on GPUI, the GPU UI framework behind the Zed editor. There is no bundled browser and no web runtime, so BGMail starts quickly and stays a small download.",
-      },
-      {
-        title: "All accounts in one inbox",
-        spec: "Gmail · iCloud · Yahoo · Fastmail · IMAP/SMTP",
-        body: "Keep personal and work accounts side by side in a unified inbox. HTML mail renders natively, senders with a verified brand show their logo (BIMI), and the composer handles formatting, images and signatures.",
-      },
-      {
-        title: "Private by default",
-        spec: "Direct connection · System keychain",
-        body: "BGMail connects straight to your mail provider, with no server of ours in between. Remote images and tracking pixels stay blocked until you allow them, message HTML is sanitized, and passwords stay in your system keychain.",
-      },
-      {
-        title: "Instant search and keyboard flow",
-        spec: null,
-        body: "Search every synced message locally, with or without accents. Move through your mail from the keyboard, or open the command palette to run an action by name.",
-      },
-    ],
-    detailsLabel: "Additional details",
+    native: {
+      title: "Native, not a browser",
+      unit: "MB",
+      spec: "11 to 18 MB · Rust and GPUI",
+      body: "Built directly on GPUI, the GPU UI framework behind the Zed editor. There is no bundled browser and no web runtime, so BGMail starts quickly and stays a small download.",
+    },
+    accounts: {
+      title: "All accounts in one inbox",
+      body: "Keep personal and work accounts side by side in a unified inbox. HTML mail renders natively, and senders with a verified brand show their logo (BIMI).",
+    },
+    privacy: {
+      title: "Private by default",
+      body: "BGMail connects straight to your mail provider, with no server of ours in between.",
+      computer: "Your computer",
+      provider: "Your mail provider",
+      terms: [
+        { label: "Remote images and trackers", value: "blocked until you allow them" },
+        { label: "Message HTML", value: "sanitized" },
+        { label: "Passwords", value: "in your system keychain" },
+      ],
+    },
+    search: {
+      title: "Instant search and keyboard flow",
+      body: "Search every synced message locally, with or without accents. Move through your mail from the keyboard, or open the command palette to run an action by name.",
+    },
+    composer: {
+      title: "A composer with formatting, images and signatures",
+      body: "Bold, lists, alignment and colors, images in the body of the message and a signature for each account.",
+      screenshotAlt: "BGMail's compose window: sender, recipient, subject, text with bold and the formatting bar",
+    },
+    themes: {
+      title: "Light and dark themes",
+      body: "Switch between them whenever you like.",
+    },
     details: [
-      { title: "Light and dark themes", body: "Switch between them whenever you like." },
       { title: "English and Brazilian Portuguese", body: "The whole interface in both languages." },
       { title: "Notifications and updates", body: "Alerts for new mail, and BGMail keeps itself up to date." },
     ],

@@ -9,5 +9,13 @@
 - Only state what the app does today: check its repository (`TODO.md`) before adding a feature.
 - Release file names live only in `src/lib/releases.ts`; pages link through `downloadPath`.
 - `design/` keeps the original brief and mock, as reference; it isn't published.
-- Screenshots are real macOS windows of BGMail with fictional mail, never a real mailbox.
+- Screenshots are real macOS windows of BGMail with fictional mail, never a real mailbox. They live in
+  `src/assets/screenshots/` as `<app|compose>-<en|pt>-<light|dark>.png`, go on the page through
+  `src/components/Screenshot.astro`, and get no drawn frame. A part of one is a `.crop` (`--x --y --w --h`
+  on a 1830-wide window).
+- The look: the app icon's blue tile and envelope flap open and close the page, a navy tile holds privacy,
+  and the rest stays neutral. Text on a gradient keeps WCAG AA in every language, where lines wrap
+  differently. Motion is CSS only and off with `prefers-reduced-motion`.
+- `public/og.png` (1200×630) repeats the opening: redo it when the opening or the screenshot changes.
+- `.temp/` holds working files (ignored by git).
 - Run `npm test`, `npm run check` and `npm run build` before committing. A push to `main` publishes.
