@@ -21,7 +21,8 @@
   --gradient-end: #0a47ba;
   --glow: rgb(79 168 255 / 0.4);
   --glow-violet: rgb(120 90 255 / 0.2);
-  --shadow-shot: 0 1.625rem 3.75rem rgb(10 30 80 / 0.14);
+  --shadow-color: rgb(10 30 80 / 0.14);
+  --shadow-shot: 0 1.625rem 3.75rem var(--shadow-color);
 
   /* The same in both themes */
   --navy: #071433;
@@ -74,7 +75,7 @@
     --gradient-end: #3d8bf5;
     --glow: rgb(47 123 234 / 0.42);
     --glow-violet: rgb(110 80 255 / 0.24);
-    --shadow-shot: 0 1.625rem 3.75rem rgb(0 0 0 / 0.4);
+    --shadow-color: rgb(0 0 0 / 0.4);
     --navy: #050a18;
   }
 }
@@ -288,7 +289,11 @@ button {
   font-family: var(--font-sans);
 }
 
-:lang(ja) :is(h1, h2, h3) {
+:lang(ja) .split .title {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+
+:lang(ja) :is(h1, h2, h3, .hero-lead, .centered .body, .terms dd) {
   word-break: auto-phrase;
 }
 
@@ -818,19 +823,29 @@ html:not([data-os="unknown"]) [data-for-os="unknown"] {
   --h: 898;
 }
 
+/* One window with its empty middle cut out, in the V of the bands. */
+.letter-window {
+  --notch: clamp(0.625rem, 1.2vw, 1rem);
+  filter: drop-shadow(0 0 1px var(--color-border-strong)) drop-shadow(0 1.25rem 1.75rem var(--shadow-color));
+}
+
 .letter-reply {
   --x: 116;
   --y: 78;
   --w: 1598;
-  --h: 790;
+  --h: 824;
+  border-radius: var(--radius-shot) var(--radius-shot) 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), 50% 100%, 0 calc(100% - var(--notch)));
 }
 
 .letter-toolbar {
   --x: 116;
-  --y: 1493;
+  --y: 1443;
   --w: 1598;
-  --h: 100;
-  margin-top: 0.75rem;
+  --h: 150;
+  margin-top: calc(0.5rem - var(--notch));
+  border-radius: 0 0 var(--radius-shot) var(--radius-shot);
+  clip-path: polygon(0 0, 50% var(--notch), 100% 0, 100% 100%, 0 100%);
 }
 
 /* Themes: the same window twice, each side of a cut that follows the scroll */
@@ -840,20 +855,25 @@ html:not([data-os="unknown"]) [data-for-os="unknown"] {
   initial-value: 50%;
 }
 
+/* Cropped to the window itself: the cut would show through two shadows. */
 .themes {
   --cut: 50%;
   --lean: 7%;
   position: relative;
-  width: 108.8%;
-  margin: clamp(0.25rem, 1vw, 1rem) -4.4% 0;
-  aspect-ratio: 1830 / 1199;
+  margin-top: clamp(1.75rem, 3.6vw, 3.25rem);
+  overflow: hidden;
+  aspect-ratio: 1682 / 1052;
+  border-radius: 1.25% / 2%;
+  box-shadow:
+    0 0 0 1px var(--color-border),
+    var(--shadow-shot);
 }
 
 .themes > .crop {
-  --x: 0;
-  --y: 0;
-  --w: 1830;
-  --h: 1199;
+  --x: 74;
+  --y: 50;
+  --w: 1682;
+  --h: 1052;
   position: absolute;
   inset: 0;
 }
@@ -880,7 +900,7 @@ html:not([data-os="unknown"]) [data-for-os="unknown"] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 var(--column-gap);
-  margin-top: clamp(0.5rem, 1.5vw, 1.5rem);
+  margin-top: clamp(2.25rem, 5vw, 4.5rem);
 }
 
 .details > div {
@@ -1214,16 +1234,18 @@ html[data-os="linux"] .platform-block[data-platform="linux"] {
    Smaller screens (down to 360px)
    ========================================================================== */
 
-@media (max-width: 60rem) {
-  .split,
-  .letters,
-  .open-source {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
+@media (max-width: 68rem) {
   .letters {
+    grid-template-columns: minmax(0, 1fr);
     max-inline-size: 40rem;
     margin-inline: auto;
+  }
+}
+
+@media (max-width: 60rem) {
+  .split,
+  .open-source {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .command-pre {
@@ -1285,10 +1307,9 @@ html[data-os="linux"] .platform-block[data-platform="linux"] {
   }
 
   .accounts-shot {
-    --x: 74;
-    --y: 242;
-    --w: 560;
-    --h: 554;
+    --w: 288;
+    width: min(100%, 16rem);
+    margin-inline: auto;
   }
 
   .terms {
@@ -1308,30 +1329,25 @@ html[data-os="linux"] .platform-block[data-platform="linux"] {
 
   .letter-received {
     --w: 640;
-    --h: 470;
+    --h: 290;
   }
 
   .letter-reply {
     --y: 376;
-    --w: 900;
-    --h: 470;
+    --w: 1310;
+    --h: 490;
   }
 
   .letter-toolbar {
-    --x: 350;
-    --w: 900;
+    --x: 666;
+    --w: 1048;
   }
 
   .themes {
-    --lean: 12%;
-    width: auto;
-    margin: 2.25rem 0 0;
-    overflow: hidden;
+    --lean: 9%;
+    margin-top: 2.25rem;
     aspect-ratio: 600 / 640;
     border-radius: var(--radius-shot);
-    box-shadow:
-      0 0 0 1px var(--color-border),
-      var(--shadow-shot);
   }
 
   .themes > .crop {
@@ -1343,7 +1359,6 @@ html[data-os="linux"] .platform-block[data-platform="linux"] {
 
   .details {
     gap: 1.5rem;
-    margin-top: 2.25rem;
   }
 
   .platform-grid,

@@ -227,28 +227,30 @@ const packages = [
               <Screenshot
                 locale={locale}
                 window="app"
-                sizes="(max-width: 44rem) 290vw, (max-width: 60rem) 80rem, (min-width: 79rem) 59rem, 78vw"
+                sizes="(max-width: 44rem) 270vw, (max-width: 68rem) 80rem, (min-width: 79rem) 59rem, 78vw"
                 alt=""
               />
             </div>
             <figcaption dir="auto">{t.features.composer.received}</figcaption>
           </figure>
-          <figure class="letter-answer reveal">
-            <div class="shot letter-reply crop">
-              <Screenshot
-                locale={locale}
-                window="compose"
-                sizes="(max-width: 44rem) 200vw, (max-width: 60rem) 46rem, (min-width: 79rem) 48rem, 62vw"
-                alt={t.features.composer.screenshotAlt}
-              />
-            </div>
-            <div class="shot letter-toolbar crop">
-              <Screenshot
-                locale={locale}
-                window="compose"
-                sizes="(max-width: 44rem) 220vw, (max-width: 60rem) 46rem, (min-width: 79rem) 48rem, 62vw"
-                alt=""
-              />
+          <figure class="reveal">
+            <div class="letter-window">
+              <div class="letter-reply crop">
+                <Screenshot
+                  locale={locale}
+                  window="compose"
+                  sizes="(max-width: 44rem) 130vw, (max-width: 68rem) 46rem, (min-width: 79rem) 48rem, 62vw"
+                  alt={t.features.composer.screenshotAlt}
+                />
+              </div>
+              <div class="letter-toolbar crop">
+                <Screenshot
+                  locale={locale}
+                  window="compose"
+                  sizes="(max-width: 44rem) 165vw, (max-width: 68rem) 46rem, (min-width: 79rem) 48rem, 62vw"
+                  alt=""
+                />
+              </div>
             </div>
             <figcaption dir="auto">{t.features.composer.reply}</figcaption>
           </figure>
