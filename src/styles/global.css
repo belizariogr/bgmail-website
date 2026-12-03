@@ -14,6 +14,8 @@
   --color-border: #dfe5ee;
   --color-border-strong: #c6cfdc;
   --color-hover: #eef2f8;
+  --color-header: rgb(255 255 255 / 0.78);
+  --color-header-line: rgb(20 40 80 / 0.12);
   --color-accent-text: #0a56c8;
   --color-mark: rgb(10 71 186 / 0.13);
   --color-code: #f1f4f9;
@@ -67,6 +69,8 @@
     --color-border: #252b37;
     --color-border-strong: #3a4252;
     --color-hover: #1b202b;
+    --color-header: rgb(12 14 19 / 0.78);
+    --color-header-line: rgb(255 255 255 / 0.1);
     --color-accent-text: #7cc0ff;
     --color-mark: rgb(79 168 255 / 0.22);
     --color-code: #0c0e13;
@@ -397,15 +401,34 @@ button {
 }
 
 /* ==========================================================================
-   Header: solid, and always there, because the downloads close the page
+   Header: glass, and always there, because the downloads close the page
    ========================================================================== */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
+}
+
+/* The glass is a layer of its own: a filter on the header itself would also hold
+   the language menu. The tint keeps the text at AA over the navy band in light
+   and over the light screenshot in dark. */
+.site-header::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
   background-color: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-header-line);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    .site-header::before {
+      background-color: var(--color-header);
+      backdrop-filter: blur(1.25rem) saturate(1.8);
+    }
+  }
 }
 
 .header-inner,
@@ -1299,6 +1322,12 @@ html:not([data-locale="pt-br"]) [data-legal="en"] {
   }
 }
 
+@keyframes header-line {
+  from {
+    border-color: transparent;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-shot {
     animation: rise 0.9s var(--ease-out) 0.12s both;
@@ -1313,10 +1342,20 @@ html:not([data-locale="pt-br"]) [data-legal="en"] {
       animation: cut linear both;
     }
 
+    /* At the top of the page the header has no line: it comes with the scroll. */
+    .site-header::before {
+      animation: header-line linear both;
+    }
+
     /* Apart from the rules above: the build would fold the timeline into the
        shorthand, and browsers drop the whole declaration. */
     :is(.reveal, .themes) {
       animation-timeline: view();
+    }
+
+    .site-header::before {
+      animation-timeline: scroll();
+      animation-range: 0 4rem;
     }
 
     .reveal {

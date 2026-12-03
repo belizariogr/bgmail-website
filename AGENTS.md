@@ -35,8 +35,9 @@
 - The look: an open page, with the real window over a soft glow, full-width bands cut in an envelope's V
   (`.band`), the navy one for privacy, and the blue gradient only on the opening's and the accounts' titles
   (the part between `*asterisks*` in `src/i18n/`) and on the four verbs. No big icon in the page's body.
-  In the header GitHub is only its mark, last. Text keeps WCAG AA in both themes. Motion is CSS only and off
-  with `prefers-reduced-motion`.
+  The header is glass (`--color-header` over a blur), and in it GitHub is only its mark, last. Text keeps WCAG AA
+  in both themes, the header's over every part of the page too. Motion is CSS only and off with
+  `prefers-reduced-motion`.
 - `public/og.png` (1200×630) repeats the opening: redo it when the opening or the screenshot changes.
 - `.temp/` holds working files (ignored by git).
 - Run `npm test`, `npm run check` and `npm run build` before committing. A push to `main` publishes.
