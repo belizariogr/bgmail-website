@@ -1208,13 +1208,23 @@ html[data-os="linux"] .platform-block[data-platform="linux"] {
   @supports (animation-timeline: view()) {
     .reveal {
       animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 42%;
     }
 
     .themes {
       animation: cut linear both;
+    }
+
+    /* Apart from the rules above: the build would fold the timeline into the
+       shorthand, and browsers drop the whole declaration. */
+    :is(.reveal, .themes) {
       animation-timeline: view();
+    }
+
+    .reveal {
+      animation-range: entry 0% entry 42%;
+    }
+
+    .themes {
       animation-range: cover 24% cover 76%;
     }
   }
