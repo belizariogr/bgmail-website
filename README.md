@@ -44,7 +44,7 @@ and its file in `src/i18n/`, listed in `index.ts`.
 2. Build command `npm test && npm run build`, build output directory `dist`, production branch `main`.
    Pages finds `functions/` by itself; `public/_routes.json` says which addresses run it, and
    `public/_redirects` still leads a download to the release page if it fails.
-3. With a domain of its own: Custom domains ▸ Set up a domain, and Settings ▸ Variables ▸ `SITE_URL` =
-   `https://<domain>`, for the canonical, language and social preview addresses. Then build again.
+3. Custom domains ▸ Set up a domain ▸ `bgmail.app`. The build's addresses (canonical, social preview) use it; the
+   `SITE_URL` variable overrides it.
 
 From then on, every push to `main` is tested, built and published.

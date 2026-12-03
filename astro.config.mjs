@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  // The published address: a domain of its own comes from the Cloudflare build (see README).
-  site: process.env.SITE_URL || "https://bgmail-website.pages.dev",
+  site: process.env.SITE_URL || "https://bgmail.app",
+  // `privacy.astro` is served at /privacy itself, without a redirect to /privacy/.
+  build: { format: "preserve" },
 });

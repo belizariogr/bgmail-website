@@ -12,6 +12,8 @@ export const de: Strings = {
     download: "Download",
     help: "Hilfe",
     releases: "Versionen",
+    privacy: "Datenschutz",
+    terms: "Nutzungsbedingungen",
   },
   hero: {
     title: "*Einfache, schnelle* E-Mail auf deinem Computer.",

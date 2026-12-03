@@ -12,6 +12,8 @@ export const ar: Strings = {
     download: "التنزيل",
     help: "المساعدة",
     releases: "الإصدارات",
+    privacy: "الخصوصية",
+    terms: "الشروط",
   },
   hero: {
     title: "بريد إلكتروني *بسيط وسريع* على حاسوبك.",

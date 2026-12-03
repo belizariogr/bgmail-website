@@ -12,6 +12,8 @@ export const hi: Strings = {
     download: "डाउनलोड",
     help: "मदद",
     releases: "रिलीज़",
+    privacy: "गोपनीयता",
+    terms: "शर्तें",
   },
   hero: {
     title: "आपके कंप्यूटर पर *सरल और तेज़* ई-मेल।",

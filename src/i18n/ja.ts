@@ -12,6 +12,8 @@ export const ja: Strings = {
     download: "ダウンロード",
     help: "ヘルプ",
     releases: "リリース",
+    privacy: "プライバシー",
+    terms: "利用規約",
   },
   hero: {
     title: "あなたのパソコンに、*シンプルで速い*メールを。",

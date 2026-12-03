@@ -12,6 +12,8 @@ export const zhCn: Strings = {
     download: "下载",
     help: "帮助",
     releases: "版本",
+    privacy: "隐私政策",
+    terms: "服务条款",
   },
   hero: {
     title: "在你的电脑上，*简单快速*地收发邮件。",

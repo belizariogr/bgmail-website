@@ -1165,6 +1165,87 @@ html[data-os="linux"] .platform-block[data-platform="linux"] {
   margin-top: 1.75rem;
 }
 
+/* Privacy and terms */
+.legal {
+  max-inline-size: 46rem;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--color-text-secondary);
+}
+
+html[data-locale="pt-br"] .legal > [lang="en"],
+html:not([data-locale="pt-br"]) .legal > [lang="pt-BR"] {
+  display: none;
+}
+
+.legal h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.legal h2 {
+  margin-top: 2.25rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.legal :is(p, ul) {
+  margin-top: 0.875rem;
+}
+
+.legal ul {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.375rem;
+  list-style: disc;
+}
+
+.legal strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.legal code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.legal a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.legal-date {
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+}
+
+.legal-languages {
+  display: flex;
+  gap: 1rem;
+  font-size: var(--text-md);
+}
+
+.legal-languages button {
+  padding: 0.5rem 0;
+  font: inherit;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+html[data-locale="pt-br"] [data-legal="pt-br"],
+html:not([data-locale="pt-br"]) [data-legal="en"] {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */

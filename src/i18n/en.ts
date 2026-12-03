@@ -11,6 +11,8 @@ export const en = {
     download: "Download",
     help: "Help",
     releases: "Releases",
+    privacy: "Privacy",
+    terms: "Terms",
   },
   hero: {
     title: "*Simple, fast* e-mail on your computer.",

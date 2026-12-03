@@ -12,6 +12,8 @@ export const it: Strings = {
     download: "Download",
     help: "Aiuto",
     releases: "Versioni",
+    privacy: "Privacy",
+    terms: "Termini",
   },
   hero: {
     title: "Posta *semplice e veloce* sul tuo computer.",

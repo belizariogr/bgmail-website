@@ -1,0 +1,194 @@
+---
+import Legal from "../components/Legal.astro";
+import { REPO_URL } from "../lib/releases.ts";
+
+const policy = "https://developers.google.com/terms/api-services-user-data-policy";
+const permissions = "https://myaccount.google.com/permissions";
+---
+
+<Legal
+  title="Privacy Policy"
+  description="What BGMail does with your data: it stays between your computer and your e-mail service."
+  path="/privacy"
+>
+  <Fragment slot="en">
+    <h1>Privacy Policy</h1>
+    <p class="legal-date">Last updated: December 3, 2026</p>
+    <p>
+      BGMail is an e-mail program that runs on your computer. This policy covers the program and this website,
+      bgmail.app. In short: your messages, contacts and passwords stay between your computer and your e-mail
+      service. We have no server that receives them, we can't read them, and BGMail has no ads, no analytics and no
+      usage tracking.
+    </p>
+
+    <h2>What BGMail keeps on your computer</h2>
+    <ul>
+      <li>
+        The messages, folders, attachments, drafts, signatures, settings and the addresses you write to or receive
+        from, in a database in your user folder. The database isn't encrypted by BGMail: whoever can use your
+        account on the computer can read it.
+      </li>
+      <li>
+        The passwords and the Google sign-in keys, in your system's password vault (Keychain on Mac, Credential
+        Manager on Windows, the keyring on Linux).
+      </li>
+    </ul>
+
+    <h2>Who BGMail talks to</h2>
+    <ul>
+      <li><strong>Your e-mail service</strong>, to receive, organize and send your mail.</li>
+      <li>
+        <strong>Server lookup.</strong> When you add an account BGMail doesn't know, it asks Mozilla's public
+        directory about the domain, and the domain itself, where its mail servers are. The domain's own server
+        may receive the full address.
+      </li>
+      <li>
+        <strong>Brand logos.</strong> For verified senders, BGMail looks up the sender's domain in the DNS and
+        downloads the brand's certificate from the authority that published it.
+      </li>
+      <li>
+        <strong>Images in messages.</strong> They are only downloaded if you allow it. Their senders may then know
+        that you opened the message.
+      </li>
+      <li>
+        <strong>Updates.</strong> BGMail asks GitHub whether there is a new version, and downloads it. You can turn
+        off the automatic check in the settings.
+      </li>
+    </ul>
+    <p>As in any connection, these services see your internet address (IP).</p>
+
+    <h2>Google accounts</h2>
+    <p>If you use “Sign in with Google”, BGMail asks for access to:</p>
+    <ul>
+      <li>
+        <strong>Your Gmail</strong> (<code>https://mail.google.com/</code>), to show, search, organize, delete and
+        send your messages when you ask for it, through Gmail's IMAP and SMTP servers.
+      </li>
+      <li><strong>Your e-mail address</strong> (<code>openid</code>, <code>email</code>), to identify the account.</li>
+    </ul>
+    <p>
+      This data goes directly from Google to your computer and is stored only there. We don't receive it, sell it,
+      share it, use it for advertising or use it to train artificial intelligence models, and no person on our side
+      reads it. It is only used for the e-mail features you see in BGMail.
+    </p>
+    <p>
+      BGMail's use and transfer to any other app of information received from Google APIs will adhere to the <a
+        href={policy}>Google API Services User Data Policy</a
+      >, including the Limited Use requirements.
+    </p>
+    <p>
+      You can withdraw the access at any time at <a href={permissions}>myaccount.google.com/permissions</a>.
+    </p>
+
+    <h2>How to delete your data</h2>
+    <p>
+      Removing an account in Settings, Accounts deletes its mail from this computer. The messages in your e-mail
+      service are not affected. To delete everything, also delete BGMail's data folder when you uninstall it.
+    </p>
+
+    <h2>This website</h2>
+    <p>
+      The site has no ads, no analytics and no visitor accounts. It keeps only your language choice, in your
+      browser and in a cookie named <code>lang</code>. It is hosted by Cloudflare, which processes technical data,
+      such as the IP address, to deliver and protect it. Downloads come from GitHub, under its own privacy policy.
+    </p>
+
+    <h2>Changes and contact</h2>
+    <p>
+      If this policy changes, the new version will be published at this address, with a new date. Questions and
+      requests: <a href={`${REPO_URL}/issues`}>open an issue on GitHub</a>. Issues are public: don't include
+      personal information in them.
+    </p>
+  </Fragment>
+
+  <Fragment slot="pt">
+    <h1>Política de Privacidade</h1>
+    <p class="legal-date">Última atualização: 3 de dezembro de 2026</p>
+    <p>
+      O BGMail é um programa de e-mail que roda no seu computador. Esta política vale para o programa e para este
+      site, bgmail.app. Em resumo: suas mensagens, contatos e senhas ficam entre o seu computador e o seu serviço de
+      e-mail. Não temos nenhum servidor que os receba, não podemos lê-los, e o BGMail não tem anúncios, estatísticas
+      nem rastreamento de uso.
+    </p>
+
+    <h2>O que o BGMail guarda no seu computador</h2>
+    <ul>
+      <li>
+        As mensagens, pastas, anexos, rascunhos, assinaturas, configurações e os endereços com quem você troca
+        e-mails, em um banco de dados na sua pasta de usuário. O BGMail não criptografa esse banco: quem puder usar a
+        sua conta no computador consegue ver o que está nele.
+      </li>
+      <li>
+        As senhas e as chaves do login do Google, no cofre de senhas do seu sistema (Chaves no Mac, Gerenciador de
+        Credenciais no Windows, chaveiro no Linux).
+      </li>
+    </ul>
+
+    <h2>Com quem o BGMail se comunica</h2>
+    <ul>
+      <li><strong>O seu serviço de e-mail</strong>, para receber, organizar e enviar as suas mensagens.</li>
+      <li>
+        <strong>Busca dos servidores.</strong> Quando você adiciona uma conta que o BGMail não conhece, ele pergunta
+        ao diretório público da Mozilla, pelo domínio, e ao próprio domínio quais são os servidores de e-mail. O
+        servidor do próprio domínio pode receber o endereço completo.
+      </li>
+      <li>
+        <strong>Logotipos de marcas.</strong> Para remetentes verificados, o BGMail consulta o domínio do remetente no
+        DNS e baixa o certificado da marca da autoridade que o publicou.
+      </li>
+      <li>
+        <strong>Imagens nas mensagens.</strong> Só são baixadas se você permitir. Nesse caso, quem enviou pode saber
+        que você abriu a mensagem.
+      </li>
+      <li>
+        <strong>Atualizações.</strong> O BGMail pergunta ao GitHub se há versão nova e a baixa. Você pode desligar a
+        verificação automática nas configurações.
+      </li>
+    </ul>
+    <p>Como em qualquer conexão, esses serviços veem o seu endereço na internet (IP).</p>
+
+    <h2>Contas do Google</h2>
+    <p>Se você usar “Entrar com o Google”, o BGMail pede acesso a:</p>
+    <ul>
+      <li>
+        <strong>Seu Gmail</strong> (<code>https://mail.google.com/</code>), para mostrar, buscar, organizar, excluir e
+        enviar suas mensagens quando você pedir, pelos servidores IMAP e SMTP do Gmail.
+      </li>
+      <li><strong>Seu endereço de e-mail</strong> (<code>openid</code>, <code>email</code>), para identificar a conta.</li>
+    </ul>
+    <p>
+      Esses dados vão direto do Google para o seu computador e ficam guardados só nele. Nós não os recebemos, não os
+      vendemos, não os compartilhamos, não os usamos para publicidade nem para treinar modelos de inteligência
+      artificial, e ninguém do nosso lado os lê. Eles servem apenas para os recursos de e-mail que você vê no BGMail.
+    </p>
+    <p>
+      O uso e a transferência, pelo BGMail, de informações recebidas das APIs do Google para qualquer outro
+      aplicativo seguem a <a href={policy}>Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo
+      os requisitos de Uso Limitado.
+    </p>
+    <p>
+      Você pode retirar o acesso quando quiser em <a href={permissions}>myaccount.google.com/permissions</a>.
+    </p>
+
+    <h2>Como apagar os seus dados</h2>
+    <p>
+      Remover uma conta em Configurações, Contas apaga as mensagens dela deste computador. As mensagens no seu serviço
+      de e-mail não são afetadas. Para apagar tudo, exclua também a pasta de dados do BGMail ao desinstalá-lo.
+    </p>
+
+    <h2>Este site</h2>
+    <p>
+      O site não tem anúncios, estatísticas nem cadastro. Ele guarda apenas o idioma que você escolheu, no seu
+      navegador e em um cookie chamado <code>lang</code>. A hospedagem é da Cloudflare, que processa dados técnicos,
+      como o endereço IP, para entregar e proteger o site. Os downloads vêm do GitHub, que tem a própria política de
+      privacidade.
+    </p>
+
+    <h2>Mudanças e contato</h2>
+    <p>
+      Se esta política mudar, a nova versão será publicada neste endereço, com nova data. Dúvidas e pedidos: <a
+        href={`${REPO_URL}/issues`}>abra um chamado no GitHub</a
+      >. Os chamados são públicos: não inclua informações pessoais neles.
+    </p>
+  </Fragment>
+</Legal>

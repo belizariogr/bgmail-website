@@ -12,6 +12,8 @@ export const ko: Strings = {
     download: "다운로드",
     help: "도움말",
     releases: "릴리스",
+    privacy: "개인정보 보호",
+    terms: "서비스 약관",
   },
   hero: {
     title: "내 컴퓨터에서 쓰는 *단순하고 빠른* 이메일.",

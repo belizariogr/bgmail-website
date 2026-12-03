@@ -12,6 +12,8 @@ export const ptBr: Strings = {
     download: "Baixar",
     help: "Ajuda",
     releases: "Versões",
+    privacy: "Privacidade",
+    terms: "Termos",
   },
   hero: {
     title: "E-mail *simples e rápido* no seu computador.",

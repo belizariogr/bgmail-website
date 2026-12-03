@@ -12,10 +12,12 @@ import { detectOs } from "../lib/platform.ts";
 interface Props {
   locale: Locale;
   title: string;
+  description?: string;
+  path?: string;
   indexed?: boolean;
 }
-const { locale, title, indexed = true } = Astro.props;
-const t = strings[locale];
+const { locale, title, indexed = true, path = "/" } = Astro.props;
+const { description = strings[locale].description } = Astro.props;
 
 // Runs before the first paint, so the visitor's download doesn't flicker in. A
 // bundled script would be deferred: the tested function is inlined instead.
@@ -34,18 +36,18 @@ const absolute = (path: string) => Astro.site && new URL(path, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content={t.description} />
+    <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     {!indexed && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={t.description} />
+    <meta property="og:description" content={description} />
     {
       Astro.site && indexed && (
         <>
-          <link rel="canonical" href={absolute("/")} />
-          <meta property="og:url" content={absolute("/")} />
+          <link rel="canonical" href={absolute(path)} />
+          <meta property="og:url" content={absolute(path)} />
           <meta property="og:image" content={absolute("/og.png")} />
           <meta name="twitter:card" content="summary_large_image" />
         </>

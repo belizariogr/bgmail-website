@@ -19,6 +19,9 @@
   words (`crates/bgmail/src/locale.rs`; English outside Portuguese), its services follow
   `crates/protocols/src/presets.rs`, and each links to the service's own page. There IMAP, SMTP and the like are
   allowed: they are what people read in those services.
+- `/privacy` and `/terms` (`src/pages/`, `src/components/Legal.astro`) are in English and Brazilian Portuguese in one
+  page each. They are the addresses given to Google for its sign-in: don't move them, and keep the footer's links.
+  When the app connects to something new or keeps new data, update the privacy policy and its date, in both.
 - Arabic runs right to left: use logical CSS properties (`inline-start`), and `dir="ltr"` on commands,
   shortcuts and file extensions.
 - Only state what the app does today: check its repository (`TODO.md`) before adding a feature.

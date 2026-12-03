@@ -12,6 +12,8 @@ export const ru: Strings = {
     download: "Скачать",
     help: "Помощь",
     releases: "Версии",
+    privacy: "Конфиденциальность",
+    terms: "Условия",
   },
   hero: {
     title: "*Простая и быстрая* почта на вашем компьютере.",

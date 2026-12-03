@@ -1,0 +1,53 @@
+---
+// A legal page: one address, in the app's two languages. Both are in the page, and the
+// visitor's one shows (English, if it isn't Portuguese, and for who has no JavaScript).
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+const { title, description, path } = Astro.props;
+---
+
+<Base locale="en" title={`${title} · BGMail`} description={description} path={path}>
+  <script is:inline>
+    {
+      let choice = "";
+      try {
+        choice = localStorage.getItem("lang") || "";
+      } catch {}
+      if (/^pt/i.test(choice || navigator.language)) {
+        document.documentElement.dataset.locale = "pt-br";
+        document.documentElement.lang = "pt-BR";
+      }
+    }
+  </script>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/icon.svg" alt="" width="28" height="28" />
+        <span class="brand-name">BGMail</span>
+      </a>
+      <div class="legal-languages">
+        <button type="button" data-legal="en" lang="en">English</button>
+        <button type="button" data-legal="pt-br" lang="pt-BR">Português</button>
+      </div>
+    </div>
+  </header>
+  <main class="container legal">
+    <article lang="en"><slot name="en" /></article>
+    <article lang="pt-BR"><slot name="pt" /></article>
+  </main>
+</Base>
+
+<script>
+  const root = document.documentElement;
+  for (const button of document.querySelectorAll<HTMLElement>("[data-legal]")) {
+    button.addEventListener("click", () => {
+      root.dataset.locale = button.dataset.legal;
+      root.lang = button.lang;
+    });
+  }
+</script>
