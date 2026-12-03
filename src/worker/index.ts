@@ -18,6 +18,7 @@ export default {
     const response = await handle(request, {
       fetch: (url, init) => fetch(url, init),
       serveAsset: (assetRequest) => env.ASSETS.fetch(assetRequest),
+      country: request.cf?.country,
     });
     if (read && response.headers.get("cache-control") === CACHEABLE) {
       ctx.waitUntil(cache.put(key, response.clone()));

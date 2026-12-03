@@ -1,21 +1,11 @@
 ---
-import { en } from "../i18n/en.ts";
-import { ptBr } from "../i18n/pt-br.ts";
 import Base from "../layouts/Base.astro";
 ---
 
-<Base t={en} title={`${en.notFound.title} · BGMail`}>
+<Base locale="en" title="Page not found · BGMail" indexed={false}>
   <main class="container not-found">
     <img src="/icon.svg" alt="" width="64" height="64" />
-    {
-      [en, ptBr].map((t) => (
-        <div lang={t.htmlLang}>
-          <h1 class="section-title">{t.notFound.title}</h1>
-          <a class="subtle-link" href={t.path}>
-            {t.notFound.home}
-          </a>
-        </div>
-      ))
-    }
+    <h1 class="section-title">Page not found</h1>
+    <a class="subtle-link" href="/">Go to the homepage</a>
   </main>
 </Base>

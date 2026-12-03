@@ -1,0 +1,14 @@
+---
+import Home from "../../components/Home.astro";
+import { LOCALE_CODES, type Locale } from "../../lib/locales.ts";
+
+export function getStaticPaths() {
+  return LOCALE_CODES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+interface Props {
+  locale: Locale;
+}
+---
+
+<Home locale={Astro.props.locale} />

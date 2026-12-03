@@ -1,0 +1,81 @@
+import type { Strings } from "./en.ts";
+
+export const es: Strings = {
+  title: "BGMail: correo nativo y rápido para el escritorio",
+  description: "BGMail es un cliente de correo rápido, sencillo y nativo para macOS, Windows y Linux, escrito en Rust con GPUI.",
+  skip: "Ir al contenido",
+  nav: {
+    primary: "Principal",
+    footer: "Pie de página",
+    language: "Idioma",
+    features: "Funciones",
+    download: "Descargar",
+    releases: "Versiones",
+  },
+  hero: {
+    title: "Correo nativo y rápido para tu escritorio.",
+    lead: "Un cliente de correo para macOS, Windows y Linux. Escrito en Rust con GPUI, sin Electron ni navegador integrado.",
+    download: "Descargar",
+    downloadFor: "Descargar para {os}",
+    appleSilicon: "Apple silicon",
+    intel: "Intel",
+    otherMac: "Otros Mac y plataformas",
+    otherLinux: "Comando de instalación y paquetes",
+    other: "Otras plataformas",
+    all: "macOS, Windows y Linux",
+    screenshotAlt: "Ventana de BGMail en macOS: cuentas y carpetas, la bandeja de entrada unificada y un mensaje abierto",
+  },
+  features: {
+    title: "Discreto a la vista, rápido en el uso.",
+    rows: [
+      {
+        title: "Nativo, no un navegador",
+        spec: "11 a 18 MB · Rust y GPUI",
+        body: "Hecho directamente sobre GPUI, el framework de interfaz por GPU del editor Zed. Sin navegador integrado, BGMail abre rápido y la descarga es pequeña.",
+      },
+      {
+        title: "Todas las cuentas en una bandeja",
+        spec: "Gmail · iCloud · Yahoo · Fastmail · IMAP/SMTP",
+        body: "Cuentas personales y de trabajo juntas en una bandeja de entrada unificada. Los mensajes HTML se muestran de forma nativa, los remitentes con marca verificada enseñan su logotipo (BIMI) y el editor admite formato, imágenes y firmas.",
+      },
+      {
+        title: "Privado por defecto",
+        spec: "Conexión directa · Llavero del sistema",
+        body: "BGMail se conecta directamente a tu proveedor, sin ningún servidor nuestro en medio. Las imágenes remotas y los píxeles de seguimiento se bloquean hasta que los permitas, el HTML de los mensajes se depura y las contraseñas se guardan en el llavero del sistema.",
+      },
+      {
+        title: "Búsqueda instantánea y uso con teclado",
+        spec: null,
+        body: "Busca en todos los mensajes sincronizados, en tu propio equipo, con o sin acentos. Recorre tu correo con el teclado o abre la paleta de comandos para ejecutar una acción por su nombre.",
+      },
+    ],
+    detailsLabel: "Otros detalles",
+    details: [
+      { title: "Temas claro y oscuro", body: "Cambia de uno a otro cuando quieras." },
+      { title: "Interfaz en inglés y portugués", body: "La aplicación está disponible en inglés y portugués de Brasil." },
+      { title: "Notificaciones y actualizaciones", body: "Avisos de correo nuevo, y BGMail se mantiene al día." },
+    ],
+  },
+  download: {
+    title: "Descarga BGMail",
+    version: "Versión",
+    allFiles: "Todos los archivos en GitHub",
+    yourSystem: "Tu sistema",
+    macosNote: "Imágenes de disco firmadas y notarizadas.",
+    windowsNote: "El instalador no requiere permisos de administrador.",
+    installer: "Instalador",
+    package: "Paquete",
+    linuxNote: "Ejecuta el script de instalación en la terminal o descarga un paquete.",
+    copy: "Copiar",
+    copied: "Copiado",
+    copyLabel: "Copiar el comando de instalación de Linux",
+    copiedStatus: "Comando de instalación copiado.",
+    packages: "Paquetes",
+  },
+  openSource: {
+    title: "Código abierto",
+    body: "BGMail se desarrolla abiertamente en GitHub. Lee el código, informa de un problema o sigue las nuevas versiones.",
+    repository: "Ver el repositorio en GitHub",
+    latest: "Última versión",
+  },
+};

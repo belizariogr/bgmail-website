@@ -1,0 +1,81 @@
+import type { Strings } from "./en.ts";
+
+export const it: Strings = {
+  title: "BGMail: posta nativa e veloce per il desktop",
+  description: "BGMail è un client di posta veloce, semplice e nativo per macOS, Windows e Linux, scritto in Rust con GPUI.",
+  skip: "Vai al contenuto",
+  nav: {
+    primary: "Principale",
+    footer: "Piè di pagina",
+    language: "Lingua",
+    features: "Funzioni",
+    download: "Download",
+    releases: "Versioni",
+  },
+  hero: {
+    title: "Posta nativa e veloce per il tuo computer.",
+    lead: "Un client di posta per macOS, Windows e Linux. Scritto in Rust con GPUI, senza Electron e senza browser integrato.",
+    download: "Scarica",
+    downloadFor: "Scarica per {os}",
+    appleSilicon: "Apple silicon",
+    intel: "Intel",
+    otherMac: "Altri Mac e piattaforme",
+    otherLinux: "Comando di installazione e pacchetti",
+    other: "Altre piattaforme",
+    all: "macOS, Windows e Linux",
+    screenshotAlt: "Finestra di BGMail su macOS: account e cartelle, la posta in arrivo unificata e un messaggio aperto",
+  },
+  features: {
+    title: "Discreto nell’aspetto, veloce nell’uso.",
+    rows: [
+      {
+        title: "Nativo, non un browser",
+        spec: "Da 11 a 18 MB · Rust e GPUI",
+        body: "Costruito direttamente su GPUI, il framework di interfaccia su GPU dell’editor Zed. Senza browser integrato, BGMail si apre in fretta e il download resta leggero.",
+      },
+      {
+        title: "Tutti gli account in un’unica posta in arrivo",
+        spec: "Gmail · iCloud · Yahoo · Fastmail · IMAP/SMTP",
+        body: "Account personali e di lavoro fianco a fianco in una posta in arrivo unificata. I messaggi HTML sono mostrati in modo nativo, i mittenti con marchio verificato mostrano il logo (BIMI) e l’editor gestisce formattazione, immagini e firme.",
+      },
+      {
+        title: "Privato per impostazione predefinita",
+        spec: "Connessione diretta · Portachiavi di sistema",
+        body: "BGMail si collega direttamente al tuo provider, senza alcun nostro server in mezzo. Immagini remote e pixel di tracciamento restano bloccati finché non li consenti, l’HTML dei messaggi viene ripulito e le password restano nel portachiavi di sistema.",
+      },
+      {
+        title: "Ricerca istantanea e uso da tastiera",
+        spec: null,
+        body: "Cerca in tutti i messaggi sincronizzati, sul tuo computer, con o senza accenti. Scorri la posta da tastiera o apri la palette dei comandi per eseguire un’azione per nome.",
+      },
+    ],
+    detailsLabel: "Altri dettagli",
+    details: [
+      { title: "Temi chiaro e scuro", body: "Passa dall’uno all’altro quando vuoi." },
+      { title: "Interfaccia in inglese e portoghese", body: "L’app è disponibile in inglese e portoghese brasiliano." },
+      { title: "Notifiche e aggiornamenti", body: "Avvisi per la nuova posta, e BGMail si mantiene aggiornato." },
+    ],
+  },
+  download: {
+    title: "Scarica BGMail",
+    version: "Versione",
+    allFiles: "Tutti i file su GitHub",
+    yourSystem: "Il tuo sistema",
+    macosNote: "Immagini disco firmate e autenticate da Apple.",
+    windowsNote: "Il programma di installazione non richiede diritti di amministratore.",
+    installer: "Installer",
+    package: "Pacchetto",
+    linuxNote: "Esegui lo script di installazione nel terminale o scarica un pacchetto.",
+    copy: "Copia",
+    copied: "Copiato",
+    copyLabel: "Copia il comando di installazione per Linux",
+    copiedStatus: "Comando di installazione copiato.",
+    packages: "Pacchetti",
+  },
+  openSource: {
+    title: "Open source",
+    body: "BGMail è sviluppato apertamente su GitHub. Leggi il codice, segnala un problema o segui le nuove versioni.",
+    repository: "Vedi il repository su GitHub",
+    latest: "Ultima versione",
+  },
+};

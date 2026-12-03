@@ -1,9 +1,9 @@
 ---
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
-import { en, type Strings } from "../i18n/en.ts";
-import { ptBr } from "../i18n/pt-br.ts";
+import { strings } from "../i18n/index.ts";
 import Base from "../layouts/Base.astro";
+import { type Locale, localePath } from "../lib/locales.ts";
 import { primaryTarget } from "../lib/platform.ts";
 import {
   downloadPath,
@@ -13,18 +13,24 @@ import {
   REPO_URL,
 } from "../lib/releases.ts";
 import Icon from "./Icon.astro";
+import LanguageMenu from "./LanguageMenu.astro";
 
 interface Props {
-  t: Strings;
+  locale: Locale;
 }
-const { t } = Astro.props;
+const { locale } = Astro.props;
+const t = strings[locale];
+
+/** Keeps "e-mail" on one line: a word joiner after the hyphen forbids the break. */
+const unbroken = (text: string) => text.replace(/\b(e-)(mail)/gi, "$1\u2060$2");
 
 const version = await latestVersion(fetch);
 
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/screenshots/*.png", {
   eager: true,
 });
-const language = t === ptBr ? "pt" : "en";
+// The app itself is in English and Brazilian Portuguese.
+const language = locale === "pt-br" ? "pt" : "en";
 async function screenshot(theme: "light" | "dark") {
   const file = files[`../assets/screenshots/app-${language}-${theme}.png`];
   if (!file) throw new Error(`missing screenshot: ${language} ${theme}`);
@@ -48,19 +54,14 @@ const packages = [
   { target: "linux-appimage", label: ".AppImage" },
   { target: "linux-tarball", label: ".tar.gz" },
 ] as const;
-
-const locales = [
-  { strings: en, label: "EN" },
-  { strings: ptBr, label: "PT-BR" },
-];
 ---
 
-<Base t={t} title={t.title}>
+<Base locale={locale} title={t.title}>
   <a class="skip-link" href="#main">{t.skip}</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href={t.path}>
+      <a class="brand" href={localePath(locale)}>
         <img class="brand-icon" src="/icon.svg" alt="" width="28" height="28" />
         <span class="brand-name">BGMail</span>
       </a>
@@ -72,28 +73,7 @@ const locales = [
           <a href={REPO_URL}>GitHub <Icon name="external" /></a>
         </nav>
 
-        <nav class="lang-switch" aria-label={t.nav.language}>
-          {
-            locales.map(({ strings, label }, index) => (
-              <>
-                {index > 0 && (
-                  <span class="lang-sep" aria-hidden="true">
-                    /
-                  </span>
-                )}
-                {strings === t ? (
-                  <span class="lang-item is-active" aria-current="page">
-                    {label}
-                  </span>
-                ) : (
-                  <a class="lang-item" href={strings.path} lang={strings.htmlLang} hreflang={strings.htmlLang}>
-                    {label}
-                  </a>
-                )}
-              </>
-            ))
-          }
-        </nav>
+        <LanguageMenu locale={locale} label={t.nav.language} />
       </div>
     </div>
   </header>
@@ -101,8 +81,8 @@ const locales = [
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-copy">
-        <h1 id="hero-title" class="hero-title">{t.hero.title}</h1>
-        <p class="hero-lead">{t.hero.lead}</p>
+        <h1 id="hero-title" class="hero-title">{unbroken(t.hero.title)}</h1>
+        <p class="hero-lead">{unbroken(t.hero.lead)}</p>
 
         <div class="hero-actions">
           {
@@ -114,7 +94,7 @@ const locales = [
                   data-mac-download={os === "macos" ? "" : undefined}
                 >
                   <Icon name="download" />
-                  {t.hero.downloadFor} {name}
+                  {t.hero.downloadFor.replace("{os}", name)}
                 </a>
                 <p class="hero-meta">
                   {version && (
@@ -176,14 +156,14 @@ const locales = [
                   <h3>{title}</h3>
                   <p class="feature-spec">
                     {spec ?? (
-                      <>
+                      <span class="shortcut" dir="ltr">
                         <kbd>Ctrl</kbd><span class="kbd-sep">/</span><kbd>⌘</kbd><span class="kbd-sep">+</span><kbd>Shift</kbd><span class="kbd-sep">+</span><kbd>P</kbd>
-                      </>
+                      </span>
                     )}
                   </p>
                 </div>
                 <div class="feature-body">
-                  <p>{body}</p>
+                  <p>{unbroken(body)}</p>
                 </div>
               </li>
             ))
@@ -236,10 +216,10 @@ const locales = [
             <p class="platform-note">{t.download.macosNote}</p>
             <div class="platform-actions">
               <a class="btn btn-platform-primary" href={downloadPath("macos-arm64")}>
-                {t.hero.appleSilicon} <span class="file-ext">.dmg</span>
+                {t.hero.appleSilicon} <span class="file-ext" dir="ltr">.dmg</span>
               </a>
               <a class="btn btn-secondary" href={downloadPath("macos-x64")}>
-                {t.hero.intel} <span class="file-ext">.dmg</span>
+                {t.hero.intel} <span class="file-ext" dir="ltr">.dmg</span>
               </a>
             </div>
           </article>
@@ -257,10 +237,10 @@ const locales = [
             <p class="platform-note">{t.download.windowsNote}</p>
             <div class="platform-actions">
               <a class="btn btn-platform-primary" href={downloadPath("windows-exe")}>
-                {t.download.installer} <span class="file-ext">.exe</span>
+                {t.download.installer} <span class="file-ext" dir="ltr">.exe</span>
               </a>
               <a class="btn btn-secondary" href={downloadPath("windows-msi")}>
-                {t.download.package} <span class="file-ext">.msi</span>
+                {t.download.package} <span class="file-ext" dir="ltr">.msi</span>
               </a>
             </div>
           </article>
@@ -278,7 +258,7 @@ const locales = [
             </div>
             <p class="platform-note">{t.download.linuxNote}</p>
 
-            <div class="install-command">
+            <div class="install-command" dir="ltr">
               <pre class="command-pre" tabindex="0"><code id="linux-install-cmd">{INSTALL_COMMAND}</code></pre>
               <button
                 type="button"
@@ -300,7 +280,7 @@ const locales = [
                 {
                   packages.map(({ target, label }) => (
                     <li>
-                      <a class="package-link" href={downloadPath(target)}>{label}</a>
+                      <a class="package-link" dir="ltr" href={downloadPath(target)}>{label}</a>
                     </li>
                   ))
                 }

@@ -1,3 +1,4 @@
+import { LOCALE_COOKIE } from "../lib/locales.ts";
 import { primaryTarget } from "../lib/platform.ts";
 import { downloadPath } from "../lib/releases.ts";
 
@@ -56,6 +57,23 @@ function enableCopy(button: HTMLButtonElement) {
   });
 }
 
+/** Remembers the chosen language for the next visit to `/`, and closes the menu. */
+function enableLanguageMenu(menu: HTMLDetailsElement) {
+  menu.addEventListener("click", ({ target }) => {
+    const locale = (target as Element).closest<HTMLElement>("[data-locale]")?.dataset.locale;
+    if (locale) document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
+  });
+  document.addEventListener("click", ({ target }) => {
+    if (!menu.contains(target as Node)) menu.open = false;
+  });
+  menu.addEventListener("keydown", ({ key }) => {
+    if (key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    menu.querySelector("summary")?.focus();
+  });
+}
+
+document.querySelectorAll<HTMLDetailsElement>(".lang-menu").forEach(enableLanguageMenu);
 document.querySelectorAll<HTMLButtonElement>(".btn-copy").forEach(enableCopy);
 // Both only refine what the page already shows, so a failure changes nothing.
 preferIntelMac().catch(() => {});

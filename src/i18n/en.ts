@@ -1,6 +1,4 @@
 export const en = {
-  htmlLang: "en",
-  path: "/",
   title: "BGMail: fast, native desktop e-mail",
   description:
     "BGMail is a fast, simple, native desktop e-mail client for macOS, Windows and Linux, written in Rust on GPUI.",
@@ -17,7 +15,7 @@ export const en = {
     title: "Fast, native e-mail for your desktop.",
     lead: "A desktop mail client for macOS, Windows and Linux. Written in Rust on GPUI, with no Electron and no web runtime.",
     download: "Download",
-    downloadFor: "Download for",
+    downloadFor: "Download for {os}",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Other Macs and platforms",
@@ -80,7 +78,6 @@ export const en = {
     repository: "View the repository on GitHub",
     latest: "Latest release",
   },
-  notFound: { title: "Page not found", home: "Go to the homepage" },
 };
 
 export type Strings = typeof en;

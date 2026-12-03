@@ -45,3 +45,18 @@ test("anything else is left to the static site", async () => {
     assert.equal(await (await get(path, deps())).text(), "asset", path);
   }
 });
+
+test("the root leads to the visitor's language, never cached", async () => {
+  const visit = async (country: string, headers: Record<string, string> = {}) =>
+    handle(new Request("https://site.test/?ref=x", { headers }), { ...deps(), country });
+
+  const brazil = await visit("BR", { "accept-language": "en-US" });
+  assert.equal(brazil.status, 302);
+  assert.equal(brazil.headers.get("location"), "/pt-br/?ref=x");
+  assert.equal(brazil.headers.get("cache-control"), "private, no-store");
+
+  const chosen = await visit("BR", { cookie: "a=b; lang=de; c=d" });
+  assert.equal(chosen.headers.get("location"), "/de/?ref=x");
+  const invalid = await visit("JP", { cookie: "lang=//evil.test" });
+  assert.equal(invalid.headers.get("location"), "/ja/?ref=x");
+});

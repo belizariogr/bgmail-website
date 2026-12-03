@@ -1,0 +1,81 @@
+import type { Strings } from "./en.ts";
+
+export const zhCn: Strings = {
+  title: "BGMail：快速的原生桌面邮件客户端",
+  description: "BGMail 是一款快速、简洁的原生桌面邮件客户端，支持 macOS、Windows 和 Linux，使用 Rust 和 GPUI 编写。",
+  skip: "跳到正文",
+  nav: {
+    primary: "主导航",
+    footer: "页脚",
+    language: "语言",
+    features: "功能",
+    download: "下载",
+    releases: "版本",
+  },
+  hero: {
+    title: "快速的原生桌面邮件。",
+    lead: "适用于 macOS、Windows 和 Linux 的邮件客户端。使用 Rust 和 GPUI 编写，没有 Electron，也没有内置浏览器。",
+    download: "下载",
+    downloadFor: "下载 {os} 版",
+    appleSilicon: "Apple 芯片",
+    intel: "Intel",
+    otherMac: "其他 Mac 和平台",
+    otherLinux: "安装命令和软件包",
+    other: "其他平台",
+    all: "macOS、Windows 和 Linux",
+    screenshotAlt: "macOS 上的 BGMail 窗口：账户和文件夹、统一收件箱以及一封打开的邮件",
+  },
+  features: {
+    title: "外观安静，用起来快。",
+    rows: [
+      {
+        title: "原生应用，而非浏览器",
+        spec: "11 至 18 MB · Rust 和 GPUI",
+        body: "直接构建在 GPUI 之上，也就是 Zed 编辑器所用的 GPU 界面框架。没有内置浏览器，因此 BGMail 启动快，下载体积小。",
+      },
+      {
+        title: "所有账户，一个收件箱",
+        spec: "Gmail · iCloud · Yahoo · Fastmail · IMAP/SMTP",
+        body: "个人和工作账户并排显示在统一收件箱中。HTML 邮件以原生方式呈现，品牌经过验证的发件人会显示徽标（BIMI），编辑器支持格式、图片和签名。",
+      },
+      {
+        title: "默认保护隐私",
+        spec: "直接连接 · 系统钥匙串",
+        body: "BGMail 直接连接你的邮件服务商，中间没有我们的服务器。远程图片和跟踪像素在你允许之前一律屏蔽，邮件 HTML 会经过清理，密码保存在系统钥匙串中。",
+      },
+      {
+        title: "即时搜索与键盘操作",
+        spec: null,
+        body: "在本机搜索所有已同步的邮件，带不带重音符号都可以。用键盘浏览邮件，或打开命令面板按名称执行操作。",
+      },
+    ],
+    detailsLabel: "其他细节",
+    details: [
+      { title: "浅色和深色主题", body: "随时切换。" },
+      { title: "英语和葡萄牙语界面", body: "应用提供英语和巴西葡萄牙语界面。" },
+      { title: "通知与更新", body: "新邮件提醒，BGMail 会自动保持最新。" },
+    ],
+  },
+  download: {
+    title: "下载 BGMail",
+    version: "版本",
+    allFiles: "GitHub 上的所有文件",
+    yourSystem: "你的系统",
+    macosNote: "已签名并经过公证的磁盘映像。",
+    windowsNote: "安装程序无需管理员权限。",
+    installer: "安装程序",
+    package: "安装包",
+    linuxNote: "在终端中运行安装脚本，或直接下载软件包。",
+    copy: "复制",
+    copied: "已复制",
+    copyLabel: "复制 Linux 安装命令",
+    copiedStatus: "安装命令已复制。",
+    packages: "软件包",
+  },
+  openSource: {
+    title: "开源",
+    body: "BGMail 在 GitHub 上公开开发。你可以阅读源代码、报告问题或关注新版本。",
+    repository: "在 GitHub 上查看仓库",
+    latest: "最新版本",
+  },
+};

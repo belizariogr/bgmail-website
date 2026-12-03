@@ -1,3 +1,4 @@
+import { LOCALE_COOKIE, localePath, pickLocale } from "../lib/locales.ts";
 import {
   assetUrl,
   type Fetch,
@@ -13,6 +14,8 @@ export interface Deps {
   fetch: Fetch;
   /** Serves the static site, including its 404 page. */
   serveAsset: (request: Request) => Promise<Response>;
+  /** The visitor's country (ISO 3166), as Cloudflare sees it. */
+  country?: string | undefined;
 }
 
 /** Whether GitHub has the file: a release could rename or lack one. */
@@ -33,7 +36,17 @@ function redirect(location: string, cacheControl: string): Response {
 }
 
 export async function handle(request: Request, deps: Deps): Promise<Response> {
-  const { pathname } = new URL(request.url);
+  const { pathname, search } = new URL(request.url);
+
+  if (pathname === "/") {
+    const cookie = request.headers.get("cookie") ?? "";
+    const locale = pickLocale({
+      chosen: cookie.match(new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=([^;]*)`))?.[1],
+      country: deps.country,
+      acceptLanguage: request.headers.get("accept-language"),
+    });
+    return redirect(localePath(locale) + search, "private, no-store");
+  }
 
   if (pathname === "/api/version") {
     const version = await latestVersion(deps.fetch);

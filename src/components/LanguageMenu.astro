@@ -1,0 +1,37 @@
+---
+import { LOCALE_CODES, LOCALES, localePath, type Locale } from "../lib/locales.ts";
+
+interface Props {
+  locale: Locale;
+  label: string;
+}
+const { locale, label } = Astro.props;
+---
+
+<details class="lang-menu">
+  <summary aria-label={`${label}: ${LOCALES[locale].name}`}>
+    {LOCALES[locale].name}
+    <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+      <path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </summary>
+  <nav aria-label={label}>
+    <ul>
+      {
+        LOCALE_CODES.map((code) => (
+          <li>
+            <a
+              href={localePath(code)}
+              lang={LOCALES[code].lang}
+              hreflang={LOCALES[code].lang}
+              data-locale={code}
+              aria-current={code === locale ? "page" : undefined}
+            >
+              {LOCALES[code].name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</details>

@@ -1,8 +1,6 @@
 import type { Strings } from "./en.ts";
 
 export const ptBr: Strings = {
-  htmlLang: "pt-BR",
-  path: "/pt-br/",
   title: "BGMail: e-mail nativo e rápido para o computador",
   description:
     "O BGMail é um cliente de e-mail rápido, simples e nativo para macOS, Windows e Linux, escrito em Rust com GPUI.",
@@ -19,7 +17,7 @@ export const ptBr: Strings = {
     title: "E-mail nativo e rápido no seu computador.",
     lead: "Um cliente de e-mail para macOS, Windows e Linux. Escrito em Rust com GPUI, sem Electron e sem navegador embutido.",
     download: "Baixar",
-    downloadFor: "Baixar para",
+    downloadFor: "Baixar para {os}",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Outros Macs e plataformas",
@@ -82,5 +80,4 @@ export const ptBr: Strings = {
     repository: "Ver o repositório no GitHub",
     latest: "Última versão",
   },
-  notFound: { title: "Página não encontrada", home: "Ir para a página inicial" },
 };

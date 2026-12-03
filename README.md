@@ -1,7 +1,8 @@
 # BGMail website
 
 Homepage of [BGMail](https://github.com/belizariogr/bgmail), built with [Astro](https://astro.build)
-and served by a Cloudflare Worker with static assets. English at `/`, Brazilian Portuguese at `/pt-br/`.
+and served by a Cloudflare Worker with static assets. Each of its 12 languages has an
+address (`/en/`, `/pt-br/`, `/ja/`â€¦), and `/` leads to the visitor's one.
 
 This repository lives in the `website/` folder of the app's checkout, which ignores it:
 
@@ -15,7 +16,7 @@ cd bgmail && git clone git@github.com:belizariogr/bgmail-website.git website
 npm install
 npm run dev       # pages only, with live reload (no /download or /api)
 npm run preview   # build and run the whole site in the Workers runtime
-npm test          # platform detection, release files, Worker
+npm test          # platform and language detection, release files, Worker
 npm run check     # types
 ```
 
@@ -25,6 +26,13 @@ Buttons link to `/download/<target>` (`macos-arm64`, `windows-exe`, `linux-deb`â
 latest release on GitHub and redirects to its file, so a new release of the app needs no change or
 deploy here; it shows within 5 minutes. If GitHub or the file doesn't answer, the visitor goes to the
 release page. The file names are in `src/lib/releases.ts` and follow the app's `release.yml`.
+
+## Languages
+
+At `/`, the Worker picks, in order: the language chosen in the menu (cookie `lang`), the main language of
+the visitor's country (Cloudflare's `request.cf.country`; the browser picks where there are several), the
+browser's, English. The rules and the countries are in `src/lib/locales.ts`, the texts in `src/i18n/`. To
+add a language: its entry in `LOCALES`, its countries, and its file in `src/i18n/`, listed in `index.ts`.
 
 ## Publishing (once)
 

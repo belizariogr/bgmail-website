@@ -1,0 +1,81 @@
+import type { Strings } from "./en.ts";
+
+export const ja: Strings = {
+  title: "BGMail：高速なネイティブのデスクトップメール",
+  description: "BGMail は、Rust と GPUI で書かれた、macOS・Windows・Linux 向けの高速でシンプルなネイティブメールクライアントです。",
+  skip: "本文へ移動",
+  nav: {
+    primary: "メイン",
+    footer: "フッター",
+    language: "言語",
+    features: "機能",
+    download: "ダウンロード",
+    releases: "リリース",
+  },
+  hero: {
+    title: "デスクトップに、高速でネイティブなメールを。",
+    lead: "macOS、Windows、Linux 向けのメールクライアントです。Rust と GPUI で書かれ、Electron も内蔵ブラウザーも使いません。",
+    download: "ダウンロード",
+    downloadFor: "{os} 版をダウンロード",
+    appleSilicon: "Apple シリコン",
+    intel: "Intel",
+    otherMac: "その他の Mac とプラットフォーム",
+    otherLinux: "インストールコマンドとパッケージ",
+    other: "その他のプラットフォーム",
+    all: "macOS、Windows、Linux",
+    screenshotAlt: "macOS の BGMail ウィンドウ：アカウントとフォルダー、統合受信トレイ、開いたメッセージ",
+  },
+  features: {
+    title: "見た目は静かに、動作は速く。",
+    rows: [
+      {
+        title: "ブラウザーではなくネイティブ",
+        spec: "11〜18 MB · Rust と GPUI",
+        body: "Zed エディターの GPU UI フレームワークである GPUI の上に直接作られています。内蔵ブラウザーがないため、BGMail は起動が速く、ダウンロードも小さく済みます。",
+      },
+      {
+        title: "すべてのアカウントをひとつの受信トレイに",
+        spec: "Gmail · iCloud · Yahoo · Fastmail · IMAP/SMTP",
+        body: "個人用と仕事用のアカウントを統合受信トレイにまとめて表示します。HTML メールはネイティブに描画され、ブランドが認証された送信者にはロゴ（BIMI）が表示されます。作成画面は書式、画像、署名に対応しています。",
+      },
+      {
+        title: "初期設定からプライベート",
+        spec: "直接接続 · システムのキーチェーン",
+        body: "BGMail はメールプロバイダーに直接接続し、間に当方のサーバーはありません。リモート画像とトラッキングピクセルは許可するまでブロックされ、メッセージの HTML は無害化され、パスワードはシステムのキーチェーンに保存されます。",
+      },
+      {
+        title: "すばやい検索とキーボード操作",
+        spec: null,
+        body: "同期済みのすべてのメッセージを、アクセント記号の有無を問わず手元で検索できます。キーボードでメールを移動したり、コマンドパレットを開いて名前で操作を実行したりできます。",
+      },
+    ],
+    detailsLabel: "その他の詳細",
+    details: [
+      { title: "ライトとダークのテーマ", body: "いつでも切り替えられます。" },
+      { title: "英語とポルトガル語の画面", body: "アプリは英語とブラジルポルトガル語に対応しています。" },
+      { title: "通知とアップデート", body: "新着メールを通知し、BGMail 自身も最新に保たれます。" },
+    ],
+  },
+  download: {
+    title: "BGMail をダウンロード",
+    version: "バージョン",
+    allFiles: "GitHub のすべてのファイル",
+    yourSystem: "お使いのシステム",
+    macosNote: "署名および公証済みのディスクイメージです。",
+    windowsNote: "インストーラーに管理者権限は不要です。",
+    installer: "インストーラー",
+    package: "パッケージ",
+    linuxNote: "ターミナルでインストールスクリプトを実行するか、パッケージをダウンロードしてください。",
+    copy: "コピー",
+    copied: "コピーしました",
+    copyLabel: "Linux のインストールコマンドをコピー",
+    copiedStatus: "インストールコマンドをコピーしました。",
+    packages: "パッケージ",
+  },
+  openSource: {
+    title: "オープンソース",
+    body: "BGMail は GitHub で公開開発されています。ソースコードを読んだり、問題を報告したり、新しいバージョンを確認したりできます。",
+    repository: "GitHub でリポジトリを見る",
+    latest: "最新リリース",
+  },
+};
