@@ -8,6 +8,7 @@ export const ru: Strings = {
     primary: "Основная навигация",
     footer: "Нижняя навигация",
     language: "Язык",
+    theme: "Переключить светлую и тёмную тему",
     features: "Возможности",
     download: "Скачать",
     help: "Помощь",

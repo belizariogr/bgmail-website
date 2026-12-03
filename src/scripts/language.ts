@@ -22,8 +22,10 @@ function load(locale: Locale): Promise<Document> {
  * elements stay, with their scroll, focus, listeners and loaded pictures.
  */
 function morph(from: Element, to: Element) {
-  // What the visitor opened in the help stays as it is.
-  const kept = (name: string) => name === "open" && from instanceof HTMLDetailsElement;
+  // What the visitor opened in the help stays as it is, and so do the pictures' light or dark.
+  const kept = (name: string) =>
+    (name === "open" && from instanceof HTMLDetailsElement) ||
+    (name === "media" && from instanceof HTMLSourceElement);
   for (const { name } of [...from.attributes]) {
     if (!to.hasAttribute(name) && !kept(name)) from.removeAttribute(name);
   }

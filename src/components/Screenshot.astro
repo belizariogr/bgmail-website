@@ -2,11 +2,12 @@
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
 import type { Locale } from "../lib/locales.ts";
+import { darkMedia } from "../lib/theme.ts";
 
 interface Props {
   locale: Locale;
   window: "app" | "compose";
-  /** Without it, the picture follows the visitor's light or dark preference. */
+  /** Without it, the picture follows the page's light or dark. */
   theme?: "light" | "dark";
   /** How wide the whole window is shown, even when only a part of it is seen. */
   sizes: string;
@@ -32,7 +33,7 @@ const dark = theme ? undefined : await variant("dark");
 ---
 
 <picture class={className}>
-  {dark && <source srcset={dark.srcSet.attribute} sizes={sizes} media="(prefers-color-scheme: dark)" />}
+  {dark && <source srcset={dark.srcSet.attribute} sizes={sizes} media={darkMedia(undefined)} />}
   <img
     src={image.src}
     srcset={image.srcSet.attribute}

@@ -22,6 +22,9 @@
 - `/privacy` and `/terms` (`src/pages/`, `src/components/Legal.astro`) are in English and Brazilian Portuguese in one
   page each. They are the addresses given to Google for its sign-in: don't move them, and keep the footer's links.
   When the app connects to something new or keeps new data, update the privacy policy and its date, in both.
+- Light and dark follow the system until the visitor picks one (`src/lib/theme.ts`, `data-theme`, `localStorage`).
+  Colors that differ are `light-dark(...)` tokens, and dark pictures a `<source>` with `darkMedia`: never a
+  `prefers-color-scheme` query of their own, which the choice can't change.
 - Arabic runs right to left: use logical CSS properties (`inline-start`), and `dir="ltr"` on commands,
   shortcuts and file extensions.
 - Only state what the app does today: check its repository (`TODO.md`) before adding a feature.
@@ -35,9 +38,9 @@
 - The look: an open page, with the real window over a soft glow, full-width bands cut in an envelope's V
   (`.band`), the navy one for privacy, and the blue gradient only on the opening's and the accounts' titles
   (the part between `*asterisks*` in `src/i18n/`) and on the four verbs. No big icon in the page's body.
-  The header is glass (`--color-header` over a blur), and in it GitHub is only its mark, last. Text keeps WCAG AA
-  in both themes, the header's over every part of the page too. Motion is CSS only and off with
-  `prefers-reduced-motion`.
+  The header is glass (`--color-header` over a blur), and in it GitHub is only its mark, last, after the light or
+  dark button. Text keeps WCAG AA in both themes, the header's over every part of the page too. Motion is CSS only
+  and off with `prefers-reduced-motion`.
 - `public/og.png` (1200×630) repeats the opening: redo it when the opening or the screenshot changes.
 - `.temp/` holds working files (ignored by git).
 - Run `npm test`, `npm run check` and `npm run build` before committing. A push to `main` publishes.

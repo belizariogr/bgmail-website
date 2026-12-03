@@ -7,6 +7,7 @@ export const en = {
     primary: "Primary",
     footer: "Footer",
     language: "Language",
+    theme: "Switch between light and dark",
     features: "Features",
     download: "Download",
     help: "Help",

@@ -8,6 +8,7 @@ export const ar: Strings = {
     primary: "الرئيسية",
     footer: "التذييل",
     language: "اللغة",
+    theme: "التبديل بين الوضع الفاتح والداكن",
     features: "الميزات",
     download: "التنزيل",
     help: "المساعدة",

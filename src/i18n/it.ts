@@ -8,6 +8,7 @@ export const it: Strings = {
     primary: "Principale",
     footer: "Piè di pagina",
     language: "Lingua",
+    theme: "Passa dal chiaro allo scuro e viceversa",
     features: "Funzioni",
     download: "Download",
     help: "Aiuto",

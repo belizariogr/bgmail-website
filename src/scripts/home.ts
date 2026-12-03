@@ -1,6 +1,7 @@
 import { primaryTarget } from "../lib/platform.ts";
 import { downloadPath } from "../lib/releases.ts";
 import { enableLanguages } from "./language.ts";
+import { enableTheme } from "./theme.ts";
 
 const root = document.documentElement;
 
@@ -62,6 +63,7 @@ function enableCopy(button: HTMLButtonElement) {
 }
 
 document.querySelectorAll<HTMLButtonElement>(".btn-copy").forEach(enableCopy);
+document.querySelectorAll<HTMLButtonElement>(".header-theme").forEach(enableTheme);
 
 // What is learned here refines the page as it was built, in each language shown.
 // A failure leaves the page as it is.

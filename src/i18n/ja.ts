@@ -8,6 +8,7 @@ export const ja: Strings = {
     primary: "メイン",
     footer: "フッター",
     language: "言語",
+    theme: "ライトとダークを切り替える",
     features: "機能",
     download: "ダウンロード",
     help: "ヘルプ",

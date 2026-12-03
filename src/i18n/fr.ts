@@ -8,6 +8,7 @@ export const fr: Strings = {
     primary: "Principale",
     footer: "Pied de page",
     language: "Langue",
+    theme: "Basculer entre clair et sombre",
     features: "Fonctions",
     download: "Télécharger",
     help: "Aide",

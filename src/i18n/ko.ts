@@ -8,6 +8,7 @@ export const ko: Strings = {
     primary: "주 메뉴",
     footer: "바닥글",
     language: "언어",
+    theme: "라이트 모드와 다크 모드 전환",
     features: "기능",
     download: "다운로드",
     help: "도움말",

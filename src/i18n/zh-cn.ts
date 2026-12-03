@@ -8,6 +8,7 @@ export const zhCn: Strings = {
     primary: "主导航",
     footer: "页脚",
     language: "语言",
+    theme: "切换浅色和深色",
     features: "功能",
     download: "下载",
     help: "帮助",

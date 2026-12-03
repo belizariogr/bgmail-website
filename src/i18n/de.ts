@@ -8,6 +8,7 @@ export const de: Strings = {
     primary: "Hauptnavigation",
     footer: "Fußzeile",
     language: "Sprache",
+    theme: "Zwischen Hell und Dunkel wechseln",
     features: "Funktionen",
     download: "Download",
     help: "Hilfe",
@@ -18,7 +19,7 @@ export const de: Strings = {
   hero: {
     title: "*Einfache, schnelle* E-Mail auf deinem Computer.",
     lead: "BGMail ist ein reines, natives und einfaches E-Mail-Programm für Mac, Windows und Linux. Mehr will es nicht sein.",
-    download: "Herunterladen",
+    download: "Download",
     downloadFor: "Herunterladen für {os}",
     appleSilicon: "Apple-Chip",
     intel: "Intel",

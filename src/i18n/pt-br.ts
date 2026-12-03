@@ -8,6 +8,7 @@ export const ptBr: Strings = {
     primary: "Principal",
     footer: "Rodapé",
     language: "Idioma",
+    theme: "Alternar entre claro e escuro",
     features: "Recursos",
     download: "Baixar",
     help: "Ajuda",

@@ -8,6 +8,7 @@ import "../styles/global.css";
 import { strings } from "../i18n/index.ts";
 import { LOCALES, type Locale } from "../lib/locales.ts";
 import { detectOs } from "../lib/platform.ts";
+import { darkMedia, THEME_KEY } from "../lib/theme.ts";
 
 interface Props {
   locale: Locale;
@@ -26,6 +27,16 @@ const detectInline = `document.documentElement.dataset.os = (${detectOs.toString
   platform: navigator.userAgentData?.platform,
   maxTouchPoints: navigator.maxTouchPoints,
 });`;
+
+// The chosen theme, also before the first paint; its pictures, once they are in the page.
+const themeInline = `try {
+  const theme = localStorage.getItem("${THEME_KEY}");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch {}`;
+const picturesInline = `{
+  const { theme } = document.documentElement.dataset;
+  if (theme) for (const source of document.querySelectorAll("picture > source")) source.media = (${darkMedia.toString()})(theme);
+}`;
 
 const absolute = (path: string) => Astro.site && new URL(path, Astro.site).href;
 ---
@@ -54,8 +65,10 @@ const absolute = (path: string) => Astro.site && new URL(path, Astro.site).href;
       )
     }
     <script is:inline set:html={detectInline} />
+    <script is:inline set:html={themeInline} />
   </head>
   <body>
     <slot />
+    <script is:inline set:html={picturesInline} />
   </body>
 </html>

@@ -8,6 +8,7 @@ export const hi: Strings = {
     primary: "मुख्य",
     footer: "फ़ुटर",
     language: "भाषा",
+    theme: "हल्की और गहरी थीम के बीच बदलें",
     features: "विशेषताएँ",
     download: "डाउनलोड",
     help: "मदद",

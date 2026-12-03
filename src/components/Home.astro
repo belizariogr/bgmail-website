@@ -94,6 +94,10 @@ const packages = [
 
         <LanguageMenu locale={locale} label={t.nav.language} />
         <a class="btn btn-header" href="#download">{t.hero.download}</a>
+        <button class="header-theme" type="button" aria-label={t.nav.theme} title={t.nav.theme}>
+          <Icon name="moon" />
+          <Icon name="sun" />
+        </button>
         <a class="header-github" href={REPO_URL} aria-label={t.openSource.repository} title={t.openSource.repository}>
           <Icon name="github" />
         </a>
