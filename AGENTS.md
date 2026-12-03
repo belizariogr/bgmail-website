@@ -10,6 +10,9 @@
 - Every user-facing text is in `src/i18n/`, in every language of `src/lib/locales.ts` (the 404 page is in
   English): a change to one is a change to all. The app itself is only in English and Brazilian Portuguese,
   and the pages say so.
+- The page is for people who aren't programmers: no technical word (Rust, GPUI, HTML, BIMI, IMAP, x64,
+  notarized, build commands...), only what the app does for them. It always says what BGMail is: a pure, native
+  and simple e-mail client that doesn't set out to be anything else. Only the Linux card has a command.
 - Arabic runs right to left: use logical CSS properties (`inline-start`), and `dir="ltr"` on commands,
   shortcuts and file extensions.
 - Only state what the app does today: check its repository (`TODO.md`) before adding a feature.
