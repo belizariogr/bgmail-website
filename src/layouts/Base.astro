@@ -1,0 +1,60 @@
+---
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "../styles/global.css";
+import { en, type Strings } from "../i18n/en.ts";
+import { ptBr } from "../i18n/pt-br.ts";
+import { detectOs } from "../lib/platform.ts";
+
+interface Props {
+  t: Strings;
+  title: string;
+}
+const { t, title } = Astro.props;
+
+// Runs before the first paint, so the visitor's download doesn't flicker in. A
+// bundled script would be deferred: the tested function is inlined instead.
+const detectInline = `document.documentElement.dataset.os = (${detectOs.toString()})({
+  userAgent: navigator.userAgent,
+  platform: navigator.userAgentData?.platform,
+  maxTouchPoints: navigator.maxTouchPoints,
+});`;
+
+const absolute = (path: string) => Astro.site && new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={t.htmlLang} data-os="unknown">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={t.description} />
+    <title>{title}</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.description} />
+    {
+      Astro.site && (
+        <>
+          <link rel="canonical" href={absolute(t.path)} />
+          {[en, ptBr].map((locale) => (
+            <link rel="alternate" hreflang={locale.htmlLang} href={absolute(locale.path)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={absolute(en.path)} />
+          <meta property="og:url" content={absolute(t.path)} />
+          <meta property="og:image" content={absolute("/og.png")} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
+    <script is:inline set:html={detectInline} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

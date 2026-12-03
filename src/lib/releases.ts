@@ -40,3 +40,19 @@ export function assetUrl(target: DownloadTarget, version: string): string {
 export function versionFromReleaseUrl(location: string | null): string | null {
   return location?.match(/\/releases\/tag\/v(\d+\.\d+\.\d+)$/)?.[1] ?? null;
 }
+
+export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
+
+/**
+ * Version of the latest release, or `null` when GitHub doesn't answer. Read from
+ * the `releases/latest` redirect and not from GitHub's API, whose anonymous limit
+ * is per IP address, and Workers and build machines share theirs.
+ */
+export async function latestVersion(fetch: Fetch): Promise<string | null> {
+  try {
+    const response = await fetch(LATEST_RELEASE_URL, { method: "HEAD", redirect: "manual" });
+    return versionFromReleaseUrl(response.headers.get("location"));
+  } catch {
+    return null;
+  }
+}
