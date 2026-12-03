@@ -8,10 +8,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro build && wrangler dev",
-    "check": "astro check && tsc --noEmit -p src/worker",
-    "test": "node --test tests/*.test.ts",
-    "deploy": "wrangler deploy"
+    "preview": "astro build && wrangler pages dev dist --compatibility-date=2026-12-03",
+    "check": "astro check && tsc --noEmit -p functions",
+    "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

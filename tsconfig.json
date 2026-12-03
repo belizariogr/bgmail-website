@@ -2,5 +2,5 @@
   "extends": "astro/tsconfigs/strictest",
   "compilerOptions": { "types": ["node"] },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "design", "src/worker/index.ts"]
+  "exclude": ["dist", "design", "functions"]
 }

@@ -1,11 +1,11 @@
-import { LOCALE_COOKIE, localePath, pickLocale } from "../lib/locales.ts";
+import { LOCALE_COOKIE, LOCALES, localePath, pickLocale } from "./locales.ts";
 import {
   assetUrl,
   type Fetch,
   isDownloadTarget,
   LATEST_RELEASE_URL,
   latestVersion,
-} from "../lib/releases.ts";
+} from "./releases.ts";
 
 /** Of answers about the latest release: a new one takes up to 5 minutes to show. */
 export const CACHEABLE = "public, max-age=300";
@@ -36,7 +36,7 @@ function redirect(location: string, cacheControl: string): Response {
 }
 
 export async function handle(request: Request, deps: Deps): Promise<Response> {
-  const { pathname, search } = new URL(request.url);
+  const { pathname } = new URL(request.url);
 
   if (pathname === "/") {
     const cookie = request.headers.get("cookie") ?? "";
@@ -45,7 +45,12 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
       country: deps.country,
       acceptLanguage: request.headers.get("accept-language"),
     });
-    return redirect(localePath(locale) + search, "private, no-store");
+    // The page itself, at the root's address: no redirect, no page in between.
+    const page = await deps.serveAsset(new Request(new URL(localePath(locale), request.url), request));
+    const headers = new Headers(page.headers);
+    headers.set("cache-control", "private, no-cache");
+    headers.set("content-language", LOCALES[locale].lang);
+    return new Response(page.body, { status: page.status, headers });
   }
 
   if (pathname === "/api/version") {

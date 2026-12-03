@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CACHEABLE, type Deps, handle } from "../src/worker/handler.ts";
+import { CACHEABLE, type Deps, handle } from "../src/lib/server.ts";
 
 const BASE = "https://github.com/belizariogr/bgmail/releases";
 
@@ -46,17 +46,22 @@ test("anything else is left to the static site", async () => {
   }
 });
 
-test("the root leads to the visitor's language, never cached", async () => {
+test("the root is the page in the visitor's language, without a redirect", async () => {
   const visit = async (country: string, headers: Record<string, string> = {}) =>
-    handle(new Request("https://site.test/?ref=x", { headers }), { ...deps(), country });
+    handle(new Request("https://site.test/?ref=x", { headers }), {
+      ...deps(),
+      country,
+      serveAsset: async ({ url }) =>
+        new Response(new URL(url).pathname, { headers: { "cache-control": "public, max-age=0", etag: "x" } }),
+    });
 
   const brazil = await visit("BR", { "accept-language": "en-US" });
-  assert.equal(brazil.status, 302);
-  assert.equal(brazil.headers.get("location"), "/pt-br/?ref=x");
-  assert.equal(brazil.headers.get("cache-control"), "private, no-store");
+  assert.equal(brazil.status, 200);
+  assert.equal(await brazil.text(), "/pt-br/");
+  assert.equal(brazil.headers.get("content-language"), "pt-BR");
+  assert.equal(brazil.headers.get("cache-control"), "private, no-cache");
+  assert.equal(brazil.headers.get("etag"), "x");
 
-  const chosen = await visit("BR", { cookie: "a=b; lang=de; c=d" });
-  assert.equal(chosen.headers.get("location"), "/de/?ref=x");
-  const invalid = await visit("JP", { cookie: "lang=//evil.test" });
-  assert.equal(invalid.headers.get("location"), "/ja/?ref=x");
+  assert.equal(await (await visit("BR", { cookie: "a=b; lang=de; c=d" })).text(), "/de/");
+  assert.equal(await (await visit("JP", { cookie: "lang=//evil.test" })).text(), "/ja/");
 });

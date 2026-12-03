@@ -1,0 +1,8 @@
+---
+// On the site, functions/ answers `/` with the visitor's language. This page is
+// for `npm run dev`, and for the day the function fails.
+import Home from "../components/Home.astro";
+import { DEFAULT_LOCALE } from "../lib/locales.ts";
+---
+
+<Home locale={DEFAULT_LOCALE} />

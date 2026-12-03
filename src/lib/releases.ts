@@ -1,4 +1,4 @@
-/** The app's releases on GitHub, shared by the pages and the Worker. */
+/** The app's releases on GitHub, shared by the pages and the function. */
 
 export const REPO_URL = "https://github.com/belizariogr/bgmail";
 export const LATEST_RELEASE_URL = `${REPO_URL}/releases/latest`;
