@@ -22,6 +22,8 @@
 - `/privacy` and `/terms` (`src/pages/`, `src/components/Legal.astro`) are in English and Brazilian Portuguese in one
   page each. They are the addresses given to Google for its sign-in: don't move them, and keep the footer's links.
   When the app connects to something new or keeps new data, update the privacy policy and its date, in both.
+- `public/.well-known/microsoft-identity-association.json` proves to Microsoft that the domain is the app's: keep it
+  at that address, answered as JSON and without a redirect.
 - Light and dark follow the system until the visitor picks one (`src/lib/theme.ts`, `data-theme`, `localStorage`).
   Colors that differ are `light-dark(...)` tokens, and dark pictures a `<source>` with `darkMedia`: never a
   `prefers-color-scheme` query of their own, which the choice can't change.
