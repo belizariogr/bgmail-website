@@ -50,11 +50,11 @@ export const en = {
       title: "Find any message instantly",
       body: "Search the messages kept on your computer, even without typing the accents. If you prefer the keyboard, one shortcut opens the list of actions: type what you want to do.",
     },
-    composer: {
-      title: "Write it your way",
-      body: "Bold, lists, alignment and colors, pictures in the middle of the text and a signature for each account.",
-      received: "Incoming message",
-      reply: "Reply",
+    offline: {
+      title: "It works even without internet",
+      body: "Read your recent messages and the ones you have already opened, reply and tidy up. When the connection is back, BGMail sends what was waiting.",
+      received: "Read without a connection",
+      reply: "Sent when the internet is back",
       screenshotAlt: "BGMail's compose window: sender, recipient, subject, text with bold and the formatting bar",
     },
     themes: {

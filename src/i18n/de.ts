@@ -51,11 +51,11 @@ export const de: Strings = {
       title: "Jede Nachricht sofort finden",
       body: "Durchsuche die Nachrichten auf deinem Computer, auch ohne Akzente einzutippen. Wenn du lieber die Tastatur nutzt, öffnet ein Kürzel die Liste der Aktionen: Tippe ein, was du tun möchtest.",
     },
-    composer: {
-      title: "Schreib, wie du willst",
-      body: "Fettschrift, Listen, Ausrichtung und Farben, Bilder mitten im Text und eine Signatur für jedes Konto.",
-      received: "Eingegangene Nachricht",
-      reply: "Antwort",
+    offline: {
+      title: "Funktioniert auch ohne Internet",
+      body: "Lies aktuelle und bereits geöffnete Nachrichten, antworte und räume auf. Ist die Verbindung wieder da, sendet BGMail, was gewartet hat.",
+      received: "Lesen ohne Verbindung",
+      reply: "Gesendet, sobald das Internet zurück ist",
       screenshotAlt: "Das Verfassen-Fenster von BGMail: Absender, Empfänger, Betreff, Text mit Fettschrift und die Formatierungsleiste",
     },
     themes: {

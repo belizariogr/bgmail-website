@@ -51,11 +51,11 @@ export const ptBr: Strings = {
       title: "Encontre qualquer mensagem na hora",
       body: "Busque nas mensagens guardadas no seu computador, mesmo sem digitar os acentos. Se preferir o teclado, um atalho abre a lista de ações: digite o que quer fazer.",
     },
-    composer: {
-      title: "Escreva do seu jeito",
-      body: "Negrito, listas, alinhamento e cores, imagens no meio do texto e uma assinatura para cada conta.",
-      received: "Mensagem recebida",
-      reply: "Resposta",
+    offline: {
+      title: "Funciona até sem internet",
+      body: "Leia as mensagens recentes e as que você já abriu, responda e organize. Quando a conexão voltar, o BGMail envia o que ficou esperando.",
+      received: "Leia sem conexão",
+      reply: "Enviada quando a internet voltar",
       screenshotAlt: "Janela de escrever do BGMail: remetente, destinatário, assunto, texto com negrito e a barra de formatação",
     },
     themes: {

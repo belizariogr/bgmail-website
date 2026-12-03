@@ -51,11 +51,11 @@ export const zhCn: Strings = {
       title: "瞬间找到任何邮件",
       body: "搜索保存在你电脑上的邮件，不输入重音符号也能找到。喜欢用键盘的话，一个快捷键就能打开操作列表：输入你想做的事即可。",
     },
-    composer: {
-      title: "按你的方式书写",
-      body: "粗体、列表、对齐和颜色，正文中可插入图片，每个账户都有自己的签名。",
-      received: "收到的邮件",
-      reply: "回复",
+    offline: {
+      title: "没有网络也能用",
+      body: "阅读最近的邮件和已打开过的邮件，回复并整理。网络恢复后，BGMail 会发送等待中的邮件。",
+      received: "离线阅读",
+      reply: "网络恢复后发送",
       screenshotAlt: "BGMail 的写信窗口：发件人、收件人、主题、带粗体的正文和格式工具栏",
     },
     themes: {

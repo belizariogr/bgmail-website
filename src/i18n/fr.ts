@@ -51,11 +51,11 @@ export const fr: Strings = {
       title: "Retrouvez tout message instantanément",
       body: "Cherchez dans les messages conservés sur votre ordinateur, même sans taper les accents. Si vous préférez le clavier, un raccourci ouvre la liste des actions : tapez ce que vous voulez faire.",
     },
-    composer: {
-      title: "Écrivez à votre façon",
-      body: "Gras, listes, alignement et couleurs, images au milieu du texte et une signature pour chaque compte.",
-      received: "Message reçu",
-      reply: "Réponse",
+    offline: {
+      title: "Il marche même sans Internet",
+      body: "Lisez les messages récents et ceux que vous avez déjà ouverts, répondez et classez. Quand la connexion revient, BGMail envoie ce qui attendait.",
+      received: "Lisez sans connexion",
+      reply: "Envoyée au retour d’Internet",
       screenshotAlt: "Fenêtre de rédaction de BGMail : expéditeur, destinataire, objet, texte avec du gras et barre de mise en forme",
     },
     themes: {
