@@ -13,10 +13,11 @@ export const ar: Strings = {
     releases: "الإصدارات",
   },
   hero: {
-    title: "بريد إلكتروني أصلي وسريع لسطح مكتبك.",
+    title: "بريد إلكتروني *أصلي وسريع* لسطح مكتبك.",
     lead: "عميل بريد لأنظمة macOS وWindows وLinux. مكتوب بلغة Rust مع GPUI، دون Electron ودون متصفح مدمج.",
     download: "تنزيل",
     downloadFor: "تنزيل لنظام {os}",
+    sourceOnGithub: "مفتوح المصدر على GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "أجهزة Mac ومنصات أخرى",
@@ -26,7 +27,6 @@ export const ar: Strings = {
     screenshotAlt: "نافذة BGMail على macOS: الحسابات والمجلدات وصندوق الوارد الموحّد ورسالة مفتوحة",
   },
   features: {
-    title: "هادئ في المظهر، سريع في الاستخدام.",
     native: {
       title: "تطبيق أصلي، وليس متصفحًا",
       unit: "ميغابايت",
@@ -34,14 +34,12 @@ export const ar: Strings = {
       body: "مبني مباشرة على GPUI، إطار الواجهات المعتمد على معالج الرسوميات في محرر Zed. لا يحتوي على متصفح مدمج، لذلك يفتح BGMail بسرعة ويبقى حجم تنزيله صغيرًا.",
     },
     accounts: {
-      title: "كل الحسابات في صندوق وارد واحد",
+      title: "*كل الحسابات* في صندوق وارد واحد",
       body: "حساباتك الشخصية وحسابات العمل جنبًا إلى جنب في صندوق وارد موحّد. تُعرض رسائل HTML بشكل أصلي، ويظهر شعار المرسلين ذوي العلامة الموثّقة (BIMI).",
     },
     privacy: {
       title: "خصوصية افتراضية",
       body: "يتصل BGMail مباشرة بمزوّد بريدك، دون أي خادم لنا في الوسط.",
-      computer: "جهازك",
-      provider: "مزوّد بريدك",
       terms: [
         { label: "الصور البعيدة وأدوات التتبع", value: "محظورة حتى تسمح بها" },
         { label: "HTML الرسائل", value: "مُنقّى" },
@@ -55,6 +53,8 @@ export const ar: Strings = {
     composer: {
       title: "محرر بالتنسيق والصور والتوقيعات",
       body: "خط عريض وقوائم ومحاذاة وألوان، وصور داخل نص الرسالة، وتوقيع لكل حساب.",
+      received: "الرسالة الواردة",
+      reply: "الرد",
       screenshotAlt: "نافذة الكتابة في BGMail: المرسل والمستلم والموضوع ونص فيه خط عريض وشريط التنسيق",
     },
     themes: {
@@ -85,7 +85,7 @@ export const ar: Strings = {
   openSource: {
     title: "مفتوح المصدر",
     body: "يُطوَّر BGMail علنًا على GitHub. اقرأ الشيفرة المصدرية أو أبلغ عن مشكلة أو تابع الإصدارات الجديدة.",
-    repository: "عرض المستودع على GitHub",
+    repository: "عرض على GitHub",
     latest: "أحدث إصدار",
   },
 };

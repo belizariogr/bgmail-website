@@ -16,7 +16,7 @@ async function preferIntelMac() {
   if (hero) hero.href = downloadPath(target);
   if (cpu) cpu.textContent = cpu.dataset.macCpu ?? "";
   for (const button of document.querySelectorAll("#download-macos .btn")) {
-    button.classList.toggle("btn-platform-primary");
+    button.classList.toggle("btn-primary");
     button.classList.toggle("btn-secondary");
   }
 }

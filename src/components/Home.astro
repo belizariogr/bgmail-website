@@ -23,6 +23,14 @@ const t = strings[locale];
 /** Keeps "e-mail" on one line: a word joiner after the hyphen forbids the break. */
 const unbroken = (text: string) => text.replace(/\b(e-)(mail)/gi, "$1\u2060$2");
 
+/** A title's parts: the odd ones, between asterisks, are in the accent gradient. */
+const parts = (title: string) => unbroken(title).split("*");
+
+/** Long commands break after a path's slash, never inside a name. */
+const pieces = (command: string) => command.split(/(?<=[^:/]\/)/);
+
+const buildCommands = [`git clone ${REPO_URL}`, "cd bgmail", "cargo run -p bgmail"];
+
 const version = await latestVersion(fetch);
 
 /** What people type without accents, and what the search finds: the same in every language. */
@@ -63,65 +71,66 @@ const packages = [
       <div class="header-controls">
         <nav class="site-nav" aria-label={t.nav.primary}>
           <a href="#features">{t.nav.features}</a>
-          <a href={REPO_URL}>GitHub <Icon name="external" /></a>
         </nav>
 
         <LanguageMenu locale={locale} label={t.nav.language} />
         <a class="btn btn-header" href="#download">{t.hero.download}</a>
+        <a class="header-github" href={REPO_URL} aria-label={t.openSource.repository} title={t.openSource.repository}>
+          <Icon name="github" />
+        </a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="tile hero" aria-labelledby="hero-title">
-      <div class="hero-top">
-      <!-- The icon's envelope flap: two lines from the corners down to the window. -->
-      <svg class="flap" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
-        <path class="flap-fill" d="M0 0H1000V56L538 566Q500 608 462 566L0 56Z" />
-        <path class="flap-edge" d="M0 56 462 566Q500 608 538 566L1000 56" />
-      </svg>
+    <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-copy">
-        <h1 id="hero-title" class="hero-title">{unbroken(t.hero.title)}</h1>
+        <h1 id="hero-title" class="hero-title">
+          {parts(t.hero.title).map((part, i) => (i % 2 ? <span class="gradient">{part}</span> : part))}
+        </h1>
         <p class="hero-lead">{unbroken(t.hero.lead)}</p>
 
         <div class="hero-actions">
           {
-            heroes.map(({ os, name, detail, more, anchor }) => (
-              <div class="hero-cta-group" data-for-os={os}>
-                <a
-                  class="btn btn-hero"
-                  href={downloadPath(primaryTarget(os)!)}
-                  data-mac-download={os === "macos" ? "" : undefined}
-                >
-                  <Icon name="download" />
-                  {t.hero.downloadFor.replace("{os}", name)}
-                </a>
-                <p class="hero-meta">
-                  {version && (
-                    <>
-                      <span>
-                        v<span data-version>{version}</span>
-                      </span>
-                      <span class="meta-dot" aria-hidden="true">·</span>
-                    </>
-                  )}
-                  <span data-mac-cpu={os === "macos" ? t.hero.intel : undefined}>{detail}</span>
-                  <span class="meta-dot" aria-hidden="true">·</span>
-                  <a href={anchor}>{more}</a>
-                </p>
-              </div>
+            heroes.map(({ os, name }) => (
+              <a
+                class="btn btn-large btn-primary"
+                data-for-os={os}
+                href={downloadPath(primaryTarget(os)!)}
+                data-mac-download={os === "macos" ? "" : undefined}
+              >
+                <Icon name="download" />
+                {t.hero.downloadFor.replace("{os}", name)}
+              </a>
             ))
           }
-          <div class="hero-cta-group" data-for-os="unknown">
-            <a class="btn btn-hero" href="#download">
-              <Icon name="download" />
-              {t.hero.download}
-            </a>
-            <p class="hero-meta">{t.hero.all}</p>
-          </div>
+          <a class="btn btn-large btn-primary" data-for-os="unknown" href="#download">
+            <Icon name="download" />
+            {t.hero.download}
+          </a>
+          <a class="btn btn-large btn-secondary" href={REPO_URL}>
+            <Icon name="github" />
+            <bdi>{t.hero.sourceOnGithub}</bdi>
+          </a>
         </div>
-      </div>
-
+        {
+          heroes.map(({ os, detail, more, anchor }) => (
+            <p class="hero-meta" data-for-os={os}>
+              {version && (
+                <>
+                  <span>
+                    v<span data-version>{version}</span>
+                  </span>
+                  <span class="meta-dot" aria-hidden="true">·</span>
+                </>
+              )}
+              <span data-mac-cpu={os === "macos" ? t.hero.intel : undefined}>{detail}</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <a href={anchor}>{more}</a>
+            </p>
+          ))
+        }
+        <p class="hero-meta" data-for-os="unknown">{t.hero.all}</p>
       </div>
 
       <div class="container hero-window">
@@ -129,7 +138,7 @@ const packages = [
           <Screenshot
             locale={locale}
             window="app"
-            sizes="(max-width: 44rem) 300vw, (min-width: 82rem) 78rem, 94vw"
+            sizes="(max-width: 44rem) 300vw, (min-width: 82rem) 81rem, 100vw"
             alt={t.hero.screenshotAlt}
             eager
           />
@@ -137,146 +146,157 @@ const packages = [
       </div>
     </section>
 
-    <section class="features" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <h2 id="features-title" class="display reveal">{t.features.title}</h2>
-
-        <div class="fact reveal">
-          <p class="numeral" aria-hidden="true"><span dir="ltr">11–18</span> <small>{t.features.native.unit}</small></p>
+    <div class="features" id="features">
+      <section class="band" aria-labelledby="accounts-title">
+        <div class="container split split-wide-end">
           <div>
-            <h3 class="chapter-title">{t.features.native.title}</h3>
-            <p class="chapter-body">{t.features.native.body}</p>
-            <p class="spec">{t.features.native.spec}</p>
-          </div>
-        </div>
-
-        <div class="chapter panel accounts reveal">
-          <div class="accounts-copy">
-            <h3 class="chapter-title">{t.features.accounts.title}</h3>
-            <p class="chapter-body">{t.features.accounts.body}</p>
+            <h2 id="accounts-title" class="title">
+              {parts(t.features.accounts.title).map((part, i) => (i % 2 ? <span class="gradient">{part}</span> : part))}
+            </h2>
+            <p class="body">{t.features.accounts.body}</p>
             <p class="spec"><span dir="ltr">{PROVIDERS.join(" · ")}</span></p>
           </div>
-          <!-- A closer look at the window described above. -->
-          <figure class="accounts-shot crop" dir="ltr">
+          <!-- A closer look at the window of the opening. -->
+          <figure class="shot accounts-shot crop reveal" dir="ltr">
             <Screenshot
               locale={locale}
               window="app"
-              sizes="(max-width: 44rem) 300vw, (max-width: 60rem) 210vw, (min-width: 79rem) 102rem, 128vw"
+              sizes="(max-width: 60rem) 240vw, (min-width: 79rem) 98rem, 124vw"
               alt=""
             />
           </figure>
         </div>
-      </div>
+      </section>
 
-      <div class="tile navy reveal">
-        <div class="container navy-inner">
-          <div>
-            <h3 class="chapter-title">{t.features.privacy.title}</h3>
-            <p class="chapter-body">{t.features.privacy.body}</p>
-            <dl class="terms">
-              {
-                t.features.privacy.terms.map(({ label, value }) => (
-                  <div>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))
-              }
-            </dl>
-          </div>
-          <!-- Draws the sentence above: nothing between the app and the provider. -->
-          <div class="wire" aria-hidden="true">
-            <img class="wire-icon" src="/icon.svg" alt="" width="112" height="112" />
-            <div class="wire-line"><i></i><i></i></div>
-            <ul class="wire-list" dir="ltr">
-              {PROVIDERS.map((provider) => <li>{provider}</li>)}
-            </ul>
-            <p class="wire-label">{t.features.privacy.computer}</p>
-            <p class="wire-label wire-label-end">{t.features.privacy.provider}</p>
-          </div>
+      <section class="section container split" aria-labelledby="native-title">
+        <p class="numeral" aria-hidden="true">
+          <span class="gradient" dir="ltr">11–18</span> <small>{t.features.native.unit}</small>
+        </p>
+        <div>
+          <h2 id="native-title" class="title">{t.features.native.title}</h2>
+          <p class="body">{t.features.native.body}</p>
+          <p class="sr-only">{t.features.native.spec}</p>
         </div>
-      </div>
+      </section>
 
-      <div class="container">
-        <div class="chapter split reveal">
-          <div class="panel keys">
-            <p class="keycaps" dir="ltr">
-              <kbd>Ctrl</kbd><span>/</span><kbd>⌘</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>P</kbd>
-            </p>
-            <ul class="accents" dir="ltr" aria-hidden="true">
-              {
-                accents.map(([typed, found]) => (
-                  <li>
-                    <span class="accents-typed">{typed}</span>
-                    <span class="accents-arrow">→</span>
-                    <mark>{found}</mark>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-          <div>
-            <h3 class="chapter-title">{t.features.search.title}</h3>
-            <p class="chapter-body">{unbroken(t.features.search.body)}</p>
-          </div>
+      <section class="section section-joined container split split-wide-end" aria-labelledby="search-title">
+        <div>
+          <p class="keycaps" dir="ltr">
+            <kbd>Ctrl</kbd><span>/</span><kbd>⌘</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>P</kbd>
+          </p>
+          <h2 id="search-title" class="title">{t.features.search.title}</h2>
+          <p class="body">{unbroken(t.features.search.body)}</p>
         </div>
+        <ul class="accents reveal" dir="ltr" aria-hidden="true">
+          {
+            accents.map(([typed, found]) => (
+              <li>
+                <span class="accents-typed">{typed}</span>
+                <span class="accents-arrow">→</span>
+                <mark>{found}</mark>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
 
-        <div class="chapter split split-wide-end reveal">
-          <div>
-            <h3 class="chapter-title">{t.features.composer.title}</h3>
-            <p class="chapter-body">{t.features.composer.body}</p>
+      <section class="band navy" aria-labelledby="privacy-title">
+        <div class="container">
+          <div class="centered">
+            <h2 id="privacy-title" class="title title-large">{t.features.privacy.title}</h2>
+            <p class="body">{t.features.privacy.body}</p>
           </div>
-          <figure class="composer-shot crop" dir="ltr">
-            <Screenshot
-              locale={locale}
-              window="compose"
-              sizes="(max-width: 44rem) 160vw, (max-width: 60rem) 36rem, 42rem"
-              alt={t.features.composer.screenshotAlt}
-            />
-          </figure>
-        </div>
-
-        <div class="chapter reveal">
-          <div class="themes-head">
-            <h3 class="chapter-title">{t.features.themes.title}</h3>
-            <p class="chapter-body">{t.features.themes.body}</p>
-          </div>
-          <figure class="themes" dir="ltr">
+          <dl class="terms">
             {
-              (["light", "dark"] as const).map((theme) => (
-                <div class={`theme-${theme} crop`}>
-                  <Screenshot
-                    locale={locale}
-                    window="app"
-                    theme={theme}
-                    sizes="(max-width: 44rem) 230vw, (min-width: 79rem) 61rem, 77vw"
-                    alt=""
-                  />
-                </div>
-              ))
-            }
-          </figure>
-          <dl class="details">
-            {
-              t.features.details.map(({ title, body }) => (
+              t.features.privacy.terms.map(({ label, value }) => (
                 <div>
-                  <dt>{title}</dt>
-                  <dd>{unbroken(body)}</dd>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
                 </div>
               ))
             }
           </dl>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="tile finale" id="download" aria-labelledby="download-title">
+      <section class="section container" aria-labelledby="composer-title">
+        <div class="centered">
+          <h2 id="composer-title" class="title">{t.features.composer.title}</h2>
+          <p class="body">{t.features.composer.body}</p>
+        </div>
+        <!-- The message and its answer: parts of the two real windows. -->
+        <div class="letters" dir="ltr">
+          <figure class="reveal">
+            <div class="shot letter-received crop">
+              <Screenshot
+                locale={locale}
+                window="app"
+                sizes="(max-width: 44rem) 290vw, (max-width: 60rem) 80rem, (min-width: 79rem) 59rem, 78vw"
+                alt=""
+              />
+            </div>
+            <figcaption dir="auto">{t.features.composer.received}</figcaption>
+          </figure>
+          <figure class="letter-answer reveal">
+            <div class="shot letter-reply crop">
+              <Screenshot
+                locale={locale}
+                window="compose"
+                sizes="(max-width: 44rem) 200vw, (max-width: 60rem) 46rem, (min-width: 79rem) 48rem, 62vw"
+                alt={t.features.composer.screenshotAlt}
+              />
+            </div>
+            <div class="shot letter-toolbar crop">
+              <Screenshot
+                locale={locale}
+                window="compose"
+                sizes="(max-width: 44rem) 220vw, (max-width: 60rem) 46rem, (min-width: 79rem) 48rem, 62vw"
+                alt=""
+              />
+            </div>
+            <figcaption dir="auto">{t.features.composer.reply}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section-joined container" aria-labelledby="themes-title">
+        <div class="centered">
+          <h2 id="themes-title" class="title">{t.features.themes.title}</h2>
+          <p class="body">{t.features.themes.body}</p>
+        </div>
+        <!-- One window, light on one side of the cut and dark on the other. -->
+        <figure class="themes" dir="ltr">
+          {
+            (["light", "dark"] as const).map((theme) => (
+              <div class={`theme-${theme} crop`}>
+                <Screenshot
+                  locale={locale}
+                  window="app"
+                  theme={theme}
+                  sizes="(max-width: 44rem) 280vw, (min-width: 79rem) 74rem, 94vw"
+                  alt=""
+                />
+              </div>
+            ))
+          }
+        </figure>
+        <dl class="details">
+          {
+            t.features.details.map(({ title, body }) => (
+              <div>
+                <dt>{title}</dt>
+                <dd>{unbroken(body)}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+    </div>
+
+    <section class="band" id="download" aria-labelledby="download-title">
       <div class="container">
-        <div class="finale-head">
-          <div class="finale-brand">
-            <img src="/icon.svg" alt="" width="88" height="88" />
-            <h2 id="download-title" class="display">{t.download.title}</h2>
-          </div>
+        <div class="centered">
+          <h2 id="download-title" class="title title-large">{t.download.title}</h2>
           <p class="release-meta">
             {
               version && (
@@ -305,7 +325,7 @@ const packages = [
             </div>
             <p class="platform-note">{t.download.macosNote}</p>
             <div class="platform-actions">
-              <a class="btn btn-platform-primary" href={downloadPath("macos-arm64")}>
+              <a class="btn btn-primary" href={downloadPath("macos-arm64")}>
                 {t.hero.appleSilicon} <span class="file-ext" dir="ltr">.dmg</span>
               </a>
               <a class="btn btn-secondary" href={downloadPath("macos-x64")}>
@@ -326,7 +346,7 @@ const packages = [
             </div>
             <p class="platform-note">{t.download.windowsNote}</p>
             <div class="platform-actions">
-              <a class="btn btn-platform-primary" href={downloadPath("windows-exe")}>
+              <a class="btn btn-primary" href={downloadPath("windows-exe")}>
                 {t.download.installer} <span class="file-ext" dir="ltr">.exe</span>
               </a>
               <a class="btn btn-secondary" href={downloadPath("windows-msi")}>
@@ -349,7 +369,9 @@ const packages = [
             <p class="platform-note">{t.download.linuxNote}</p>
 
             <div class="install-command" dir="ltr">
-              <pre class="command-pre" tabindex="0"><code id="linux-install-cmd">{INSTALL_COMMAND}</code></pre>
+              <pre class="command-pre" tabindex="0"><code id="linux-install-cmd">{
+                pieces(INSTALL_COMMAND).map((piece) => <>{piece}<wbr /></>)
+              }</code></pre>
               <button
                 type="button"
                 class="btn btn-secondary btn-copy"
@@ -379,17 +401,23 @@ const packages = [
           </article>
         </div>
 
-        <div class="open-source" id="open-source">
-          <div>
-            <h2 class="chapter-title">{t.openSource.title}</h2>
-            <p>{t.openSource.body}</p>
-          </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="open-source-title">
+      <div class="open-source">
+        <pre class="terminal" dir="ltr"><code>{
+          buildCommands.map((command) => <span>{pieces(command).map((piece) => <>{piece}<wbr /></>)}</span>)
+        }</code></pre>
+        <div class="open-source-copy">
+          <h2 id="open-source-title" class="title">{t.openSource.title}</h2>
+          <p class="body">{t.openSource.body}</p>
           <div class="open-source-actions">
-            <a class="btn btn-ghost" href={REPO_URL}>
-              {t.openSource.repository}
-              <Icon name="external" />
+            <a class="btn btn-primary" href={REPO_URL}>
+              <Icon name="github" />
+              <bdi>{t.openSource.repository}</bdi>
             </a>
-            <a href={LATEST_RELEASE_URL}>{t.openSource.latest}</a>
+            <a class="text-link" href={LATEST_RELEASE_URL}>{t.openSource.latest}</a>
           </div>
         </div>
       </div>

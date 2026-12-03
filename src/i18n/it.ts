@@ -13,10 +13,11 @@ export const it: Strings = {
     releases: "Versioni",
   },
   hero: {
-    title: "Posta nativa e veloce per il tuo computer.",
+    title: "Posta *nativa e veloce* per il tuo computer.",
     lead: "Un client di posta per macOS, Windows e Linux. Scritto in Rust con GPUI, senza Electron e senza browser integrato.",
     download: "Scarica",
     downloadFor: "Scarica per {os}",
+    sourceOnGithub: "Open source su GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Altri Mac e piattaforme",
@@ -26,7 +27,6 @@ export const it: Strings = {
     screenshotAlt: "Finestra di BGMail su macOS: account e cartelle, la posta in arrivo unificata e un messaggio aperto",
   },
   features: {
-    title: "Discreto nell’aspetto, veloce nell’uso.",
     native: {
       title: "Nativo, non un browser",
       unit: "MB",
@@ -34,14 +34,12 @@ export const it: Strings = {
       body: "Costruito direttamente su GPUI, il framework di interfaccia su GPU dell’editor Zed. Senza browser integrato, BGMail si apre in fretta e il download resta leggero.",
     },
     accounts: {
-      title: "Tutti gli account in un’unica posta in arrivo",
+      title: "*Tutti gli account* in un’unica posta in arrivo",
       body: "Account personali e di lavoro fianco a fianco in una posta in arrivo unificata. I messaggi HTML sono mostrati in modo nativo e i mittenti con marchio verificato mostrano il logo (BIMI).",
     },
     privacy: {
       title: "Privato per impostazione predefinita",
       body: "BGMail si collega direttamente al tuo provider, senza alcun nostro server in mezzo.",
-      computer: "Il tuo computer",
-      provider: "Il tuo provider",
       terms: [
         { label: "Immagini remote e tracker", value: "bloccati finché non li consenti" },
         { label: "HTML dei messaggi", value: "ripulito" },
@@ -55,6 +53,8 @@ export const it: Strings = {
     composer: {
       title: "Un editor con formattazione, immagini e firme",
       body: "Grassetto, elenchi, allineamento e colori, immagini nel corpo del messaggio e una firma per ogni account.",
+      received: "Messaggio ricevuto",
+      reply: "Risposta",
       screenshotAlt: "Finestra di scrittura di BGMail: mittente, destinatario, oggetto, testo con grassetto e barra di formattazione",
     },
     themes: {
@@ -85,7 +85,7 @@ export const it: Strings = {
   openSource: {
     title: "Open source",
     body: "BGMail è sviluppato apertamente su GitHub. Leggi il codice, segnala un problema o segui le nuove versioni.",
-    repository: "Vedi il repository su GitHub",
+    repository: "Vedi su GitHub",
     latest: "Ultima versione",
   },
 };

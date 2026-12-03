@@ -14,10 +14,11 @@ export const ptBr: Strings = {
     releases: "Versões",
   },
   hero: {
-    title: "E-mail nativo e rápido no seu computador.",
+    title: "E-mail *nativo e rápido* no seu computador.",
     lead: "Um cliente de e-mail para macOS, Windows e Linux. Escrito em Rust com GPUI, sem Electron e sem navegador embutido.",
     download: "Baixar",
     downloadFor: "Baixar para {os}",
+    sourceOnGithub: "Código aberto no GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Outros Macs e plataformas",
@@ -28,7 +29,6 @@ export const ptBr: Strings = {
       "Janela do BGMail no macOS: contas e pastas, a caixa de entrada unificada e uma mensagem aberta",
   },
   features: {
-    title: "Discreto no visual, rápido no uso.",
     native: {
       title: "Nativo, não um navegador",
       unit: "MB",
@@ -36,14 +36,12 @@ export const ptBr: Strings = {
       body: "Feito diretamente sobre o GPUI, o framework de interface por GPU do editor Zed. Sem navegador embutido, o BGMail abre rápido e o download é pequeno.",
     },
     accounts: {
-      title: "Todas as contas em uma caixa de entrada",
+      title: "*Todas as contas* em uma caixa de entrada",
       body: "Contas pessoais e de trabalho lado a lado, em uma caixa de entrada unificada. Mensagens em HTML são exibidas de forma nativa, e remetentes com marca verificada mostram o logotipo (BIMI).",
     },
     privacy: {
       title: "Privado por padrão",
       body: "O BGMail se conecta direto ao seu provedor, sem nenhum servidor nosso no caminho.",
-      computer: "Seu computador",
-      provider: "Seu provedor",
       terms: [
         { label: "Imagens remotas e rastreadores", value: "bloqueados até você permitir" },
         { label: "HTML das mensagens", value: "higienizado" },
@@ -57,6 +55,8 @@ export const ptBr: Strings = {
     composer: {
       title: "Um editor com formatação, imagens e assinaturas",
       body: "Negrito, listas, alinhamento e cores, imagens no corpo do texto e uma assinatura para cada conta.",
+      received: "Mensagem recebida",
+      reply: "Resposta",
       screenshotAlt: "Janela de escrever do BGMail: remetente, destinatário, assunto, texto com negrito e a barra de formatação",
     },
     themes: {
@@ -87,7 +87,7 @@ export const ptBr: Strings = {
   openSource: {
     title: "Código aberto",
     body: "O BGMail é desenvolvido abertamente no GitHub. Leia o código, relate um problema ou acompanhe as novas versões.",
-    repository: "Ver o repositório no GitHub",
+    repository: "Ver no GitHub",
     latest: "Última versão",
   },
 };

@@ -13,10 +13,11 @@ export const zhCn: Strings = {
     releases: "版本",
   },
   hero: {
-    title: "快速的原生桌面邮件。",
+    title: "*快速的原生*桌面邮件。",
     lead: "适用于 macOS、Windows 和 Linux 的邮件客户端。使用 Rust 和 GPUI 编写，没有 Electron，也没有内置浏览器。",
     download: "下载",
     downloadFor: "下载 {os} 版",
+    sourceOnGithub: "在 GitHub 上开源",
     appleSilicon: "Apple 芯片",
     intel: "Intel",
     otherMac: "其他 Mac 和平台",
@@ -26,7 +27,6 @@ export const zhCn: Strings = {
     screenshotAlt: "macOS 上的 BGMail 窗口：账户和文件夹、统一收件箱以及一封打开的邮件",
   },
   features: {
-    title: "外观安静，用起来快。",
     native: {
       title: "原生应用，而非浏览器",
       unit: "MB",
@@ -34,14 +34,12 @@ export const zhCn: Strings = {
       body: "直接构建在 GPUI 之上，也就是 Zed 编辑器所用的 GPU 界面框架。没有内置浏览器，因此 BGMail 启动快，下载体积小。",
     },
     accounts: {
-      title: "所有账户，一个收件箱",
+      title: "*所有账户*，一个收件箱",
       body: "个人和工作账户并排显示在统一收件箱中。HTML 邮件以原生方式呈现，品牌经过验证的发件人会显示徽标（BIMI）。",
     },
     privacy: {
       title: "默认保护隐私",
       body: "BGMail 直接连接你的邮件服务商，中间没有我们的服务器。",
-      computer: "你的电脑",
-      provider: "你的邮件服务商",
       terms: [
         { label: "远程图片和跟踪器", value: "在你允许之前一律屏蔽" },
         { label: "邮件 HTML", value: "经过清理" },
@@ -55,6 +53,8 @@ export const zhCn: Strings = {
     composer: {
       title: "支持格式、图片和签名的编辑器",
       body: "粗体、列表、对齐和颜色，正文内嵌图片，每个账户都有自己的签名。",
+      received: "收到的邮件",
+      reply: "回复",
       screenshotAlt: "BGMail 的写信窗口：发件人、收件人、主题、带粗体的正文和格式工具栏",
     },
     themes: {
@@ -85,7 +85,7 @@ export const zhCn: Strings = {
   openSource: {
     title: "开源",
     body: "BGMail 在 GitHub 上公开开发。你可以阅读源代码、报告问题或关注新版本。",
-    repository: "在 GitHub 上查看仓库",
+    repository: "在 GitHub 上查看",
     latest: "最新版本",
   },
 };

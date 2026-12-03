@@ -13,9 +13,11 @@
   `src/assets/screenshots/` as `<app|compose>-<en|pt>-<light|dark>.png`, go on the page through
   `src/components/Screenshot.astro`, and get no drawn frame. A part of one is a `.crop` (`--x --y --w --h`
   on a 1830-wide window).
-- The look: the app icon's blue tile and envelope flap open and close the page, a navy tile holds privacy,
-  and the rest stays neutral. Text on a gradient keeps WCAG AA in every language, where lines wrap
-  differently. Motion is CSS only and off with `prefers-reduced-motion`.
+- The look: an open page, with the real window over a soft glow, full-width bands cut in an envelope's V
+  (`.band`), the navy one for privacy, and the blue gradient only on the opening's and the accounts' titles
+  (the part between `*asterisks*` in `src/i18n/`) and on the download size. No big icon in the page's body.
+  In the header GitHub is only its mark, last. Text keeps WCAG AA in both themes. Motion is CSS only and off
+  with `prefers-reduced-motion`.
 - `public/og.png` (1200×630) repeats the opening: redo it when the opening or the screenshot changes.
 - `.temp/` holds working files (ignored by git).
 - Run `npm test`, `npm run check` and `npm run build` before committing. A push to `main` publishes.

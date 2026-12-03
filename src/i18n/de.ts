@@ -13,10 +13,11 @@ export const de: Strings = {
     releases: "Versionen",
   },
   hero: {
-    title: "Schnelle, native E-Mail für den Desktop.",
+    title: "*Schnelle, native* E-Mail für den Desktop.",
     lead: "Ein E-Mail-Client für macOS, Windows und Linux. Geschrieben in Rust mit GPUI, ohne Electron und ohne eingebauten Browser.",
     download: "Herunterladen",
     downloadFor: "Herunterladen für {os}",
+    sourceOnGithub: "Open Source auf GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Andere Macs und Plattformen",
@@ -26,7 +27,6 @@ export const de: Strings = {
     screenshotAlt: "BGMail-Fenster unter macOS: Konten und Ordner, der gemeinsame Posteingang und eine geöffnete Nachricht",
   },
   features: {
-    title: "Zurückhaltend im Design, schnell im Alltag.",
     native: {
       title: "Nativ, kein Browser",
       unit: "MB",
@@ -34,14 +34,12 @@ export const de: Strings = {
       body: "Direkt auf GPUI gebaut, dem GPU-Framework des Editors Zed. Ohne eingebauten Browser startet BGMail schnell, und der Download bleibt klein.",
     },
     accounts: {
-      title: "Alle Konten in einem Posteingang",
+      title: "*Alle Konten* in einem Posteingang",
       body: "Private und berufliche Konten nebeneinander in einem gemeinsamen Posteingang. HTML-Mails werden nativ dargestellt, und Absender mit verifizierter Marke zeigen ihr Logo (BIMI).",
     },
     privacy: {
       title: "Standardmäßig privat",
       body: "BGMail verbindet sich direkt mit deinem Anbieter, ohne einen Server von uns dazwischen.",
-      computer: "Dein Computer",
-      provider: "Dein Anbieter",
       terms: [
         { label: "Externe Bilder und Tracker", value: "blockiert, bis du sie erlaubst" },
         { label: "HTML der Nachrichten", value: "bereinigt" },
@@ -55,6 +53,8 @@ export const de: Strings = {
     composer: {
       title: "Ein Editor mit Formatierung, Bildern und Signaturen",
       body: "Fettschrift, Listen, Ausrichtung und Farben, Bilder im Nachrichtentext und eine Signatur für jedes Konto.",
+      received: "Eingegangene Nachricht",
+      reply: "Antwort",
       screenshotAlt: "Das Verfassen-Fenster von BGMail: Absender, Empfänger, Betreff, Text mit Fettschrift und die Formatierungsleiste",
     },
     themes: {
@@ -85,7 +85,7 @@ export const de: Strings = {
   openSource: {
     title: "Open Source",
     body: "BGMail wird offen auf GitHub entwickelt. Lies den Quellcode, melde ein Problem oder verfolge neue Versionen.",
-    repository: "Repository auf GitHub ansehen",
+    repository: "Auf GitHub ansehen",
     latest: "Neueste Version",
   },
 };

@@ -13,10 +13,11 @@ export const ko: Strings = {
     releases: "릴리스",
   },
   hero: {
-    title: "데스크톱을 위한 빠른 네이티브 이메일.",
+    title: "데스크톱을 위한 *빠른 네이티브* 이메일.",
     lead: "macOS, Windows, Linux용 이메일 클라이언트입니다. Rust와 GPUI로 작성했으며 Electron도 내장 브라우저도 없습니다.",
     download: "다운로드",
     downloadFor: "{os}용 다운로드",
+    sourceOnGithub: "GitHub의 오픈 소스",
     appleSilicon: "Apple Silicon",
     intel: "Intel",
     otherMac: "다른 Mac 및 플랫폼",
@@ -26,7 +27,6 @@ export const ko: Strings = {
     screenshotAlt: "macOS의 BGMail 창: 계정과 폴더, 통합 받은편지함, 열린 메시지",
   },
   features: {
-    title: "보기에는 차분하게, 쓰기에는 빠르게.",
     native: {
       title: "브라우저가 아닌 네이티브 앱",
       unit: "MB",
@@ -34,14 +34,12 @@ export const ko: Strings = {
       body: "Zed 편집기의 GPU UI 프레임워크인 GPUI 위에 직접 만들었습니다. 내장 브라우저가 없어 BGMail은 빠르게 시작되고 다운로드 용량도 작습니다.",
     },
     accounts: {
-      title: "모든 계정을 하나의 받은편지함에",
+      title: "*모든 계정*을 하나의 받은편지함에",
       body: "개인 계정과 업무 계정을 통합 받은편지함에서 함께 봅니다. HTML 메일은 네이티브로 표시되고, 브랜드가 인증된 발신자는 로고(BIMI)가 보입니다.",
     },
     privacy: {
       title: "기본 설정부터 개인정보 보호",
       body: "BGMail은 중간에 저희 서버를 거치지 않고 메일 제공업체에 직접 연결합니다.",
-      computer: "내 컴퓨터",
-      provider: "메일 제공업체",
       terms: [
         { label: "원격 이미지와 추적기", value: "허용하기 전까지 차단" },
         { label: "메시지 HTML", value: "안전하게 정리" },
@@ -55,6 +53,8 @@ export const ko: Strings = {
     composer: {
       title: "서식, 이미지, 서명을 지원하는 편집기",
       body: "굵게, 목록, 정렬과 색상, 본문 속 이미지, 그리고 계정마다 다른 서명을 쓸 수 있습니다.",
+      received: "받은 메시지",
+      reply: "답장",
       screenshotAlt: "BGMail의 쓰기 창: 보내는 사람, 받는 사람, 제목, 굵은 글씨가 있는 본문과 서식 막대",
     },
     themes: {
@@ -85,7 +85,7 @@ export const ko: Strings = {
   openSource: {
     title: "오픈 소스",
     body: "BGMail은 GitHub에서 공개적으로 개발됩니다. 소스 코드를 읽고, 문제를 제보하고, 새 버전을 확인하세요.",
-    repository: "GitHub에서 저장소 보기",
+    repository: "GitHub에서 보기",
     latest: "최신 릴리스",
   },
 };

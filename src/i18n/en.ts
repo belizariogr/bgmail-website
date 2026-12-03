@@ -1,3 +1,4 @@
+/** In a title, *asterisks* hold the part in the accent gradient. */
 export const en = {
   title: "BGMail: fast, native desktop e-mail",
   description:
@@ -12,10 +13,11 @@ export const en = {
     releases: "Releases",
   },
   hero: {
-    title: "Fast, native e-mail for your desktop.",
+    title: "*Fast, native* e-mail for your desktop.",
     lead: "A desktop mail client for macOS, Windows and Linux. Written in Rust on GPUI, with no Electron and no web runtime.",
     download: "Download",
     downloadFor: "Download for {os}",
+    sourceOnGithub: "Open source on GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Other Macs and platforms",
@@ -26,7 +28,6 @@ export const en = {
       "BGMail's window on macOS: the accounts and folders, the unified inbox and an open message",
   },
   features: {
-    title: "Quiet by design, fast in practice.",
     native: {
       title: "Native, not a browser",
       unit: "MB",
@@ -34,14 +35,12 @@ export const en = {
       body: "Built directly on GPUI, the GPU UI framework behind the Zed editor. There is no bundled browser and no web runtime, so BGMail starts quickly and stays a small download.",
     },
     accounts: {
-      title: "All accounts in one inbox",
+      title: "*All accounts* in one inbox",
       body: "Keep personal and work accounts side by side in a unified inbox. HTML mail renders natively, and senders with a verified brand show their logo (BIMI).",
     },
     privacy: {
       title: "Private by default",
       body: "BGMail connects straight to your mail provider, with no server of ours in between.",
-      computer: "Your computer",
-      provider: "Your mail provider",
       terms: [
         { label: "Remote images and trackers", value: "blocked until you allow them" },
         { label: "Message HTML", value: "sanitized" },
@@ -55,6 +54,8 @@ export const en = {
     composer: {
       title: "A composer with formatting, images and signatures",
       body: "Bold, lists, alignment and colors, images in the body of the message and a signature for each account.",
+      received: "Incoming message",
+      reply: "Reply",
       screenshotAlt: "BGMail's compose window: sender, recipient, subject, text with bold and the formatting bar",
     },
     themes: {
@@ -85,7 +86,7 @@ export const en = {
   openSource: {
     title: "Open source",
     body: "BGMail is developed in the open on GitHub. Read the source code, report an issue, or follow releases as new versions ship.",
-    repository: "View the repository on GitHub",
+    repository: "View on GitHub",
     latest: "Latest release",
   },
 };

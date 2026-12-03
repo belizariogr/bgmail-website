@@ -13,10 +13,11 @@ export const ja: Strings = {
     releases: "リリース",
   },
   hero: {
-    title: "デスクトップに、高速でネイティブなメールを。",
+    title: "デスクトップに、*高速でネイティブ*なメールを。",
     lead: "macOS、Windows、Linux 向けのメールクライアントです。Rust と GPUI で書かれ、Electron も内蔵ブラウザーも使いません。",
     download: "ダウンロード",
     downloadFor: "{os} 版をダウンロード",
+    sourceOnGithub: "GitHub でソースを公開",
     appleSilicon: "Apple シリコン",
     intel: "Intel",
     otherMac: "その他の Mac とプラットフォーム",
@@ -26,7 +27,6 @@ export const ja: Strings = {
     screenshotAlt: "macOS の BGMail ウィンドウ：アカウントとフォルダー、統合受信トレイ、開いたメッセージ",
   },
   features: {
-    title: "見た目は静かに、動作は速く。",
     native: {
       title: "ブラウザーではなくネイティブ",
       unit: "MB",
@@ -34,14 +34,12 @@ export const ja: Strings = {
       body: "Zed エディターの GPU UI フレームワークである GPUI の上に直接作られています。内蔵ブラウザーがないため、BGMail は起動が速く、ダウンロードも小さく済みます。",
     },
     accounts: {
-      title: "すべてのアカウントをひとつの受信トレイに",
+      title: "*すべてのアカウント*をひとつの受信トレイに",
       body: "個人用と仕事用のアカウントを統合受信トレイにまとめて表示します。HTML メールはネイティブに描画され、ブランドが認証された送信者にはロゴ（BIMI）が表示されます。",
     },
     privacy: {
       title: "初期設定からプライベート",
       body: "BGMail はメールプロバイダーに直接接続し、間に当方のサーバーはありません。",
-      computer: "あなたのコンピューター",
-      provider: "メールプロバイダー",
       terms: [
         { label: "リモート画像とトラッカー", value: "許可するまでブロック" },
         { label: "メッセージの HTML", value: "無害化" },
@@ -55,6 +53,8 @@ export const ja: Strings = {
     composer: {
       title: "書式、画像、署名に対応した作成画面",
       body: "太字、リスト、配置、色、本文中の画像、そしてアカウントごとの署名に対応しています。",
+      received: "受信したメール",
+      reply: "返信",
       screenshotAlt: "BGMail の作成ウィンドウ：差出人、宛先、件名、太字を含む本文、書式バー",
     },
     themes: {
@@ -85,7 +85,7 @@ export const ja: Strings = {
   openSource: {
     title: "オープンソース",
     body: "BGMail は GitHub で公開開発されています。ソースコードを読んだり、問題を報告したり、新しいバージョンを確認したりできます。",
-    repository: "GitHub でリポジトリを見る",
+    repository: "GitHub で見る",
     latest: "最新リリース",
   },
 };
