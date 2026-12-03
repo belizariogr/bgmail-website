@@ -17,7 +17,6 @@ export const zhCn: Strings = {
     lead: "适用于 macOS、Windows 和 Linux 的邮件客户端。使用 Rust 和 GPUI 编写，没有 Electron，也没有内置浏览器。",
     download: "下载",
     downloadFor: "下载 {os} 版",
-    sourceOnGithub: "在 GitHub 上开源",
     appleSilicon: "Apple 芯片",
     intel: "Intel",
     otherMac: "其他 Mac 和平台",

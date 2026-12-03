@@ -17,7 +17,6 @@ export const en = {
     lead: "A desktop mail client for macOS, Windows and Linux. Written in Rust on GPUI, with no Electron and no web runtime.",
     download: "Download",
     downloadFor: "Download for {os}",
-    sourceOnGithub: "Open source on GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Other Macs and platforms",

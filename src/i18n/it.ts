@@ -17,7 +17,6 @@ export const it: Strings = {
     lead: "Un client di posta per macOS, Windows e Linux. Scritto in Rust con GPUI, senza Electron e senza browser integrato.",
     download: "Scarica",
     downloadFor: "Scarica per {os}",
-    sourceOnGithub: "Open source su GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Altri Mac e piattaforme",

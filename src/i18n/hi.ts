@@ -17,7 +17,6 @@ export const hi: Strings = {
     lead: "macOS, Windows और Linux के लिए ई-मेल क्लाइंट। Rust और GPUI में लिखा गया, बिना Electron और बिना अंतर्निहित ब्राउज़र के।",
     download: "डाउनलोड करें",
     downloadFor: "{os} के लिए डाउनलोड करें",
-    sourceOnGithub: "GitHub पर ओपन सोर्स",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "अन्य Mac और प्लैटफ़ॉर्म",

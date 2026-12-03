@@ -17,7 +17,6 @@ export const fr: Strings = {
     lead: "Un client de messagerie pour macOS, Windows et Linux. Écrit en Rust avec GPUI, sans Electron ni navigateur intégré.",
     download: "Télécharger",
     downloadFor: "Télécharger pour {os}",
-    sourceOnGithub: "Open source sur GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Autres Mac et plateformes",

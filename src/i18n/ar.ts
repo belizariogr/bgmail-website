@@ -17,7 +17,6 @@ export const ar: Strings = {
     lead: "عميل بريد لأنظمة macOS وWindows وLinux. مكتوب بلغة Rust مع GPUI، دون Electron ودون متصفح مدمج.",
     download: "تنزيل",
     downloadFor: "تنزيل لنظام {os}",
-    sourceOnGithub: "مفتوح المصدر على GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "أجهزة Mac ومنصات أخرى",

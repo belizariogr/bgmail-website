@@ -17,7 +17,6 @@ export const ko: Strings = {
     lead: "macOS, Windows, Linux용 이메일 클라이언트입니다. Rust와 GPUI로 작성했으며 Electron도 내장 브라우저도 없습니다.",
     download: "다운로드",
     downloadFor: "{os}용 다운로드",
-    sourceOnGithub: "GitHub의 오픈 소스",
     appleSilicon: "Apple Silicon",
     intel: "Intel",
     otherMac: "다른 Mac 및 플랫폼",

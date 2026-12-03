@@ -18,7 +18,6 @@ export const ptBr: Strings = {
     lead: "Um cliente de e-mail para macOS, Windows e Linux. Escrito em Rust com GPUI, sem Electron e sem navegador embutido.",
     download: "Baixar",
     downloadFor: "Baixar para {os}",
-    sourceOnGithub: "Código aberto no GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Outros Macs e plataformas",

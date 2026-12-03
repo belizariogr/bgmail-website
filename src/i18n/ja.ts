@@ -17,7 +17,6 @@ export const ja: Strings = {
     lead: "macOS、Windows、Linux 向けのメールクライアントです。Rust と GPUI で書かれ、Electron も内蔵ブラウザーも使いません。",
     download: "ダウンロード",
     downloadFor: "{os} 版をダウンロード",
-    sourceOnGithub: "GitHub でソースを公開",
     appleSilicon: "Apple シリコン",
     intel: "Intel",
     otherMac: "その他の Mac とプラットフォーム",

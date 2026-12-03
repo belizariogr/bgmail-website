@@ -17,7 +17,6 @@ export const ru: Strings = {
     lead: "Почтовый клиент для macOS, Windows и Linux. Написан на Rust с GPUI, без Electron и встроенного браузера.",
     download: "Скачать",
     downloadFor: "Скачать для {os}",
-    sourceOnGithub: "Открытый код на GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Другие Mac и платформы",

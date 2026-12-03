@@ -17,7 +17,6 @@ export const de: Strings = {
     lead: "Ein E-Mail-Client für macOS, Windows und Linux. Geschrieben in Rust mit GPUI, ohne Electron und ohne eingebauten Browser.",
     download: "Herunterladen",
     downloadFor: "Herunterladen für {os}",
-    sourceOnGithub: "Open Source auf GitHub",
     appleSilicon: "Apple silicon",
     intel: "Intel",
     otherMac: "Andere Macs und Plattformen",
