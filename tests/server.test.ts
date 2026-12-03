@@ -47,25 +47,32 @@ test("anything else is left to the static site", async () => {
 });
 
 test("the root is the page in the visitor's language, without a redirect", async () => {
-  const visit = async (country: string, headers: Record<string, string> = {}) =>
+  const visit = async (headers: Record<string, string>) =>
     handle(new Request("https://site.test/?ref=x", { headers }), {
       ...deps(),
-      country,
-      serveAsset: async ({ url }) =>
-        new Response(new URL(url).pathname, { headers: { "cache-control": "public, max-age=0", etag: "x" } }),
+      serveAsset: async ({ url }) => new Response(new URL(url).pathname, { headers: { etag: "x" } }),
     });
 
-  const brazil = await visit("BR", { "accept-language": "en-US" });
-  assert.equal(brazil.status, 200);
-  assert.equal(await brazil.text(), "/lang/pt-br/");
-  assert.equal(brazil.headers.get("content-language"), "pt-BR");
-  assert.equal(brazil.headers.get("cache-control"), "private, no-cache");
-  assert.equal(brazil.headers.get("etag"), "x");
+  const brazilian = await visit({ "accept-language": "pt-BR,en;q=0.5" });
+  assert.equal(brazilian.status, 200);
+  assert.equal(await brazilian.text(), "/lang/pt-br/");
+  assert.equal(brazilian.headers.get("content-language"), "pt-BR");
+  assert.equal(brazilian.headers.get("cache-control"), "private, no-cache");
+  assert.equal(brazilian.headers.get("etag"), "x");
+  assert.equal(brazilian.headers.get("set-cookie"), null);
 
-  assert.equal(brazil.headers.get("set-cookie"), null);
-
-  const chosen = await visit("BR", { cookie: "a=b; lang=de; c=d" });
+  const chosen = await visit({ cookie: "a=b; lang=de; c=d", "accept-language": "pt-BR" });
   assert.match(chosen.headers.get("set-cookie") ?? "", /^lang=de; .*Max-Age=31536000/);
   assert.equal(await chosen.text(), "/lang/de/");
-  assert.equal(await (await visit("JP", { cookie: "lang=//evil.test" })).text(), "/lang/ja/");
+  const invalid = await visit({ cookie: "lang=//evil.test", "accept-language": "ja" });
+  assert.equal(await invalid.text(), "/lang/ja/");
+});
+
+test("the root is a page even when the language's file is missing", async () => {
+  const response = await handle(new Request("https://site.test/"), {
+    ...deps(),
+    serveAsset: async ({ url }) =>
+      new URL(url).pathname === "/" ? new Response("home") : new Response("", { status: 404 }),
+  });
+  assert.equal(await response.text(), "home");
 });

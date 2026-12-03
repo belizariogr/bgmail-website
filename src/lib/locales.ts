@@ -34,36 +34,6 @@ export function localePath(locale: Locale): string {
   return `/lang/${locale}/`;
 }
 
-/**
- * Countries (ISO 3166) by their languages, the main one first. Left out on
- * purpose, so that the browser's language decides: English-speaking countries,
- * those whose main language the site lacks, and those where one language would
- * be wrong for many people (Belgium, Canada, India).
- */
-const COUNTRIES: [countries: string, locales: Locale[]][] = [
-  ["BR PT AO MZ CV GW ST TL", ["pt-br"]],
-  ["ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY GQ", ["es"]],
-  ["PR", ["es", "en"]],
-  ["FR MC SN CI ML BF NE TG BJ GA CG CD GN HT MG RE GP MQ GF NC PF", ["fr"]],
-  ["CM", ["fr", "en"]],
-  ["DE AT LI", ["de"]],
-  ["CH", ["de", "fr", "it"]],
-  ["LU", ["fr", "de"]],
-  ["IT SM VA", ["it"]],
-  ["RU BY KZ KG", ["ru"]],
-  ["CN", ["zh-cn"]],
-  ["JP", ["ja"]],
-  ["KR", ["ko"]],
-  ["SA EG AE IQ JO KW LB LY OM QA SD SY YE BH PS MR", ["ar"]],
-  ["MA DZ TN TD DJ", ["ar", "fr"]],
-];
-
-const LOCALES_BY_COUNTRY = new Map(
-  COUNTRIES.flatMap(([countries, locales]) =>
-    countries.split(" ").map((country) => [country, locales] as const),
-  ),
-);
-
 /** The site's languages among an `Accept-Language` header's, preferred first. */
 export function browserLocales(acceptLanguage: string): Locale[] {
   return acceptLanguage
@@ -83,21 +53,7 @@ export function browserLocales(acceptLanguage: string): Locale[] {
     });
 }
 
-export interface Visitor {
-  /** The language saved from the menu. */
-  chosen?: string | undefined;
-  country?: string | undefined;
-  acceptLanguage?: string | null;
-}
-
-/**
- * The visitor's own choice, then their country's language (the browser picks
- * when it has several), then the browser's, then English.
- */
-export function pickLocale({ chosen = "", country = "", acceptLanguage }: Visitor): Locale {
-  if (isLocale(chosen)) return chosen;
-  const browser = browserLocales(acceptLanguage ?? "");
-  const local = LOCALES_BY_COUNTRY.get(country);
-  if (local) return browser.find((locale) => local.includes(locale)) ?? local[0] ?? DEFAULT_LOCALE;
-  return browser[0] ?? DEFAULT_LOCALE;
+/** The language the visitor chose in the menu, then their browser's, then English. */
+export function pickLocale(chosen = "", acceptLanguage = ""): Locale {
+  return isLocale(chosen) ? chosen : (browserLocales(acceptLanguage)[0] ?? DEFAULT_LOCALE);
 }

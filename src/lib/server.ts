@@ -14,8 +14,6 @@ export interface Deps {
   fetch: Fetch;
   /** Serves the static site, including its 404 page. */
   serveAsset: (request: Request) => Promise<Response>;
-  /** The visitor's country (ISO 3166), as Cloudflare sees it. */
-  country?: string | undefined;
 }
 
 /** Whether GitHub has the file: a release could rename or lack one. */
@@ -41,13 +39,11 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
   if (pathname === "/") {
     const cookie = request.headers.get("cookie") ?? "";
     const chosen = cookie.match(new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=([^;]*)`))?.[1];
-    const locale = pickLocale({
-      chosen,
-      country: deps.country,
-      acceptLanguage: request.headers.get("accept-language"),
-    });
+    const locale = pickLocale(chosen, request.headers.get("accept-language") ?? "");
     // The page itself, at the root's address: no redirect, no page in between.
     const page = await deps.serveAsset(new Request(new URL(localePath(locale), request.url), request));
+    // While a new version spreads a file can be missing: the root still is a page.
+    if (page.status >= 400) return deps.serveAsset(request);
     const headers = new Headers(page.headers);
     headers.set("cache-control", "private, no-cache");
     headers.set("content-language", LOCALES[locale].lang);
