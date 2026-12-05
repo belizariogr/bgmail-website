@@ -31,10 +31,21 @@ test("every language is complete", () => {
     return typeof value === "string" ? value.trim() !== "" : value;
   };
   for (const locale of LOCALE_CODES) {
-    // Only who reads neither of the app's languages is told which they are.
-    const { languages, ...download } = strings[locale].download;
-    assert.equal(languages === "", locale === "en" || locale === "pt-br", locale);
-    const { languages: _, ...enDownload } = strings.en.download;
-    assert.deepEqual(shape({ ...strings[locale], download }), shape({ ...strings.en, download: enDownload }), locale);
+    assert.deepEqual(shape(strings[locale]), shape(strings.en), locale);
+  }
+});
+
+test("the help's steps have the same parts in every language", () => {
+  // The app's words, between brackets, are elements: a change of language keeps them only
+  // when every language has as many in each step.
+  const marks = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(marks);
+    if (value && typeof value === "object") {
+      return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, marks(inner)]));
+    }
+    return typeof value === "string" ? (value.match(/\[[^\]]+\]/g) ?? []).length : value;
+  };
+  for (const locale of LOCALE_CODES) {
+    assert.deepEqual(marks(strings[locale].help), marks(strings.en.help), locale);
   }
 });

@@ -1,0 +1,13 @@
+---
+/** A help step: its addresses are links, and the app's own words look like what to click. */
+interface Props {
+  parts: { kind: "text" | "link" | "ui"; text: string }[];
+}
+const { parts } = Astro.props;
+---
+
+{
+  parts.map(({ kind, text }) =>
+    kind === "ui" ? <b class="ui-word">{text}</b> : kind === "link" ? <a href={`https://${text}`}>{text}</a> : text,
+  )
+}

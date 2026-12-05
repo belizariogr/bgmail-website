@@ -38,7 +38,7 @@ export const ptBr: Strings = {
     accounts: {
       title: "*Todas as contas* em uma caixa de entrada",
       body: "Veja as contas pessoais e de trabalho juntas, em uma só caixa de entrada. Marcas verificadas aparecem com o próprio logotipo, para você saber quem escreveu.",
-      works: "Funciona com Gmail, iCloud, Yahoo, Fastmail, UOL, Terra e outros. Contas Outlook.com e Hotmail ainda não funcionam.",
+      works: "Funciona com Gmail, Outlook.com, Hotmail, iCloud, Yahoo, UOL, Terra e outros. Gmail e Outlook conectam com um só botão.",
       how: "Veja como conectar a sua conta",
     },
     privacy: {
@@ -69,7 +69,6 @@ export const ptBr: Strings = {
   download: {
     title: "Baixe o BGMail",
     updates: "Depois de instalado, o BGMail procura e baixa as versões novas sozinho.",
-    languages: "",
     version: "Versão",
     allFiles: "Todas as versões",
     yourSystem: "Seu sistema",
@@ -87,23 +86,35 @@ export const ptBr: Strings = {
   help: {
     title: "Como conectar sua conta",
     steps: [
-      "Abra o BGMail. Na primeira vez, ele já pede a sua conta. Depois, vá em Configurações, Contas.",
-      "Digite o seu e-mail. O BGMail conhece os serviços mais usados e preenche o resto.",
-      "Digite a senha e clique em “Conectar”. Muitos serviços pedem uma senha de app: veja o seu abaixo.",
+      "Abra o BGMail. Na primeira vez, ele já pede a sua conta. Depois, vá em Configurações, Contas, [Adicionar conta…].",
+      "Escolha o seu serviço de e-mail: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] ou [Outra conta].",
+      "Gmail e Outlook: é só entrar, como mostrado abaixo. Nos outros: digite a senha e clique em [Conectar].",
     ],
+    signInTitle: "Gmail e Outlook: um clique, sem senha de app",
+    signIn: "Você confirma na página do próprio Google ou da Microsoft, no seu navegador. O BGMail nunca vê a sua senha.",
+    googleTitle: "Gmail e Google Workspace",
+    google: [
+      "No BGMail, escolha [Google] e clique em [Entrar com Google].",
+      "O navegador abre: escolha a sua conta do Google e permita o acesso.",
+      "Volte ao BGMail: a conta está conectada e os seus e-mails começam a chegar.",
+    ],
+    googleNote: "Funciona também com o domínio próprio da sua empresa.",
+    microsoftTitle: "Outlook.com, Hotmail e Microsoft 365",
+    microsoft: [
+      "No BGMail, escolha [Microsoft], digite o seu endereço e clique em [Entrar com Microsoft].",
+      "O navegador abre: entre na sua conta Microsoft e aceite.",
+      "Volte ao BGMail: a conta está conectada e os seus e-mails começam a chegar.",
+    ],
+    microsoftNote: "Contas de trabalho e de escola, se a sua organização permitir.",
     passwordTitle: "O que é uma senha de app?",
     password: "É uma senha à parte, que o seu serviço de e-mail cria para um único programa. O BGMail nunca vê a sua senha principal, e você pode cancelar a outra quando quiser.",
     official: "Instruções oficiais",
-    gmail: [
-      "Digite o seu endereço e clique em “Entrar com o Google”.",
-      "O navegador abre: escolha a conta e permita o acesso.",
-      "Volte ao BGMail: a conta está conectada.",
-    ],
+    gmailFallbackTitle: "Gmail: se o Google bloquear o login",
     gmailFallback: "Se o Google bloquear o acesso ou avisar que não verificou o app, use uma senha de app:",
     gmailPassword: [
       "Ative a verificação em duas etapas na sua Conta do Google, se ainda não usa.",
       "Abra myaccount.google.com/apppasswords e crie uma senha com o nome BGMail.",
-      "No BGMail, clique em “Usar uma senha de app”, cole as 16 letras sem espaços e clique em “Conectar”.",
+      "No BGMail, clique em [Usar uma senha de app], cole as 16 letras sem espaços e clique em [Conectar].",
     ],
     icloud: [
       "Entre em account.apple.com e abra Início de Sessão e Segurança, Senhas de Apps. A sua Conta Apple precisa ter a autenticação de dois fatores.",
@@ -112,9 +123,6 @@ export const ptBr: Strings = {
     yahoo: [
       "Entre no Yahoo (ou no AOL) pelo navegador e abra a página de segurança da conta.",
       "Crie uma senha de app com o nome BGMail e use-a no BGMail.",
-    ],
-    outlook: [
-      "Ainda não funciona. A Microsoft só aceita o login pela página dela, e o BGMail ainda não faz isso.",
     ],
     brazil: [
       "Use a mesma senha do site.",
@@ -142,14 +150,15 @@ export const ptBr: Strings = {
     ],
     otherTitle: "Empresa, escola ou domínio próprio",
     other: [
-      "Digite o endereço e a senha. O BGMail procura os servidores sozinho.",
-      "Se ele não encontrar, abra “Configuração manual” e preencha com os dados do seu provedor. O mais comum é: recebimento (IMAP) na porta 993 com TLS e envio (SMTP) na porta 587 com STARTTLS.",
-      "Google Workspace: use imap.gmail.com e smtp.gmail.com com uma senha de app, se a sua organização permitir. O Microsoft 365 ainda não funciona.",
+      "Escolha [Outra conta] e digite o endereço e a senha. O BGMail procura os servidores sozinho.",
+      "Se ele não encontrar, abra [Configuração manual] e preencha com os dados do seu provedor. O mais comum é: recebimento (IMAP) na porta 993 com TLS e envio (SMTP) na porta 587 com STARTTLS.",
+      "Google Workspace e Microsoft 365, também com domínio próprio: escolha [Google] ou [Microsoft] e entre.",
     ],
     troubleTitle: "Não conectou?",
     trouble: [
       "Senha recusada: veja se o seu serviço pede uma senha de app ou a ativação do IMAP.",
-      "Funcionava e parou: o Google e a Apple cancelam as senhas de app quando você troca a senha principal. Crie outra e clique em “Atualizar senha” em Configurações, Contas.",
+      "Gmail ou Outlook parou: clique em [Entrar novamente] em Configurações, Contas.",
+      "Uma senha de app parou de funcionar: o Google e a Apple as cancelam quando você troca a senha principal. Crie outra e clique em [Atualizar senha] em Configurações, Contas.",
       "Servidor não encontrado: verifique a internet e, na configuração manual, o nome e a porta do servidor.",
     ],
   },

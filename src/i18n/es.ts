@@ -38,7 +38,7 @@ export const es: Strings = {
     accounts: {
       title: "*Todas las cuentas* en una bandeja",
       body: "Ve tus cuentas personales y de trabajo juntas, en una sola bandeja de entrada. Las marcas verificadas aparecen con su propio logotipo, para que sepas quién te escribe.",
-      works: "Funciona con Gmail, iCloud, Yahoo, Fastmail y otros. Las cuentas de Outlook.com y Hotmail todavía no funcionan.",
+      works: "Funciona con Gmail, Outlook.com, Hotmail, iCloud, Yahoo y otros. Gmail y Outlook se conectan con un solo botón.",
       how: "Mira cómo conectar tu cuenta",
     },
     privacy: {
@@ -69,7 +69,6 @@ export const es: Strings = {
   download: {
     title: "Descarga BGMail",
     updates: "Una vez instalado, BGMail busca y descarga solo las versiones nuevas.",
-    languages: "El programa está en inglés y en portugués de Brasil.",
     version: "Versión",
     allFiles: "Todas las versiones",
     yourSystem: "Tu sistema",
@@ -87,23 +86,35 @@ export const es: Strings = {
   help: {
     title: "Cómo conectar tu cuenta",
     steps: [
-      "Abre BGMail. La primera vez te pide la cuenta enseguida. Después, ve a “Settings”, “Accounts”.",
-      "Escribe tu dirección de correo. BGMail conoce los servicios más usados y rellena el resto.",
-      "Escribe la contraseña y haz clic en “Connect”. Muchos servicios piden una contraseña de aplicación: busca el tuyo abajo.",
+      "Abre BGMail. La primera vez te pide la cuenta enseguida. Después, ve a Configuración, Cuentas, [Añadir cuenta…].",
+      "Elige tu servicio de correo: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] u [Otra cuenta].",
+      "Gmail y Outlook: solo tienes que iniciar sesión, como se muestra abajo. En los demás: escribe la contraseña y haz clic en [Conectar].",
     ],
+    signInTitle: "Gmail y Outlook: un clic, sin contraseña de aplicación",
+    signIn: "Lo confirmas en la propia página de Google o de Microsoft, en tu navegador. BGMail nunca ve tu contraseña.",
+    googleTitle: "Gmail y Google Workspace",
+    google: [
+      "En BGMail, elige [Google] y haz clic en [Iniciar sesión con Google].",
+      "Se abre el navegador: elige tu cuenta de Google y permite el acceso.",
+      "Vuelve a BGMail: la cuenta está conectada y tu correo empieza a llegar.",
+    ],
+    googleNote: "También funciona con el dominio propio de tu empresa.",
+    microsoftTitle: "Outlook.com, Hotmail y Microsoft 365",
+    microsoft: [
+      "En BGMail, elige [Microsoft], escribe tu dirección y haz clic en [Iniciar sesión con Microsoft].",
+      "Se abre el navegador: inicia sesión en tu cuenta de Microsoft y acepta.",
+      "Vuelve a BGMail: la cuenta está conectada y tu correo empieza a llegar.",
+    ],
+    microsoftNote: "Cuentas de trabajo y de centros educativos, si tu organización lo permite.",
     passwordTitle: "¿Qué es una contraseña de aplicación?",
     password: "Es una contraseña aparte que tu servicio de correo crea para un solo programa. BGMail nunca ve tu contraseña principal, y puedes cancelar la otra cuando quieras.",
     official: "Instrucciones oficiales",
-    gmail: [
-      "Escribe tu dirección y haz clic en “Sign in with Google”.",
-      "Se abre el navegador: elige la cuenta y permite el acceso.",
-      "Vuelve a BGMail: la cuenta está conectada.",
-    ],
+    gmailFallbackTitle: "Gmail: si Google bloquea el inicio de sesión",
     gmailFallback: "Si Google bloquea el acceso o avisa de que no ha verificado la aplicación, usa una contraseña de aplicación:",
     gmailPassword: [
       "Activa la verificación en dos pasos en tu cuenta de Google, si aún no la usas.",
       "Abre myaccount.google.com/apppasswords y crea una contraseña con el nombre BGMail.",
-      "En BGMail, haz clic en “Use an app password instead”, pega las 16 letras sin espacios y haz clic en “Connect”.",
+      "En BGMail, haz clic en [Usar una contraseña de aplicación], pega las 16 letras sin espacios y haz clic en [Conectar].",
     ],
     icloud: [
       "Entra en account.apple.com y abre el apartado de inicio de sesión y seguridad, contraseñas para apps. Tu cuenta de Apple necesita la autenticación de doble factor.",
@@ -112,9 +123,6 @@ export const es: Strings = {
     yahoo: [
       "Entra en Yahoo (o AOL) desde el navegador y abre la página de seguridad de la cuenta.",
       "Crea una contraseña de aplicación con el nombre BGMail y úsala en BGMail.",
-    ],
-    outlook: [
-      "Todavía no funciona. Microsoft solo acepta el inicio de sesión en su propia página, y BGMail aún no lo hace.",
     ],
     brazil: [
       "Usa la misma contraseña que en la web.",
@@ -142,14 +150,15 @@ export const es: Strings = {
     ],
     otherTitle: "Empresa, escuela o dominio propio",
     other: [
-      "Escribe la dirección y la contraseña. BGMail busca los servidores por sí solo.",
-      "Si no los encuentra, abre “Manual settings” y rellena los datos que te da tu proveedor. Lo habitual es: entrada (IMAP) en el puerto 993 con TLS y salida (SMTP) en el puerto 587 con STARTTLS.",
-      "Google Workspace: usa imap.gmail.com y smtp.gmail.com con una contraseña de aplicación, si tu organización lo permite. Microsoft 365 todavía no funciona.",
+      "Elige [Otra cuenta] y escribe la dirección y la contraseña. BGMail busca los servidores por sí solo.",
+      "Si no los encuentra, abre [Configuración manual] y rellena los datos que te da tu proveedor. Lo habitual es: entrada (IMAP) en el puerto 993 con TLS y salida (SMTP) en el puerto 587 con STARTTLS.",
+      "Google Workspace y Microsoft 365, también con dominio propio: elige [Google] o [Microsoft] e inicia sesión.",
     ],
     troubleTitle: "¿No se ha conectado?",
     trouble: [
       "Contraseña rechazada: mira si tu servicio pide una contraseña de aplicación o activar IMAP.",
-      "Funcionaba y dejó de hacerlo: Google y Apple cancelan las contraseñas de aplicación cuando cambias la principal. Crea otra y haz clic en “Update password” en “Settings”, “Accounts”.",
+      "Gmail u Outlook dejó de funcionar: haz clic en [Volver a iniciar sesión] en Configuración, Cuentas.",
+      "Una contraseña de aplicación dejó de funcionar: Google y Apple las cancelan cuando cambias la principal. Crea otra y haz clic en [Actualizar contraseña] en Configuración, Cuentas.",
       "No se encuentra el servidor: revisa tu conexión y, en la configuración manual, el nombre y el puerto del servidor.",
     ],
   },

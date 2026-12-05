@@ -38,7 +38,7 @@ export const ja: Strings = {
     accounts: {
       title: "*すべてのアカウント*をひとつの受信トレイに",
       body: "個人用と仕事用のアカウントを、ひとつの受信トレイでまとめて見られます。認証されたブランドは自社のロゴで表示されるので、誰からのメールかがわかります。",
-      works: "Gmail、iCloud、Yahoo、Fastmail などで使えます。Outlook.com と Hotmail のアカウントにはまだ対応していません。",
+      works: "Gmail、Outlook.com、Hotmail、iCloud、Yahoo などで使えます。Gmail と Outlook はボタンひとつでつながります。",
       how: "アカウントのつなぎ方を見る",
     },
     privacy: {
@@ -69,7 +69,6 @@ export const ja: Strings = {
   download: {
     title: "BGMail をダウンロード",
     updates: "インストール後は、BGMail が新しいバージョンを自動で探してダウンロードします。",
-    languages: "ソフトの表示は英語とブラジルポルトガル語です。",
     version: "バージョン",
     allFiles: "すべてのバージョン",
     yourSystem: "お使いのシステム",
@@ -87,23 +86,35 @@ export const ja: Strings = {
   help: {
     title: "アカウントのつなぎ方",
     steps: [
-      "BGMail を開きます。初回はすぐにアカウントを尋ねられます。2 回目以降は「Settings」の「Accounts」へ進みます。",
-      "メールアドレスを入力します。BGMail はよく使われるサービスを知っていて、残りを自動で入力します。",
-      "パスワードを入力して「Connect」をクリックします。多くのサービスではアプリパスワードが必要です。下からお使いのサービスを探してください。",
+      "BGMail を開きます。初回はすぐにアカウントを尋ねられます。2 回目以降は「設定」の「アカウント」で [アカウントを追加…] をクリックします。",
+      "メールサービスを選びます：[Google]、[Microsoft]、[iCloud Mail]、[Yahoo Mail]、[その他のアカウント]。",
+      "Gmail と Outlook はログインするだけです（下の説明を参照）。その他はパスワードを入力して [接続] をクリックします。",
     ],
+    signInTitle: "Gmail と Outlook：ワンクリック、アプリパスワード不要",
+    signIn: "ブラウザで開く Google または Microsoft 自身のページで確認します。BGMail があなたのパスワードを見ることはありません。",
+    googleTitle: "Gmail と Google Workspace",
+    google: [
+      "BGMail で [Google] を選び、[Google でログイン] をクリックします。",
+      "ブラウザが開きます。Google アカウントを選び、アクセスを許可します。",
+      "BGMail に戻ると、アカウントがつながり、メールが届き始めます。",
+    ],
+    googleNote: "会社の独自ドメインでも使えます。",
+    microsoftTitle: "Outlook.com、Hotmail、Microsoft 365",
+    microsoft: [
+      "BGMail で [Microsoft] を選び、アドレスを入力して [Microsoft でログイン] をクリックします。",
+      "ブラウザが開きます。Microsoft アカウントにサインインし、承諾します。",
+      "BGMail に戻ると、アカウントがつながり、メールが届き始めます。",
+    ],
+    microsoftNote: "職場や学校のアカウントは、組織が許可していれば使えます。",
     passwordTitle: "アプリパスワードとは？",
     password: "メールサービスがひとつのソフトのためだけに作る、別のパスワードです。BGMail がメインのパスワードを見ることはなく、アプリパスワードはいつでも取り消せます。",
     official: "公式の説明",
-    gmail: [
-      "アドレスを入力し、「Sign in with Google」をクリックします。",
-      "ブラウザーが開いたら、アカウントを選んでアクセスを許可します。",
-      "BGMail に戻ると、アカウントがつながっています。",
-    ],
+    gmailFallbackTitle: "Gmail：Google にログインをブロックされたら",
     gmailFallback: "Google がアクセスをブロックしたり、アプリが未確認だと警告したりした場合は、アプリパスワードを使います。",
     gmailPassword: [
       "まだの場合は、Google アカウントで 2 段階認証プロセスをオンにします。",
       "myaccount.google.com/apppasswords を開き、BGMail という名前でパスワードを作ります。",
-      "BGMail で「Use an app password instead」をクリックし、16 文字を空白なしで貼り付けて「Connect」をクリックします。",
+      "BGMail で [代わりにアプリ パスワードを使用] をクリックし、16 文字を空白なしで貼り付けて [接続] をクリックします。",
     ],
     icloud: [
       "account.apple.com で「サインインとセキュリティ」のアプリ用パスワードを開きます。Apple アカウントの 2 ファクタ認証が必要です。",
@@ -112,9 +123,6 @@ export const ja: Strings = {
     yahoo: [
       "ブラウザーで Yahoo（または AOL）にサインインし、アカウントのセキュリティページを開きます。",
       "BGMail という名前でアプリパスワードを作り、BGMail で使います。",
-    ],
-    outlook: [
-      "まだ使えません。Microsoft は自社のページからのサインインしか受け付けず、BGMail はまだ対応していません。",
     ],
     brazil: [
       "ウェブサイトと同じパスワードを使います。",
@@ -142,14 +150,15 @@ export const ja: Strings = {
     ],
     otherTitle: "会社、学校、独自ドメイン",
     other: [
-      "アドレスとパスワードを入力します。BGMail がサーバーを自動で探します。",
-      "見つからない場合は「Manual settings」を開き、プロバイダーから案内された情報を入力します。一般的には、受信（IMAP）がポート 993 と TLS、送信（SMTP）がポート 587 と STARTTLS です。",
-      "Google Workspace は、組織が許可していれば、imap.gmail.com と smtp.gmail.com をアプリパスワードで使います。Microsoft 365 はまだ使えません。",
+      "[その他のアカウント] を選び、アドレスとパスワードを入力します。BGMail がサーバーを自動で探します。",
+      "見つからない場合は[手動設定]を開き、プロバイダーから案内された情報を入力します。一般的には、受信（IMAP）がポート 993 と TLS、送信（SMTP）がポート 587 と STARTTLS です。",
+      "Google Workspace と Microsoft 365 は、独自ドメインでも [Google] または [Microsoft] を選んでログインします。",
     ],
     troubleTitle: "つながらないときは",
     trouble: [
       "パスワードが拒否された：アプリパスワードや IMAP の有効化が必要なサービスか確認してください。",
-      "使えていたのに使えなくなった：メインのパスワードを変えると、Google と Apple はアプリパスワードを取り消します。新しく作り、「Settings」の「Accounts」で「Update password」をクリックしてください。",
+      "Gmail や Outlook が使えなくなった：「設定」の「アカウント」で [再ログイン] をクリックしてください。",
+      "アプリパスワードが使えなくなった：メインのパスワードを変えると、Google と Apple はアプリパスワードを取り消します。新しく作り、「設定」の「アカウント」で [パスワードを更新] をクリックしてください。",
       "サーバーに届かない：インターネット接続と、手動設定のサーバー名とポートを確認してください。",
     ],
   },

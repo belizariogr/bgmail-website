@@ -38,7 +38,7 @@ export const it: Strings = {
     accounts: {
       title: "*Tutti gli account* in un’unica posta in arrivo",
       body: "Vedi insieme gli account personali e di lavoro, in un’unica posta in arrivo. I marchi verificati appaiono con il proprio logo, così sai chi ti scrive.",
-      works: "Funziona con Gmail, iCloud, Yahoo, Fastmail e altri. Gli account Outlook.com e Hotmail non funzionano ancora.",
+      works: "Funziona con Gmail, Outlook.com, Hotmail, iCloud, Yahoo e altri. Gmail e Outlook si collegano con un solo pulsante.",
       how: "Guarda come collegare il tuo account",
     },
     privacy: {
@@ -69,7 +69,6 @@ export const it: Strings = {
   download: {
     title: "Scarica BGMail",
     updates: "Una volta installato, BGMail cerca e scarica da solo le nuove versioni.",
-    languages: "Il programma è in inglese e in portoghese brasiliano.",
     version: "Versione",
     allFiles: "Tutte le versioni",
     yourSystem: "Il tuo sistema",
@@ -87,23 +86,35 @@ export const it: Strings = {
   help: {
     title: "Come collegare il tuo account",
     steps: [
-      "Apri BGMail. La prima volta ti chiede subito l’account. Poi vai in “Settings”, “Accounts”.",
-      "Scrivi il tuo indirizzo e-mail. BGMail conosce i servizi più usati e compila il resto.",
-      "Scrivi la password e fai clic su “Connect”. Molti servizi chiedono una password per le app: trova il tuo qui sotto.",
+      "Apri BGMail. La prima volta ti chiede subito l’account. Poi vai in Impostazioni, Account, [Aggiungi account…].",
+      "Scegli il tuo servizio di posta: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] o [Altro account].",
+      "Gmail e Outlook: basta accedere, come qui sotto. Per gli altri: scrivi la password e fai clic su [Connetti].",
     ],
+    signInTitle: "Gmail e Outlook: un clic, senza password per le app",
+    signIn: "Confermi sulla pagina di Google o di Microsoft, nel tuo browser. BGMail non vede mai la tua password.",
+    googleTitle: "Gmail e Google Workspace",
+    google: [
+      "In BGMail scegli [Google] e fai clic su [Accedi con Google].",
+      "Si apre il browser: scegli il tuo account Google e consenti l’accesso.",
+      "Torna in BGMail: l’account è collegato e la posta inizia ad arrivare.",
+    ],
+    googleNote: "Funziona anche con il dominio della tua azienda.",
+    microsoftTitle: "Outlook.com, Hotmail e Microsoft 365",
+    microsoft: [
+      "In BGMail scegli [Microsoft], scrivi il tuo indirizzo e fai clic su [Accedi con Microsoft].",
+      "Si apre il browser: accedi al tuo account Microsoft e accetta.",
+      "Torna in BGMail: l’account è collegato e la posta inizia ad arrivare.",
+    ],
+    microsoftNote: "Account di lavoro e della scuola, se la tua organizzazione lo consente.",
     passwordTitle: "Che cos’è una password per le app?",
     password: "È una password a parte, che il tuo servizio di posta crea per un solo programma. BGMail non vede mai la tua password principale, e puoi annullare l’altra quando vuoi.",
     official: "Istruzioni ufficiali",
-    gmail: [
-      "Scrivi il tuo indirizzo e fai clic su “Sign in with Google”.",
-      "Si apre il browser: scegli l’account e consenti l’accesso.",
-      "Torna a BGMail: l’account è collegato.",
-    ],
+    gmailFallbackTitle: "Gmail: se Google blocca l’accesso",
     gmailFallback: "Se Google blocca l’accesso o avvisa di non aver verificato l’app, usa una password per le app:",
     gmailPassword: [
       "Attiva la verifica in due passaggi nel tuo Account Google, se non la usi ancora.",
       "Apri myaccount.google.com/apppasswords e crea una password con il nome BGMail.",
-      "In BGMail fai clic su “Use an app password instead”, incolla le 16 lettere senza spazi e fai clic su “Connect”.",
+      "In BGMail fai clic su [Usa invece una password per le app], incolla le 16 lettere senza spazi e fai clic su [Connetti].",
     ],
     icloud: [
       "Vai su account.apple.com e apri la sezione accesso e sicurezza, password specifiche per le app. Il tuo Apple Account deve avere l’autenticazione a due fattori.",
@@ -112,9 +123,6 @@ export const it: Strings = {
     yahoo: [
       "Accedi a Yahoo (o AOL) dal browser e apri la pagina di sicurezza dell’account.",
       "Crea una password per le app con il nome BGMail e usala in BGMail.",
-    ],
-    outlook: [
-      "Non funziona ancora. Microsoft accetta l’accesso solo dalla propria pagina, e BGMail non lo fa ancora.",
     ],
     brazil: [
       "Usa la stessa password del sito.",
@@ -142,14 +150,15 @@ export const it: Strings = {
     ],
     otherTitle: "Azienda, scuola o dominio proprio",
     other: [
-      "Scrivi l’indirizzo e la password. BGMail cerca i server da solo.",
-      "Se non li trova, apri “Manual settings” e inserisci i dati del tuo provider. Di solito: ricezione (IMAP) sulla porta 993 con TLS e invio (SMTP) sulla porta 587 con STARTTLS.",
-      "Google Workspace: usa imap.gmail.com e smtp.gmail.com con una password per le app, se la tua organizzazione lo consente. Microsoft 365 non funziona ancora.",
+      "Scegli [Altro account] e scrivi l’indirizzo e la password. BGMail cerca i server da solo.",
+      "Se non li trova, apri [Impostazioni manuali] e inserisci i dati del tuo provider. Di solito: ricezione (IMAP) sulla porta 993 con TLS e invio (SMTP) sulla porta 587 con STARTTLS.",
+      "Google Workspace e Microsoft 365, anche con un dominio proprio: scegli [Google] o [Microsoft] e accedi.",
     ],
     troubleTitle: "Non si è collegato?",
     trouble: [
       "Password rifiutata: verifica se il tuo servizio chiede una password per le app o l’attivazione di IMAP.",
-      "Funzionava e ha smesso: Google e Apple annullano le password per le app quando cambi quella principale. Creane un’altra e fai clic su “Update password” in “Settings”, “Accounts”.",
+      "Gmail o Outlook ha smesso di funzionare: fai clic su [Accedi di nuovo] in Impostazioni, Account.",
+      "Una password per le app ha smesso di funzionare: Google e Apple le annullano quando cambi quella principale. Creane un’altra e fai clic su [Aggiorna password] in Impostazioni, Account.",
       "Server non raggiunto: controlla la connessione e, nelle impostazioni manuali, il nome e la porta del server.",
     ],
   },

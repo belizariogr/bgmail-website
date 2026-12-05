@@ -38,7 +38,7 @@ export const fr: Strings = {
     accounts: {
       title: "*Tous les comptes* dans une seule boîte",
       body: "Retrouvez vos comptes personnels et professionnels ensemble, dans une seule boîte de réception. Les marques vérifiées apparaissent avec leur propre logo, pour que vous sachiez qui vous écrit.",
-      works: "Fonctionne avec Gmail, iCloud, Yahoo, Fastmail et d’autres. Les comptes Outlook.com et Hotmail ne fonctionnent pas encore.",
+      works: "Fonctionne avec Gmail, Outlook.com, Hotmail, iCloud, Yahoo et d’autres. Gmail et Outlook se connectent d’un seul bouton.",
       how: "Voir comment connecter votre compte",
     },
     privacy: {
@@ -69,7 +69,6 @@ export const fr: Strings = {
   download: {
     title: "Télécharger BGMail",
     updates: "Une fois installé, BGMail cherche et télécharge seul les nouvelles versions.",
-    languages: "Le programme est en anglais et en portugais du Brésil.",
     version: "Version",
     allFiles: "Toutes les versions",
     yourSystem: "Votre système",
@@ -87,23 +86,35 @@ export const fr: Strings = {
   help: {
     title: "Comment connecter votre compte",
     steps: [
-      "Ouvrez BGMail. La première fois, il vous demande aussitôt votre compte. Ensuite, allez dans « Settings », « Accounts ».",
-      "Tapez votre adresse e-mail. BGMail connaît les services les plus utilisés et remplit le reste.",
-      "Tapez le mot de passe et cliquez sur « Connect ». Beaucoup de services demandent un mot de passe d’application : trouvez le vôtre ci-dessous.",
+      "Ouvrez BGMail. La première fois, il vous demande aussitôt votre compte. Ensuite, allez dans Paramètres, Comptes, [Ajouter un compte…].",
+      "Choisissez votre service de messagerie : [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] ou [Autre compte].",
+      "Gmail et Outlook : il suffit de vous connecter, comme ci-dessous. Pour les autres : tapez le mot de passe et cliquez sur [Connecter].",
     ],
+    signInTitle: "Gmail et Outlook : un clic, sans mot de passe d’application",
+    signIn: "Vous confirmez sur la page de Google ou de Microsoft, dans votre navigateur. BGMail ne voit jamais votre mot de passe.",
+    googleTitle: "Gmail et Google Workspace",
+    google: [
+      "Dans BGMail, choisissez [Google] et cliquez sur [Se connecter avec Google].",
+      "Votre navigateur s’ouvre : choisissez votre compte Google et autorisez l’accès.",
+      "Revenez dans BGMail : le compte est connecté et vos e-mails commencent à arriver.",
+    ],
+    googleNote: "Fonctionne aussi avec le domaine de votre entreprise.",
+    microsoftTitle: "Outlook.com, Hotmail et Microsoft 365",
+    microsoft: [
+      "Dans BGMail, choisissez [Microsoft], tapez votre adresse et cliquez sur [Se connecter avec Microsoft].",
+      "Votre navigateur s’ouvre : connectez-vous à votre compte Microsoft et acceptez.",
+      "Revenez dans BGMail : le compte est connecté et vos e-mails commencent à arriver.",
+    ],
+    microsoftNote: "Comptes professionnels et scolaires, si votre organisation l’autorise.",
     passwordTitle: "Qu’est-ce qu’un mot de passe d’application ?",
     password: "C’est un mot de passe à part, que votre service de messagerie crée pour un seul programme. BGMail ne voit jamais votre mot de passe principal, et vous pouvez annuler l’autre quand vous voulez.",
     official: "Instructions officielles",
-    gmail: [
-      "Tapez votre adresse et cliquez sur « Sign in with Google ».",
-      "Le navigateur s’ouvre : choisissez le compte et autorisez l’accès.",
-      "Revenez à BGMail : le compte est connecté.",
-    ],
+    gmailFallbackTitle: "Gmail : si Google bloque la connexion",
     gmailFallback: "Si Google bloque l’accès ou signale qu’il n’a pas validé l’application, utilisez un mot de passe d’application :",
     gmailPassword: [
       "Activez la validation en deux étapes dans votre compte Google, si ce n’est pas déjà fait.",
       "Ouvrez myaccount.google.com/apppasswords et créez un mot de passe nommé BGMail.",
-      "Dans BGMail, cliquez sur « Use an app password instead », collez les 16 lettres sans espaces et cliquez sur « Connect ».",
+      "Dans BGMail, cliquez sur [Utiliser un mot de passe d’application], collez les 16 lettres sans espaces et cliquez sur [Connecter].",
     ],
     icloud: [
       "Allez sur account.apple.com et ouvrez la partie connexion et sécurité, mots de passe pour application. Votre compte Apple doit utiliser l’identification à deux facteurs.",
@@ -112,9 +123,6 @@ export const fr: Strings = {
     yahoo: [
       "Connectez-vous à Yahoo (ou AOL) dans le navigateur et ouvrez la page de sécurité du compte.",
       "Créez un mot de passe d’application nommé BGMail et utilisez-le dans BGMail.",
-    ],
-    outlook: [
-      "Cela ne fonctionne pas encore. Microsoft n’accepte la connexion que par sa propre page, ce que BGMail ne fait pas encore.",
     ],
     brazil: [
       "Utilisez le même mot de passe que sur le site.",
@@ -142,14 +150,15 @@ export const fr: Strings = {
     ],
     otherTitle: "Entreprise, école ou domaine personnel",
     other: [
-      "Tapez l’adresse et le mot de passe. BGMail cherche les serveurs tout seul.",
-      "S’il ne les trouve pas, ouvrez « Manual settings » et saisissez les données de votre fournisseur. En général : réception (IMAP) sur le port 993 avec TLS et envoi (SMTP) sur le port 587 avec STARTTLS.",
-      "Google Workspace : utilisez imap.gmail.com et smtp.gmail.com avec un mot de passe d’application, si votre organisation l’autorise. Microsoft 365 ne fonctionne pas encore.",
+      "Choisissez [Autre compte] et tapez l’adresse et le mot de passe. BGMail cherche les serveurs tout seul.",
+      "S’il ne les trouve pas, ouvrez [Configuration manuelle] et saisissez les données de votre fournisseur. En général : réception (IMAP) sur le port 993 avec TLS et envoi (SMTP) sur le port 587 avec STARTTLS.",
+      "Google Workspace et Microsoft 365, même avec votre propre domaine : choisissez [Google] ou [Microsoft] et connectez-vous.",
     ],
     troubleTitle: "La connexion a échoué ?",
     trouble: [
       "Mot de passe refusé : vérifiez si votre service demande un mot de passe d’application ou l’activation d’IMAP.",
-      "Cela marchait et ne marche plus : Google et Apple annulent les mots de passe d’application quand vous changez le principal. Créez-en un autre et cliquez sur « Update password » dans « Settings », « Accounts ».",
+      "Gmail ou Outlook ne marche plus : cliquez sur [Se reconnecter] dans Paramètres, Comptes.",
+      "Un mot de passe d’application ne marche plus : Google et Apple les annulent quand vous changez le principal. Créez-en un autre et cliquez sur [Mettre à jour le mot de passe] dans Paramètres, Comptes.",
       "Serveur introuvable : vérifiez votre connexion et, dans les réglages manuels, le nom et le port du serveur.",
     ],
   },

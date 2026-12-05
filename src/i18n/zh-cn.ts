@@ -38,7 +38,7 @@ export const zhCn: Strings = {
     accounts: {
       title: "*所有账户*，一个收件箱",
       body: "个人和工作账户在同一个收件箱中一起查看。经过验证的品牌会显示自己的徽标，让你知道是谁写来的。",
-      works: "支持 Gmail、iCloud、Yahoo、Fastmail 等邮箱。Outlook.com 和 Hotmail 账户暂不支持。",
+      works: "支持 Gmail、Outlook.com、Hotmail、iCloud、Yahoo 等邮箱。Gmail 和 Outlook 一键即可连接。",
       how: "查看如何连接你的账户",
     },
     privacy: {
@@ -69,7 +69,6 @@ export const zhCn: Strings = {
   download: {
     title: "下载 BGMail",
     updates: "安装后，BGMail 会自动查找并下载新版本。",
-    languages: "程序界面为英语和巴西葡萄牙语。",
     version: "版本",
     allFiles: "所有版本",
     yourSystem: "你的系统",
@@ -87,23 +86,35 @@ export const zhCn: Strings = {
   help: {
     title: "如何连接你的账户",
     steps: [
-      "打开 BGMail。第一次使用时，它会直接请你添加账户。之后请进入“Settings”“Accounts”。",
-      "输入你的邮箱地址。BGMail 认识最常用的邮件服务，会自动填好其余内容。",
-      "输入密码并点击“Connect”。许多服务要求使用应用专用密码：请在下方找到你的服务。",
+      "打开 BGMail。第一次使用时，它会直接请你添加账户。之后请进入“设置”“账号”，点击[添加账号…]。",
+      "选择你的邮件服务：[Google]、[Microsoft]、[iCloud Mail]、[Yahoo Mail] 或[其他账号]。",
+      "Gmail 和 Outlook：只需登录，见下方说明。其他服务：输入密码并点击[连接]。",
     ],
+    signInTitle: "Gmail 和 Outlook：一键登录，无需应用专用密码",
+    signIn: "你在浏览器中、Google 或 Microsoft 自己的页面上确认。BGMail 永远看不到你的密码。",
+    googleTitle: "Gmail 和 Google Workspace",
+    google: [
+      "在 BGMail 中选择 [Google]，然后点击[通过 Google 登录]。",
+      "浏览器会打开：选择你的 Google 账号并允许访问。",
+      "回到 BGMail：账户已连接，邮件开始陆续到达。",
+    ],
+    googleNote: "也适用于公司自有域名的邮箱。",
+    microsoftTitle: "Outlook.com、Hotmail 和 Microsoft 365",
+    microsoft: [
+      "在 BGMail 中选择 [Microsoft]，输入你的地址，然后点击[通过 Microsoft 登录]。",
+      "浏览器会打开：登录你的 Microsoft 账户并同意。",
+      "回到 BGMail：账户已连接，邮件开始陆续到达。",
+    ],
+    microsoftNote: "工作或学校账户需要所在组织允许。",
     passwordTitle: "什么是应用专用密码？",
     password: "这是邮件服务为单个程序创建的独立密码。BGMail 永远看不到你的主密码，你也可以随时取消这个密码。",
     official: "官方说明",
-    gmail: [
-      "输入地址，点击“Sign in with Google”。",
-      "浏览器会打开：选择账户并允许访问。",
-      "回到 BGMail：账户已连接。",
-    ],
+    gmailFallbackTitle: "Gmail：如果 Google 阻止登录",
     gmailFallback: "如果 Google 阻止访问，或提示未验证该应用，请使用应用专用密码：",
     gmailPassword: [
       "如果尚未使用，请在 Google 账号中开启两步验证。",
       "打开 myaccount.google.com/apppasswords，创建名为 BGMail 的密码。",
-      "在 BGMail 中点击“Use an app password instead”，粘贴 16 个字母（不含空格），然后点击“Connect”。",
+      "在 BGMail 中点击[改用应用专用密码]，粘贴 16 个字母（不含空格），然后点击[连接]。",
     ],
     icloud: [
       "前往 account.apple.com，打开“登录和安全”中的 App 专用密码。你的 Apple 账户需要开启双重认证。",
@@ -112,9 +123,6 @@ export const zhCn: Strings = {
     yahoo: [
       "在浏览器中登录 Yahoo（或 AOL），打开账户的安全页面。",
       "创建名为 BGMail 的应用密码，并在 BGMail 中使用。",
-    ],
-    outlook: [
-      "暂不支持。Microsoft 只接受通过其自己的页面登录，BGMail 目前还做不到。",
     ],
     brazil: [
       "使用与网站相同的密码。",
@@ -142,14 +150,15 @@ export const zhCn: Strings = {
     ],
     otherTitle: "公司、学校或自有域名",
     other: [
-      "输入地址和密码。BGMail 会自动查找服务器。",
-      "如果找不到，请打开“Manual settings”，填写服务商提供的信息。通常为：接收（IMAP）端口 993，使用 TLS；发送（SMTP）端口 587，使用 STARTTLS。",
-      "Google Workspace：如果你的组织允许，请使用 imap.gmail.com 和 smtp.gmail.com 以及应用专用密码。Microsoft 365 暂不支持。",
+      "选择[其他账号]，输入地址和密码。BGMail 会自动查找服务器。",
+      "如果找不到，请打开[手动设置]，填写服务商提供的信息。通常为：接收（IMAP）端口 993，使用 TLS；发送（SMTP）端口 587，使用 STARTTLS。",
+      "Google Workspace 和 Microsoft 365（包括自有域名）：选择 [Google] 或 [Microsoft] 并登录。",
     ],
     troubleTitle: "无法连接？",
     trouble: [
       "密码被拒绝：请确认你的服务是否要求应用专用密码或开启 IMAP。",
-      "以前可以，现在不行：更改主密码后，Google 和 Apple 会取消应用专用密码。请创建新密码，并在“Settings”“Accounts”中点击“Update password”。",
+      "Gmail 或 Outlook 无法使用了：在“设置”“账号”中点击[重新登录]。",
+      "应用专用密码失效了：更改主密码后，Google 和 Apple 会取消它们。请创建新密码，并在“设置”“账号”中点击[更新密码]。",
       "无法连接服务器：请检查网络，以及手动设置中的服务器名称和端口。",
     ],
   },

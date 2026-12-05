@@ -1105,6 +1105,107 @@ html[data-os="linux"] .platform-block[data-platform="linux"] {
   content: counter(step);
 }
 
+/* What the app shows, in the app's own words: what to look for and click. */
+.ui-word {
+  padding: 0.0625rem 0.375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  background-color: var(--color-band);
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+}
+
+/* Gmail and Outlook: signing in, with one button */
+.sign-in {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.sign-in-intro {
+  grid-column: 1 / -1;
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.sign-in-intro h3 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+}
+
+.sign-in-intro p {
+  color: var(--color-text-secondary);
+}
+
+.sign-in-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.sign-in-card h4 {
+  display: flex;
+  margin: 0;
+  gap: 0.625rem;
+  align-items: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.sign-in-card h4 img {
+  flex: none;
+}
+
+.sign-in-card ol {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  color: var(--color-text-secondary);
+  list-style: none;
+  counter-reset: sign-in;
+}
+
+.sign-in-card li {
+  position: relative;
+  padding-inline-start: 2.25rem;
+  line-height: 1.75;
+  counter-increment: sign-in;
+}
+
+.sign-in-card li::before {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent-text);
+  background-color: var(--color-band);
+  border-radius: 50%;
+  content: counter(sign-in);
+}
+
+.sign-in-note {
+  margin-top: auto;
+  padding-top: 0.875rem;
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
 .help {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -1410,7 +1511,8 @@ html:not([data-locale="pt-br"]) [data-legal="en"] {
 @media (max-width: 60rem) {
   .split,
   .help,
-  .help-steps {
+  .help-steps,
+  .sign-in {
     grid-template-columns: minmax(0, 1fr);
   }
 

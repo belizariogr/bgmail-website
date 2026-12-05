@@ -9,9 +9,12 @@ import {
   latestVersion,
   REPO_URL,
 } from "../lib/releases.ts";
+import google from "../assets/services/google.svg";
+import microsoft from "../assets/services/microsoft.svg";
 import Icon from "./Icon.astro";
 import LanguageMenu from "./LanguageMenu.astro";
 import Screenshot from "./Screenshot.astro";
+import Step from "./Step.astro";
 
 interface Props {
   locale: Locale;
@@ -44,15 +47,48 @@ const heroes = [
   { os: "linux", name: "Linux", detail: undefined, more: t.hero.otherLinux, anchor: "#download-linux" },
 ] as const;
 
-/** A step's parts: the odd ones are addresses, to be links. */
-const linked = (step: string) =>
-  unbroken(step).split(/(myaccount\.google\.com\/apppasswords|account\.apple\.com)/);
+/**
+ * A step's parts: addresses become links, and the app's own words, between `[brackets]`,
+ * look like what the visitor will click. Every language has the same parts, so a change of
+ * language keeps the elements.
+ */
+const rich = (step: string) =>
+  unbroken(step)
+    .split(/(myaccount\.google\.com\/apppasswords|account\.apple\.com|\[[^\]]+\])/)
+    .map((text) =>
+      text.startsWith("[")
+        ? { kind: "ui" as const, text: text.slice(1, -1) }
+        : /^(myaccount|account\.apple)/.test(text)
+          ? { kind: "link" as const, text }
+          : { kind: "text" as const, text },
+    );
+
+/** The services that sign in in the browser, with one button. */
+const signIns = [
+  { logo: google, title: t.help.googleTitle, steps: t.help.google, note: t.help.googleNote },
+  { logo: microsoft, title: t.help.microsoftTitle, steps: t.help.microsoft, note: t.help.microsoftNote },
+];
 
 /** Each service's steps, and its own page about them. */
-const services = [
+interface Service {
+  name: string;
+  steps: readonly string[];
+  page?: string;
+  /** What comes before the steps. */
+  intro?: string;
+  /** The steps are done in order. */
+  ordered?: boolean;
+}
+const services: Service[] = [
+  {
+    name: t.help.gmailFallbackTitle,
+    intro: t.help.gmailFallback,
+    steps: t.help.gmailPassword,
+    page: "https://support.google.com/accounts/answer/185833",
+    ordered: true,
+  },
   { name: "iCloud", steps: t.help.icloud, page: "https://support.apple.com/102654" },
   { name: "Yahoo · AOL", steps: t.help.yahoo, page: "https://help.yahoo.com/kb/SLN15241.html" },
-  { name: "Outlook.com · Hotmail", steps: t.help.outlook },
   { name: "UOL · BOL · Terra", steps: t.help.brazil },
   { name: "Fastmail", steps: t.help.fastmail, page: "https://www.fastmail.help/hc/en-us/articles/360058752854" },
   { name: "GMX · mail.com", steps: t.help.gmx },
@@ -308,7 +344,7 @@ const packages = [
       <div class="container">
         <div class="centered">
           <h2 id="download-title" class="title title-large">{t.download.title}</h2>
-          <p class="body">{t.download.updates} {t.download.languages}</p>
+          <p class="body">{t.download.updates}</p>
           <p class="release-meta">
             {
               version && (
@@ -419,35 +455,45 @@ const packages = [
     <section class="section container" id="help" aria-labelledby="help-title">
       <h2 id="help-title" class="title help-title">{t.help.title}</h2>
       <ol class="help-steps">
-        {t.help.steps.map((step) => <li>{unbroken(step)}</li>)}
+        {t.help.steps.map((step) => <li><Step parts={rich(step)} /></li>)}
       </ol>
+      <div class="sign-in">
+        <div class="sign-in-intro">
+          <h3>{t.help.signInTitle}</h3>
+          <p>{t.help.signIn}</p>
+        </div>
+        {
+          signIns.map(({ logo, title, steps, note }) => (
+            <article class="sign-in-card">
+              <h4>
+                <img src={logo.src} alt="" width="20" height="20" />
+                {title}
+              </h4>
+              <ol>
+                {steps.map((step) => <li><Step parts={rich(step)} /></li>)}
+              </ol>
+              <p class="sign-in-note">{note}</p>
+            </article>
+          ))
+        }
+      </div>
       <div class="help">
         <div class="help-aside">
           <h3>{t.help.passwordTitle}</h3>
           <p>{unbroken(t.help.password)}</p>
         </div>
         <div class="help-list">
-          <details open>
-            <summary>Gmail</summary>
-            <div>
-              <ol>
-                {t.help.gmail.map((step) => <li>{unbroken(step)}</li>)}
-              </ol>
-              <p>{t.help.gmailFallback}</p>
-              <ol>
-                {t.help.gmailPassword.map((step) => <li>{linked(step).map((part, i) => (i % 2 ? <a href={`https://${part}`}>{part}</a> : part))}</li>)}
-              </ol>
-              <a href="https://support.google.com/accounts/answer/185833">{t.help.official}</a>
-            </div>
-          </details>
           {
-            services.map(({ name, steps, page }) => (
+            services.map(({ name, intro, steps, page, ordered }) => (
               <details>
                 <summary>{name}</summary>
                 <div>
-                  <ul>
-                    {steps.map((step) => <li>{linked(step).map((part, i) => (i % 2 ? <a href={`https://${part}`}>{part}</a> : part))}</li>)}
-                  </ul>
+                  {intro && <p>{intro}</p>}
+                  {ordered ? (
+                    <ol>{steps.map((step) => <li><Step parts={rich(step)} /></li>)}</ol>
+                  ) : (
+                    <ul>{steps.map((step) => <li><Step parts={rich(step)} /></li>)}</ul>
+                  )}
                   {page && <a href={page}>{t.help.official}</a>}
                 </div>
               </details>

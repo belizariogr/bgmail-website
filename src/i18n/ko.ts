@@ -38,7 +38,7 @@ export const ko: Strings = {
     accounts: {
       title: "*모든 계정*을 하나의 받은편지함에",
       body: "개인 계정과 업무 계정을 하나의 받은편지함에서 함께 보세요. 인증된 브랜드는 자체 로고로 표시되어 누가 보냈는지 알 수 있습니다.",
-      works: "Gmail, iCloud, Yahoo, Fastmail 등에서 사용할 수 있습니다. Outlook.com과 Hotmail 계정은 아직 지원하지 않습니다.",
+      works: "Gmail, Outlook.com, Hotmail, iCloud, Yahoo 등에서 사용할 수 있습니다. Gmail과 Outlook은 버튼 하나로 연결됩니다.",
       how: "계정 연결 방법 보기",
     },
     privacy: {
@@ -69,7 +69,6 @@ export const ko: Strings = {
   download: {
     title: "BGMail 다운로드",
     updates: "설치하고 나면 BGMail이 새 버전을 스스로 찾아 내려받습니다.",
-    languages: "프로그램은 영어와 브라질 포르투갈어로 제공됩니다.",
     version: "버전",
     allFiles: "모든 버전",
     yourSystem: "사용 중인 시스템",
@@ -87,23 +86,35 @@ export const ko: Strings = {
   help: {
     title: "계정을 연결하는 방법",
     steps: [
-      "BGMail을 엽니다. 처음에는 바로 계정을 묻습니다. 그다음부터는 “Settings”, “Accounts”로 이동하세요.",
-      "이메일 주소를 입력하세요. BGMail은 많이 쓰는 서비스를 알고 있어 나머지를 채워 줍니다.",
-      "비밀번호를 입력하고 “Connect”를 클릭하세요. 앱 비밀번호를 요구하는 서비스가 많으니 아래에서 찾아보세요.",
+      "BGMail을 엽니다. 처음에는 바로 계정을 묻습니다. 그다음부터는 설정, 계정에서 [계정 추가…]를 클릭하세요.",
+      "이메일 서비스를 선택하세요: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] 또는 [기타 계정].",
+      "Gmail과 Outlook은 로그인만 하면 됩니다(아래 참고). 그 밖의 서비스는 비밀번호를 입력하고 [연결]을 클릭하세요.",
     ],
+    signInTitle: "Gmail과 Outlook: 클릭 한 번, 앱 비밀번호 없이",
+    signIn: "브라우저에서 Google 또는 Microsoft의 자체 페이지에서 확인합니다. BGMail은 비밀번호를 절대 보지 않습니다.",
+    googleTitle: "Gmail과 Google Workspace",
+    google: [
+      "BGMail에서 [Google]을 선택하고 [Google 계정으로 로그인]을 클릭하세요.",
+      "브라우저가 열리면 Google 계정을 선택하고 액세스를 허용하세요.",
+      "BGMail로 돌아오면 계정이 연결되고 메일이 도착하기 시작합니다.",
+    ],
+    googleNote: "회사 자체 도메인에서도 사용할 수 있습니다.",
+    microsoftTitle: "Outlook.com, Hotmail, Microsoft 365",
+    microsoft: [
+      "BGMail에서 [Microsoft]를 선택하고 주소를 입력한 뒤 [Microsoft 계정으로 로그인]을 클릭하세요.",
+      "브라우저가 열리면 Microsoft 계정에 로그인하고 동의하세요.",
+      "BGMail로 돌아오면 계정이 연결되고 메일이 도착하기 시작합니다.",
+    ],
+    microsoftNote: "회사 및 학교 계정은 조직이 허용하는 경우에 사용할 수 있습니다.",
     passwordTitle: "앱 비밀번호란?",
     password: "이메일 서비스가 프로그램 하나만을 위해 만드는 별도의 비밀번호입니다. BGMail은 기본 비밀번호를 절대 보지 않으며, 앱 비밀번호는 언제든 취소할 수 있습니다.",
     official: "공식 안내",
-    gmail: [
-      "주소를 입력하고 “Sign in with Google”을 클릭하세요.",
-      "브라우저가 열리면 계정을 고르고 액세스를 허용하세요.",
-      "BGMail로 돌아오면 계정이 연결되어 있습니다.",
-    ],
+    gmailFallbackTitle: "Gmail: Google이 로그인을 차단할 때",
     gmailFallback: "Google이 액세스를 차단하거나 앱이 확인되지 않았다고 경고하면 앱 비밀번호를 사용하세요.",
     gmailPassword: [
       "아직 사용하지 않는다면 Google 계정에서 2단계 인증을 켜세요.",
       "myaccount.google.com/apppasswords를 열고 BGMail이라는 이름으로 비밀번호를 만드세요.",
-      "BGMail에서 “Use an app password instead”를 클릭하고 16자를 공백 없이 붙여넣은 뒤 “Connect”를 클릭하세요.",
+      "BGMail에서 [대신 앱 비밀번호 사용]을 클릭하고 16자를 공백 없이 붙여넣은 뒤 [연결]을 클릭하세요.",
     ],
     icloud: [
       "account.apple.com에서 로그인 및 보안의 앱 암호를 여세요. Apple 계정에 이중 인증이 필요합니다.",
@@ -112,9 +123,6 @@ export const ko: Strings = {
     yahoo: [
       "브라우저에서 Yahoo(또는 AOL)에 로그인하고 계정 보안 페이지를 여세요.",
       "BGMail이라는 이름으로 앱 비밀번호를 만들어 BGMail에서 사용하세요.",
-    ],
-    outlook: [
-      "아직 지원하지 않습니다. Microsoft는 자사 페이지를 통한 로그인만 허용하며, BGMail은 아직 이를 지원하지 않습니다.",
     ],
     brazil: [
       "웹사이트와 같은 비밀번호를 사용하세요.",
@@ -142,14 +150,15 @@ export const ko: Strings = {
     ],
     otherTitle: "회사, 학교 또는 개인 도메인",
     other: [
-      "주소와 비밀번호를 입력하세요. BGMail이 서버를 스스로 찾습니다.",
-      "찾지 못하면 “Manual settings”를 열고 제공업체가 알려 준 정보를 입력하세요. 보통 수신(IMAP)은 포트 993과 TLS, 발신(SMTP)은 포트 587과 STARTTLS입니다.",
-      "Google Workspace: 조직이 허용한다면 imap.gmail.com과 smtp.gmail.com을 앱 비밀번호로 사용하세요. Microsoft 365는 아직 지원하지 않습니다.",
+      "[기타 계정]을 선택하고 주소와 비밀번호를 입력하세요. BGMail이 서버를 스스로 찾습니다.",
+      "찾지 못하면 [수동 설정]를 열고 제공업체가 알려 준 정보를 입력하세요. 보통 수신(IMAP)은 포트 993과 TLS, 발신(SMTP)은 포트 587과 STARTTLS입니다.",
+      "Google Workspace와 Microsoft 365는 자체 도메인이어도 [Google] 또는 [Microsoft]를 선택해 로그인하세요.",
     ],
     troubleTitle: "연결되지 않나요?",
     trouble: [
       "비밀번호 거부: 서비스가 앱 비밀번호나 IMAP 켜기를 요구하는지 확인하세요.",
-      "잘 되다가 안 될 때: 기본 비밀번호를 바꾸면 Google과 Apple은 앱 비밀번호를 취소합니다. 새로 만든 뒤 “Settings”, “Accounts”에서 “Update password”를 클릭하세요.",
+      "Gmail이나 Outlook이 멈췄을 때: 설정, 계정에서 [다시 로그인]을 클릭하세요.",
+      "앱 비밀번호가 작동하지 않을 때: 기본 비밀번호를 바꾸면 Google과 Apple은 앱 비밀번호를 취소합니다. 새로 만든 뒤 설정, 계정에서 [비밀번호 업데이트]를 클릭하세요.",
       "서버에 연결할 수 없음: 인터넷 연결과 수동 설정의 서버 이름 및 포트를 확인하세요.",
     ],
   },

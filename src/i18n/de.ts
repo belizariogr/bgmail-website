@@ -38,7 +38,7 @@ export const de: Strings = {
     accounts: {
       title: "*Alle Konten* in einem Posteingang",
       body: "Sieh private und berufliche Konten zusammen, in einem einzigen Posteingang. Verifizierte Marken erscheinen mit ihrem eigenen Logo, damit du weißt, wer dir schreibt.",
-      works: "Funktioniert mit Gmail, iCloud, Yahoo, Fastmail und anderen. Konten von Outlook.com und Hotmail funktionieren noch nicht.",
+      works: "Funktioniert mit Gmail, Outlook.com, Hotmail, iCloud, Yahoo und anderen. Gmail und Outlook verbinden sich mit einem einzigen Klick.",
       how: "So verbindest du dein Konto",
     },
     privacy: {
@@ -69,7 +69,6 @@ export const de: Strings = {
   download: {
     title: "BGMail herunterladen",
     updates: "Einmal installiert, sucht und lädt BGMail neue Versionen von selbst.",
-    languages: "Das Programm gibt es auf Englisch und brasilianischem Portugiesisch.",
     version: "Version",
     allFiles: "Alle Versionen",
     yourSystem: "Dein System",
@@ -87,23 +86,35 @@ export const de: Strings = {
   help: {
     title: "So verbindest du dein Konto",
     steps: [
-      "Öffne BGMail. Beim ersten Mal fragt es gleich nach deinem Konto. Später gehst du zu „Settings“, „Accounts“.",
-      "Gib deine E-Mail-Adresse ein. BGMail kennt die meistgenutzten Dienste und füllt den Rest aus.",
-      "Gib das Passwort ein und klicke auf „Connect“. Viele Dienste verlangen ein App-Passwort: Suche deinen unten.",
+      "Öffne BGMail. Beim ersten Mal fragt es gleich nach deinem Konto. Später gehst du zu Einstellungen, Konten, [Konto hinzufügen…].",
+      "Wähle deinen E-Mail-Dienst: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] oder [Anderes Konto].",
+      "Gmail und Outlook: einfach anmelden, wie unten gezeigt. Bei den anderen: Passwort eingeben und auf [Verbinden] klicken.",
     ],
+    signInTitle: "Gmail und Outlook: ein Klick, kein App-Passwort",
+    signIn: "Du bestätigst auf der Seite von Google oder Microsoft selbst, in deinem Browser. BGMail sieht dein Passwort nie.",
+    googleTitle: "Gmail und Google Workspace",
+    google: [
+      "Wähle in BGMail [Google] und klicke auf [Mit Google anmelden].",
+      "Dein Browser öffnet sich: Wähle dein Google-Konto und erlaube den Zugriff.",
+      "Zurück in BGMail: Das Konto ist verbunden und deine E-Mails kommen an.",
+    ],
+    googleNote: "Funktioniert auch mit der eigenen Domain deiner Firma.",
+    microsoftTitle: "Outlook.com, Hotmail und Microsoft 365",
+    microsoft: [
+      "Wähle in BGMail [Microsoft], gib deine Adresse ein und klicke auf [Mit Microsoft anmelden].",
+      "Dein Browser öffnet sich: Melde dich bei deinem Microsoft-Konto an und stimme zu.",
+      "Zurück in BGMail: Das Konto ist verbunden und deine E-Mails kommen an.",
+    ],
+    microsoftNote: "Geschäfts- und Schulkonten, wenn deine Organisation es erlaubt.",
     passwordTitle: "Was ist ein App-Passwort?",
     password: "Ein eigenes Passwort, das dein E-Mail-Dienst für ein einziges Programm erstellt. BGMail sieht dein Hauptpasswort nie, und du kannst das andere jederzeit löschen.",
     official: "Offizielle Anleitung",
-    gmail: [
-      "Gib deine Adresse ein und klicke auf „Sign in with Google“.",
-      "Der Browser öffnet sich: Wähle das Konto und erlaube den Zugriff.",
-      "Zurück in BGMail ist das Konto verbunden.",
-    ],
+    gmailFallbackTitle: "Gmail: wenn Google die Anmeldung blockiert",
     gmailFallback: "Wenn Google den Zugriff blockiert oder meldet, dass die App nicht überprüft wurde, nimm ein App-Passwort:",
     gmailPassword: [
       "Aktiviere die Bestätigung in zwei Schritten in deinem Google-Konto, falls noch nicht geschehen.",
       "Öffne myaccount.google.com/apppasswords und erstelle ein Passwort mit dem Namen BGMail.",
-      "Klicke in BGMail auf „Use an app password instead“, füge die 16 Buchstaben ohne Leerzeichen ein und klicke auf „Connect“.",
+      "Klicke in BGMail auf [Stattdessen App-Passwort verwenden], füge die 16 Buchstaben ohne Leerzeichen ein und klicke auf [Verbinden].",
     ],
     icloud: [
       "Gehe zu account.apple.com und öffne den Bereich für Anmeldung und Sicherheit, anwendungsspezifische Passwörter. Dein Apple Account braucht die Zwei-Faktor-Authentifizierung.",
@@ -112,9 +123,6 @@ export const de: Strings = {
     yahoo: [
       "Melde dich im Browser bei Yahoo (oder AOL) an und öffne die Sicherheitsseite des Kontos.",
       "Erstelle ein App-Passwort mit dem Namen BGMail und verwende es in BGMail.",
-    ],
-    outlook: [
-      "Das funktioniert noch nicht. Microsoft akzeptiert nur die Anmeldung über die eigene Seite, und das kann BGMail noch nicht.",
     ],
     brazil: [
       "Verwende dasselbe Passwort wie auf der Website.",
@@ -142,14 +150,15 @@ export const de: Strings = {
     ],
     otherTitle: "Firma, Schule oder eigene Domain",
     other: [
-      "Gib Adresse und Passwort ein. BGMail sucht die Server von selbst.",
-      "Findet es sie nicht, öffne „Manual settings“ und trage die Daten deines Anbieters ein. Üblich sind: Empfang (IMAP) über Port 993 mit TLS und Versand (SMTP) über Port 587 mit STARTTLS.",
-      "Google Workspace: Verwende imap.gmail.com und smtp.gmail.com mit einem App-Passwort, wenn deine Organisation es erlaubt. Microsoft 365 funktioniert noch nicht.",
+      "Wähle [Anderes Konto] und gib Adresse und Passwort ein. BGMail sucht die Server von selbst.",
+      "Findet es sie nicht, öffne [Manuelle Einstellungen] und trage die Daten deines Anbieters ein. Üblich sind: Empfang (IMAP) über Port 993 mit TLS und Versand (SMTP) über Port 587 mit STARTTLS.",
+      "Google Workspace und Microsoft 365, auch mit eigener Domain: Wähle [Google] oder [Microsoft] und melde dich an.",
     ],
     troubleTitle: "Keine Verbindung?",
     trouble: [
       "Passwort abgelehnt: Prüfe, ob dein Dienst ein App-Passwort oder das Einschalten von IMAP verlangt.",
-      "Es ging und geht nicht mehr: Google und Apple löschen App-Passwörter, wenn du dein Hauptpasswort änderst. Erstelle ein neues und klicke unter „Settings“, „Accounts“ auf „Update password“.",
+      "Gmail oder Outlook geht nicht mehr: Klicke unter Einstellungen, Konten auf [Erneut anmelden].",
+      "Ein App-Passwort geht nicht mehr: Google und Apple löschen sie, wenn du dein Hauptpasswort änderst. Erstelle ein neues und klicke unter Einstellungen, Konten auf [Passwort aktualisieren].",
       "Server nicht erreichbar: Prüfe dein Internet und in den manuellen Einstellungen Name und Port des Servers.",
     ],
   },

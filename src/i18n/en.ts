@@ -37,7 +37,7 @@ export const en = {
     accounts: {
       title: "*All accounts* in one inbox",
       body: "See your personal and work accounts together, in a single inbox. Verified brands appear with their own logo, so you know who wrote to you.",
-      works: "Works with Gmail, iCloud, Yahoo, Fastmail and others. Outlook.com and Hotmail accounts don’t work yet.",
+      works: "Works with Gmail, Outlook.com, Hotmail, iCloud, Yahoo and others. Gmail and Outlook connect with a single button.",
       how: "See how to connect your account",
     },
     privacy: {
@@ -68,7 +68,6 @@ export const en = {
   download: {
     title: "Download BGMail",
     updates: "Once installed, BGMail finds and downloads new versions by itself.",
-    languages: "",
     version: "Version",
     allFiles: "All versions",
     yourSystem: "Your system",
@@ -86,23 +85,35 @@ export const en = {
   help: {
     title: "How to connect your account",
     steps: [
-      "Open BGMail. The first time, it asks for your account right away. Later, go to Settings, Accounts.",
-      "Type your e-mail address. BGMail knows the most used services and fills in the rest.",
-      "Type the password and click “Connect”. Many services ask for an app password: find yours below.",
+      "Open BGMail. The first time, it asks for your account right away. Later, go to Settings, Accounts, [Add account…].",
+      "Choose your e-mail service: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] or [Other account].",
+      "Gmail and Outlook: just sign in, as shown below. The others: type the password and click [Connect].",
     ],
+    signInTitle: "Gmail and Outlook: one click, no app password",
+    signIn: "You confirm on Google’s or Microsoft’s own page, in your browser. BGMail never sees your password.",
+    googleTitle: "Gmail and Google Workspace",
+    google: [
+      "In BGMail, choose [Google] and click [Sign in with Google].",
+      "Your browser opens: choose your Google account and allow access.",
+      "Go back to BGMail: the account is connected and your mail starts arriving.",
+    ],
+    googleNote: "Works with your company’s own domain too.",
+    microsoftTitle: "Outlook.com, Hotmail and Microsoft 365",
+    microsoft: [
+      "In BGMail, choose [Microsoft], type your address and click [Sign in with Microsoft].",
+      "Your browser opens: sign in to your Microsoft account and accept.",
+      "Go back to BGMail: the account is connected and your mail starts arriving.",
+    ],
+    microsoftNote: "Work and school accounts, if your organization allows it.",
     passwordTitle: "What is an app password?",
     password: "It is a separate password that your e-mail service creates for a single program. BGMail never sees your main password, and you can cancel the other one whenever you like.",
     official: "Official instructions",
-    gmail: [
-      "Type your address and click “Sign in with Google”.",
-      "Your browser opens: choose the account and allow access.",
-      "Go back to BGMail: the account is connected.",
-    ],
+    gmailFallbackTitle: "Gmail: if Google blocks the sign-in",
     gmailFallback: "If Google blocks the access or warns that it hasn’t verified the app, use an app password:",
     gmailPassword: [
       "Turn on 2-Step Verification in your Google Account, if you don’t use it yet.",
       "Open myaccount.google.com/apppasswords and create a password named BGMail.",
-      "In BGMail, click “Use an app password instead”, paste the 16 letters without spaces and click “Connect”.",
+      "In BGMail, click [Use an app password instead], paste the 16 letters without spaces and click [Connect].",
     ],
     icloud: [
       "Go to account.apple.com and open Sign-In and Security, App-Specific Passwords. Your Apple Account needs two-factor authentication.",
@@ -111,9 +122,6 @@ export const en = {
     yahoo: [
       "Sign in to Yahoo (or AOL) in the browser and open your account’s security page.",
       "Create an app password named BGMail and use it in BGMail.",
-    ],
-    outlook: [
-      "It doesn’t work yet. Microsoft only accepts sign-in through its own page, and BGMail doesn’t do that yet.",
     ],
     brazil: [
       "Use the same password as on the website.",
@@ -141,14 +149,15 @@ export const en = {
     ],
     otherTitle: "Company, school or your own domain",
     other: [
-      "Type the address and the password. BGMail looks for the servers by itself.",
-      "If it doesn’t find them, open “Manual settings” and fill in what your provider gives you. The usual is: incoming (IMAP) on port 993 with TLS and outgoing (SMTP) on port 587 with STARTTLS.",
-      "Google Workspace: use imap.gmail.com and smtp.gmail.com with an app password, if your organization allows it. Microsoft 365 doesn’t work yet.",
+      "Choose [Other account], type the address and the password. BGMail looks for the servers by itself.",
+      "If it doesn’t find them, open [Manual settings] and fill in what your provider gives you. The usual is: incoming (IMAP) on port 993 with TLS and outgoing (SMTP) on port 587 with STARTTLS.",
+      "Google Workspace and Microsoft 365, also on your own domain: choose [Google] or [Microsoft] and sign in.",
     ],
     troubleTitle: "It didn’t connect?",
     trouble: [
       "Password refused: check whether your service asks for an app password or for turning on IMAP.",
-      "It worked and stopped: Google and Apple cancel the app passwords when you change your main password. Create a new one and click “Update password” in Settings, Accounts.",
+      "Gmail or Outlook stopped: click [Sign in again] in Settings, Accounts.",
+      "An app password stopped working: Google and Apple cancel them when you change your main password. Create a new one and click [Update password] in Settings, Accounts.",
       "Server not reached: check your internet and, in the manual settings, the server’s name and port.",
     ],
   },
