@@ -90,7 +90,7 @@ export const it: Strings = {
       "Scegli il tuo servizio di posta: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] o [Altro account].",
       "Gmail e Outlook: basta accedere, come qui sotto. Per gli altri: scrivi la password e fai clic su [Connetti].",
     ],
-    signInTitle: "Gmail e Outlook: un clic, senza password per le app",
+    signInTitle: "Gmail e Outlook: un clic!",
     signIn: "Confermi sulla pagina di Google o di Microsoft, nel tuo browser. BGMail non vede mai la tua password.",
     googleTitle: "Gmail e Google Workspace",
     google: [

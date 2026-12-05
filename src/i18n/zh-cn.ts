@@ -90,7 +90,7 @@ export const zhCn: Strings = {
       "选择你的邮件服务：[Google]、[Microsoft]、[iCloud Mail]、[Yahoo Mail] 或[其他账号]。",
       "Gmail 和 Outlook：只需登录，见下方说明。其他服务：输入密码并点击[连接]。",
     ],
-    signInTitle: "Gmail 和 Outlook：一键登录，无需应用专用密码",
+    signInTitle: "Gmail 和 Outlook：一键登录！",
     signIn: "你在浏览器中、Google 或 Microsoft 自己的页面上确认。BGMail 永远看不到你的密码。",
     googleTitle: "Gmail 和 Google Workspace",
     google: [

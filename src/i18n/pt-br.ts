@@ -90,7 +90,7 @@ export const ptBr: Strings = {
       "Escolha o seu serviço de e-mail: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] ou [Outra conta].",
       "Gmail e Outlook: é só entrar, como mostrado abaixo. Nos outros: digite a senha e clique em [Conectar].",
     ],
-    signInTitle: "Gmail e Outlook: um clique, sem senha de app",
+    signInTitle: "Gmail e Outlook: um clique!",
     signIn: "Você confirma na página do próprio Google ou da Microsoft, no seu navegador. O BGMail nunca vê a sua senha.",
     googleTitle: "Gmail e Google Workspace",
     google: [

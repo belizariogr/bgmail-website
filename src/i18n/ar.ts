@@ -90,7 +90,7 @@ export const ar: Strings = {
       "اختر خدمة بريدك: [Google] أو [Microsoft] أو [iCloud Mail] أو [Yahoo Mail] أو [حساب آخر].",
       "Gmail وOutlook: يكفي تسجيل الدخول كما هو موضّح أدناه. أما غيرها: فاكتب كلمة المرور وانقر [اتصال].",
     ],
-    signInTitle: "Gmail وOutlook: نقرة واحدة دون كلمة مرور تطبيق",
+    signInTitle: "Gmail وOutlook: نقرة واحدة!",
     signIn: "تؤكّد الدخول في صفحة Google أو Microsoft نفسها، في متصفحك. لا يرى BGMail كلمة مرورك أبدًا.",
     googleTitle: "Gmail وGoogle Workspace",
     google: [

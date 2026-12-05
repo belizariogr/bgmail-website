@@ -90,7 +90,7 @@ export const ja: Strings = {
       "メールサービスを選びます：[Google]、[Microsoft]、[iCloud Mail]、[Yahoo Mail]、[その他のアカウント]。",
       "Gmail と Outlook はログインするだけです（下の説明を参照）。その他はパスワードを入力して [接続] をクリックします。",
     ],
-    signInTitle: "Gmail と Outlook：ワンクリック、アプリパスワード不要",
+    signInTitle: "Gmail と Outlook：ワンクリック！",
     signIn: "ブラウザで開く Google または Microsoft 自身のページで確認します。BGMail があなたのパスワードを見ることはありません。",
     googleTitle: "Gmail と Google Workspace",
     google: [

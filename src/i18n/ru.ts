@@ -90,7 +90,7 @@ export const ru: Strings = {
       "Выберите почтовый сервис: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] или [Другой аккаунт].",
       "Gmail и Outlook: достаточно войти, как показано ниже. Для остальных: введите пароль и нажмите [Подключить].",
     ],
-    signInTitle: "Gmail и Outlook: один клик, без пароля приложения",
+    signInTitle: "Gmail и Outlook: один клик!",
     signIn: "Вы подтверждаете вход на странице самого Google или Microsoft, в браузере. BGMail никогда не видит ваш пароль.",
     googleTitle: "Gmail и Google Workspace",
     google: [

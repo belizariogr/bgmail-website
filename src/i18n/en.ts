@@ -89,7 +89,7 @@ export const en = {
       "Choose your e-mail service: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] or [Other account].",
       "Gmail and Outlook: just sign in, as shown below. The others: type the password and click [Connect].",
     ],
-    signInTitle: "Gmail and Outlook: one click, no app password",
+    signInTitle: "Gmail and Outlook: one click!",
     signIn: "You confirm on Google’s or Microsoft’s own page, in your browser. BGMail never sees your password.",
     googleTitle: "Gmail and Google Workspace",
     google: [

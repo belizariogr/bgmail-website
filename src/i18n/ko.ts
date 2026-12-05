@@ -90,7 +90,7 @@ export const ko: Strings = {
       "이메일 서비스를 선택하세요: [Google], [Microsoft], [iCloud Mail], [Yahoo Mail] 또는 [기타 계정].",
       "Gmail과 Outlook은 로그인만 하면 됩니다(아래 참고). 그 밖의 서비스는 비밀번호를 입력하고 [연결]을 클릭하세요.",
     ],
-    signInTitle: "Gmail과 Outlook: 클릭 한 번, 앱 비밀번호 없이",
+    signInTitle: "Gmail과 Outlook: 클릭 한 번!",
     signIn: "브라우저에서 Google 또는 Microsoft의 자체 페이지에서 확인합니다. BGMail은 비밀번호를 절대 보지 않습니다.",
     googleTitle: "Gmail과 Google Workspace",
     google: [
